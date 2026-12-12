@@ -1,0 +1,39 @@
+---
+// The closing call to action on product and information pages: two clear paths
+// into the contact form, never a third competing button.
+import { BRAND } from "../data/brand";
+import { REPLY_TIME } from "../data/site";
+
+interface Props {
+  id?: string;
+  title?: string;
+}
+
+const { id = "cta", title = "See what is proven in your own environment." } = Astro.props;
+const paths = [
+  { href: "/contact?kind=demo", label: "Book a demo", body: "A walkthrough of the product on a call, with your questions." },
+  { href: "/contact?kind=pilot", label: "Request a pilot", body: "Thirty days on your real systems. On day 30 you decide." },
+];
+---
+
+<section id={id} class="closing" aria-labelledby={`${id}-title`}>
+  <div class="wrap grid closing-grid">
+    <div data-reveal>
+      <h2 id={`${id}-title`}>{title}</h2>
+      <p class="reply">A person who builds {BRAND} replies {REPLY_TIME}.</p>
+    </div>
+    <ul class="paths" data-reveal-stagger>
+      {
+        paths.map((p) => (
+          <li>
+            <a href={p.href}>
+              <span class="label">{p.label}</span>
+              <span class="body">{p.body}</span>
+              <span class="go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+# Optional: single sign-on for a production deployment.
+#
+# Everything else (database, public URL, SMTP, secrets, file store) comes from
+# environment variables in deploy/.env, so this file holds only the sso: block.
+# To use it:
+#
+#   cp deploy/config/config.example.yaml deploy/config/config.yaml
+#   (edit it, then)  docker compose -f deploy/compose.yaml up -d
+#
+# deploy/config/ is mounted read-only at /app/config, and the app reads
+# config/config.yaml from there. With no config.yaml there is simply no SSO
+# button. The file must be readable by UID 10001 (mode 644 is fine). It holds
+# no secrets: client_secret_env_var names a variable, it is not the secret.
+# Put the secret itself in deploy/.env (NULLEXPERT_SSO_<PROVIDER>_CLIENT_SECRET)
+# and, if you use a variable name other than the two already listed in
+# compose.yaml, add that name under x-app-environment there.
+#
+# The redirect URI registered at the identity provider must be exactly
+#   https://<NULLEXPERT_DOMAIN>/api/v1/auth/sso/<provider id>/callback
+# Group-to-role mapping: see RUNBOOK.md, "SSO group-to-role mapping".
+sso:
+  okta:
+    label: "Okta"
+    authorize_endpoint: "https://YOUR_OKTA_DOMAIN/oauth2/default/v1/authorize"
+    token_endpoint: "https://YOUR_OKTA_DOMAIN/oauth2/default/v1/token"
+    userinfo_endpoint: "https://YOUR_OKTA_DOMAIN/oauth2/default/v1/userinfo"
+    client_id: "YOUR_OKTA_APP_CLIENT_ID"
+    client_secret_env_var: "NULLEXPERT_SSO_OKTA_CLIENT_SECRET"
+    redirect_uri: "https://nullexpert.example.com/api/v1/auth/sso/okta/callback"
+    allow_signup: false
+  entra:
+    label: "Microsoft Entra ID"
+    authorize_endpoint: "https://login.microsoftonline.com/YOUR_TENANT_ID/oauth2/v2.0/authorize"
+    token_endpoint: "https://login.microsoftonline.com/YOUR_TENANT_ID/oauth2/v2.0/token"
+    userinfo_endpoint: "https://graph.microsoft.com/oidc/userinfo"
+    client_id: "YOUR_SSO_APP_REGISTRATION_CLIENT_ID"
+    client_secret_env_var: "NULLEXPERT_SSO_ENTRA_CLIENT_SECRET"
+    redirect_uri: "https://nullexpert.example.com/api/v1/auth/sso/entra/callback"
+    allow_signup: false

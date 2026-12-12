@@ -1,0 +1,189 @@
+---
+// Shared request form. `compact` is the short "I need this" variant (email,
+// company, optional note). `readQuery` preselects kind/item from the URL.
+// `lockKind` sends `kind` as a hidden field instead of offering a choice.
+// The full variant offers the kind as a radio group: the chosen option's mark
+// fills in, and the submit button names what will be sent.
+import { FRAMEWORK_OPTIONS, KIND_LABELS, LIMITS } from "../../server/core/validation";
+import type { Kind } from "../../server/core/validation";
+import { BRAND } from "../data/brand";
+import { REPLY_TIME } from "../data/site";
+
+interface Props {
+  prefix: string;
+  kind?: Kind;
+  item?: string;
+  compact?: boolean;
+  readQuery?: boolean;
+  submitLabel?: string;
+  lockKind?: boolean;
+}
+
+const { prefix, kind = "contact", item, compact = false, readQuery = false, submitLabel, lockKind = false } = Astro.props;
+const kinds: Kind[] = ["demo", "pilot", "design_partner", "investor", "contact"];
+const investor = kind === "investor" && lockKind;
+const choice = !compact && !lockKind;
+const p = (n: string) => `${prefix}-${n}`;
+
+const KIND_HINT: Record<Kind, string> = {
+  demo: "A walkthrough of the product on a call, with your questions.",
+  pilot: "Thirty days on your own systems. On day 30 you decide.",
+  design_partner: `Help shape what ${BRAND} builds next, while it is early.`,
+  investor: `A conversation with the founder about ${BRAND}.`,
+  contact: "A question, or anything else.",
+  interest: "Tell us a planned item matters to you.",
+};
+const KIND_SUBMIT: Record<Kind, string> = {
+  demo: "Request a demo",
+  pilot: "Request a pilot",
+  design_partner: "Apply as a design partner",
+  investor: "Send to the founder",
+  contact: "Send message",
+  interest: "Send",
+};
+const initialKind: Kind = kinds.includes(kind) ? kind : "contact";
+const buttonLabel = choice ? KIND_SUBMIT[initialKind] : (submitLabel ?? "Send");
+---
+
+<div class="rf">
+  <form
+    method="post"
+    action="/api/request"
+    data-request-form
+    data-read-query={readQuery ? "" : undefined}
+    novalidate
+    aria-label={compact ? "Tell us you need this" : investor ? "Contact the founder" : `Contact ${BRAND}`}
+  >
+    {
+      compact ? (
+        <input type="hidden" name="kind" value="interest" />
+      ) : lockKind ? (
+        <input type="hidden" name="kind" value={kind} />
+      ) : (
+        <fieldset class="field kinds" data-kind-group tabindex="-1">
+          <legend>What would you like to do?</legend>
+          <div class="kind-list">
+            {kinds.map((k) => (
+              <label class="kind" for={p(`kind-${k}`)}>
+                <input
+                  id={p(`kind-${k}`)}
+                  type="radio"
+                  name="kind"
+                  value={k}
+                  checked={k === initialKind}
+                  data-submit={KIND_SUBMIT[k]}
+                />
+                <span class="kmark" aria-hidden="true" />
+                <span class="ktext">
+                  <span class="kname">{KIND_LABELS[k]}</span>
+                  <span class="khint">{KIND_HINT[k]}</span>
+                </span>
+              </label>
+            ))}
+            <label class="kind" for={p("kind-interest")} data-kind-interest hidden>
+              <input
+                id={p("kind-interest")}
+                type="radio"
+                name="kind"
+                value="interest"
+                disabled
+                data-submit={KIND_SUBMIT.interest}
+              />
+              <span class="kmark" aria-hidden="true" />
+              <span class="ktext">
+                <span class="kname">I need this</span>
+                <span class="khint">{KIND_HINT.interest}</span>
+              </span>
+            </label>
+          </div>
+          <p class="err" id={p("kind-error")} data-error-for="kind" hidden></p>
+        </fieldset>
+      )
+    }
+    <div class="field item" data-item-row hidden>
+      <span class="lbl">About</span>
+      <strong data-item-label></strong>
+      <input type="hidden" name="item" value={item ?? ""} />
+      <p class="err" id={p("item-error")} data-error-for="item" hidden></p>
+    </div>
+    <div class="grid2">
+      {
+        !compact && (
+          <div class="field">
+            <label for={p("name")}>Name</label>
+            <input id={p("name")} name="name" type="text" autocomplete="name" maxlength={LIMITS.name} />
+            <p class="err" id={p("name-error")} data-error-for="name" hidden></p>
+          </div>
+        )
+      }
+      <div class="field">
+        <label for={p("email")}>{investor ? "Email" : "Work email"}</label>
+        <input id={p("email")} name="email" type="email" autocomplete="email" inputmode="email" maxlength={LIMITS.email} />
+        <p class="err" id={p("email-error")} data-error-for="email" hidden></p>
+      </div>
+      <div class="field">
+        <label for={p("company")}>{investor ? <>Firm <span class="opt">(optional)</span></> : "Company"}</label>
+        <input id={p("company")} name="company" type="text" autocomplete="organization" maxlength={LIMITS.company} />
+        <p class="err" id={p("company-error")} data-error-for="company" hidden></p>
+      </div>
+      {
+        !compact && !investor && (
+          <div class="field">
+            <label for={p("role")}>Role <span class="opt">(optional)</span></label>
+            <input id={p("role")} name="role" type="text" autocomplete="organization-title" maxlength={LIMITS.role} />
+            <p class="err" id={p("role-error")} data-error-for="role" hidden></p>
+          </div>
+        )
+      }
+    </div>
+    {
+      !compact && !investor && (
+        <fieldset class="field" data-frameworks tabindex="-1" aria-describedby={p("frameworks-error")}>
+          <legend>Frameworks <span class="opt">(optional)</span></legend>
+          <div class="checks">
+            {FRAMEWORK_OPTIONS.map((o, i) => (
+              <label class="check" for={p(`fw-${i}`)}>
+                <input id={p(`fw-${i}`)} type="checkbox" name="frameworks" value={o} />
+                <span>{o}</span>
+              </label>
+            ))}
+          </div>
+          <p class="err" id={p("frameworks-error")} data-error-for="frameworks" hidden></p>
+        </fieldset>
+      )
+    }
+    <div class="field">
+      <label for={p("message")}>{compact ? "Anything we should know?" : "Message"} <span class="opt">(optional)</span></label>
+      <textarea id={p("message")} name="message" rows={compact ? 3 : 5} maxlength={LIMITS.message}></textarea>
+      <p class="err" id={p("message-error")} data-error-for="message" hidden></p>
+    </div>
+    <div class="trap" aria-hidden="true">
+      <label for={p("website")}>Leave this field empty</label>
+      <input id={p("website")} name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="send">
+      <button type="submit" class="btn primary lg submit" disabled data-dynamic-label={choice ? "" : undefined}>
+        <span class="spin" aria-hidden="true"></span>
+        <span data-submit-label>{buttonLabel}</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </button>
+      <p class="status" data-status aria-live="polite"></p>
+    </div>
+    <p class="note">We use these details only to reply to you. See the <a href="/privacy">privacy page</a>.</p>
+    <noscript><p class="note">Sending this form needs JavaScript. Please enable it and reload the page.</p></noscript>
+  </form>
+  <div class="done" data-success tabindex="-1" hidden>
+    <svg class="seal" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">
+      <circle class="seal-ring" cx="24" cy="24" r="21"></circle>
+      <circle class="seal-dot" cx="24" cy="24" r="9"></circle>
+    </svg>
+    <h2>Thanks, we have it.</h2>
+    <p>We will reply to the email you gave {REPLY_TIME}.</p>
+    <p class="done-sub">A person who builds {BRAND} reads every request. There is nothing else you need to do.</p>
+  </div>
+</div>
+
+<script>
+  // Every page that renders a form gets its handler; module scripts run once.
+  import "../scripts/requestForm";
+</script>

@@ -1,0 +1,17 @@
+---
+// The three THESIS statements as an editorial sequence: one statement per
+// row, large type, hairline rules.
+import { THESIS } from "../../data/company";
+---
+
+<ol class="thesis" data-reveal-stagger>
+  {
+    THESIS.map((t) => (
+      <li>
+        <p class="tag road"><span class="mark" aria-hidden="true" />{t.tag}</p>
+        <h3>{t.title}</h3>
+        <p class="body">{t.body}</p>
+      </li>
+    ))
+  }
+</ol>

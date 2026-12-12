@@ -1,0 +1,9 @@
+flowchart TB
+  user[Compliance/GRC user] --> spa[NullExpert React SPA]
+  admin[Admin user] --> spa
+  spa -->|"/api (dev: Vite proxy)"| api[Python HTTP server]
+  api --> appdb[(fides_app.db\nSQLite)]
+  api --> evdb[(pci_mvp.db\nSQLite, append-only)]
+  api --> snapshots[(data/evidence\nSHA-256 JSON snapshots)]
+  api -->|demo mode only| providers[Entra ID / GitHub / Cloudflare\ndemo clients]
+  providers -.->|no real run recorded yet| evdb

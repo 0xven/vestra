@@ -1,0 +1,246 @@
+---
+// Product workspace overview: proof-gated check inspection, derived connector
+// states, flagship workflow pillars, and the full capability directory.
+// Keeps section IDs ["overview", "record", "states", "features", "close"]
+// and preserves redirect anchors (#automated-checks, #evidence, #trust-center,
+// #questionnaires) via FEATURES slugs.
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Button from "../../components/Button.astro";
+import TierPill from "../../components/TierPill.astro";
+import Panel from "../../components/Panel.astro";
+import Closing from "../../components/Closing.astro";
+import { FEATURES, INTEGRATIONS } from "../../data/claims";
+import { RECORD, SAMPLE_LABEL } from "../../data/readings";
+import { liveChecks, liveFrameworks } from "../../data/derived";
+
+const checks = liveChecks();
+const check = checks.find((c) => c.id === RECORD.checkId)!;
+const liveConnectorCount = INTEGRATIONS.filter((i) => i.tier === "live").length;
+const liveFrameworkCount = liveFrameworks().length;
+const sharedCount = checks.filter((c) => (c.controls.pci?.length ?? 0) > 0 && (c.controls.soc2?.length ?? 0) > 0).length;
+
+const states = [
+  { name: "Declared, no check", api: "declared", detail: "Provider exists in the catalog, with no registered check module yet." },
+  { name: "Not configured", api: "registered", detail: "Check modules are registered, waiting on a scoped vault credential." },
+  { name: "Configured, never run", api: "configured", detail: "Encrypted credential is saved in the pgcrypto vault, awaiting first non-demo run." },
+  { name: "Needs attention", api: "check_failed", detail: "The latest non-demo run returned an error, missing scope, or empty resource set." },
+  { name: "Collecting evidence", api: "verified", detail: "Reached only after a non-demo run writes append-only snapshots against your real tenant." },
+];
+
+const proofGates = [
+  { rule: "Demo check run", outcome: "Ignored", detail: "Runs with trigger demo never count toward readiness or connector verification." },
+  { rule: "Sample record", outcome: "Excluded", detail: "Records marked origin sample prove nothing and are stripped from audit exports." },
+  { rule: "Draft policy", outcome: "Rejected", detail: "Only approved or published non-sample policies satisfy a control." },
+  { rule: "Expired document", outcome: "Demoted on read", detail: "Control readiness recomputes on read and drops expired files automatically." },
+  { rule: "Empty vendor response", outcome: "Check failed", detail: "Zero returned zones, buckets, or users never produce a silent pass." },
+  { rule: "Failing real-data monitor", outcome: "Blocks implemented", detail: "A failing internal monitor over real records blocks marking the control implemented." },
+];
+
+const highlights = [
+  {
+    kicker: "CROSS-FRAMEWORK DEDUPLICATION",
+    title: "Common Controls",
+    body: `Map equivalent controls across ${liveFrameworkCount} live frameworks under canonical Common Controls. ${sharedCount} of ${checks.length} automated checks write one append-only snapshot per mapped control and derive readiness on read.`,
+    href: "/frameworks#live",
+    cta: "Explore framework mappings",
+  },
+  {
+    kicker: "MCP 2025-03-26 & OPENAPI 3.1",
+    title: "MCP Server",
+    body: "Expose org-scoped framework readiness, failing resource entities, and remediation workflows over Streamable HTTP and stdio using revocable vst_mcp_ Bearer tokens with read_only or compliance_ops permission ceilings.",
+    href: "/#mcp",
+    cta: "Inspect the MCP workbench",
+  },
+  {
+    kicker: "OFFLINE ASSESSOR VERIFICATION",
+    title: "Audit Package ZIP",
+    body: "Auto-seed sequential PBC requests, freeze each submitted prepared_manifest for scoped audits:review_assigned reviewers, and export a deterministic ZIP with MANIFEST.json, SHA256SUMS.txt, verified files, and non-demo observations.",
+    href: "#evidence",
+    cta: "See evidence integrity rules",
+  },
+  {
+    kicker: "LIVE BUYER ASSURANCE",
+    title: "Clickwrap NDA Trust Center",
+    body: "Publish a reference-backed Buyer Trust Center (/trust/{slug}) that withholds expired or archived items on read, records SHA-256 clickwrap NDA acceptance, manages visitor approvals, and issues expiring share links.",
+    href: "#trust-center",
+    cta: "Read Trust Center details",
+  },
+];
+---
+
+<Base
+  path="/product"
+  title="Product | Vestra"
+  description="Explore Vestra's proof-gated control workspace, Common Controls, MCP server, deterministic Audit Package ZIP exports, Clickwrap NDA Trust Center, and derived connector states."
+>
+  <PageHero
+    id="overview"
+    lede={`Follow security evidence from ${liveConnectorCount} read-only connectors and internal registers to frozen auditor manifests, deterministic Audit Package ZIPs, and reference-backed Buyer Trust Centers.`}
+  >
+    Inside the proof-gated compliance workspace.
+    <Fragment slot="actions">
+      <Button variant="primary" size="lg" href="/contact?kind=demo">Book a demo</Button>
+      <Button variant="quiet" size="lg" href="/contact?kind=pilot">Request a pilot</Button>
+    </Fragment>
+  </PageHero>
+
+  <nav class="wrap journeys" aria-label="Explore by goal">
+    <a href="/frameworks">Scope frameworks</a>
+    <a href="#record">Inspect a check record</a>
+    <a href="#states">Connector states</a>
+    <a href="#features">Workspace capabilities</a>
+    <a href="/pricing">Compare engagement tiers</a>
+  </nav>
+
+  <section id="record" class="content-section tinted" aria-labelledby="record-title">
+    <div class="wrap">
+      <div class="sec-head split">
+        <h2 id="record-title">Readiness enforced at the write gate and derived on every read.</h2>
+        <p class="lede">
+          Every check result records what API was queried, when it ran, whether the trigger was real or demo, and its canonical
+          SHA-256 fingerprint.
+        </p>
+      </div>
+
+      <div class="record-grid">
+        <Panel>
+          <p class="sample-note mono">{SAMPLE_LABEL}</p>
+          <h3 class="record-heading">{check.title}</h3>
+          <p class="record-line">{RECORD.line}</p>
+          <dl class="record-meta">
+            {
+              Object.entries({
+                Time: RECORD.time,
+                Connector: check.provider,
+                State: RECORD.state,
+                Trigger: RECORD.trigger,
+                Controls: RECORD.controls.join(" · "),
+              }).map(([key, value]) => (
+                <div>
+                  <dt>{key}</dt>
+                  <dd class="mono">{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <h4>Investigate the result</h4>
+          <p>
+            The connector listed active zones and found none. It could not inspect the minimum TLS version or the HTTPS redirect
+            setting on any zone, so Vestra records a failing state rather than a silent pass.
+          </p>
+          <h4>Before rerunning</h4>
+          <p>
+            Confirm the intended zones are active in the right Cloudflare account, verify the read-only token scope with a pre-save
+            probe, and run a manual or scheduled check.
+          </p>
+          <h4>Review for an audit</h4>
+          <p>
+            This demo record contributes no audit proof. For a real request, select a non-demo observation inside the audit period
+            for the mapped control. The frozen submission retains its timestamp, result, and SHA-256 digest.
+          </p>
+        </Panel>
+
+        <div class="proof-rules" aria-label="Server proof-gate rules">
+          <p class="label mono">REJECTED BY DESIGN</p>
+          <h3>Server rules that block false green statuses</h3>
+          <ul class="ruled compact">
+            {
+              proofGates.map((g) => (
+                <li class="proof-rule-row">
+                  <div class="proof-rule-head">
+                    <strong>{g.rule}</strong>
+                    <span class="tag boxed stale">{g.outcome}</span>
+                  </div>
+                  <p>{g.detail}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="states" class="content-section" aria-labelledby="states-title">
+    <div class="wrap">
+      <div class="sec-head split">
+        <h2 id="states-title">Derived connector states. No fake &ldquo;connected&rdquo; badges.</h2>
+        <p class="lede">
+          Connector state is computed from the check registry, encrypted pgcrypto vault configuration, and recorded run triggers.
+          Only a non-demo run against your real tenant reaches verified.
+        </p>
+      </div>
+      <ol class="state-ladder" data-reveal-stagger>
+        {
+          states.map((s, idx) => (
+            <li class="panel state-card">
+              <p class="mono state-step">{String(idx + 1).padStart(2, "0")} · {s.api}</p>
+              <h3>{s.name}</h3>
+              <p>{s.detail}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="section-foot">
+        <a class="arrow-link" href="/integrations#connectors">Inspect all {liveConnectorCount} live connectors and {checks.length} checks</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="content-section tinted" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="sec-head split">
+        <h2 id="features-title">Inside the workspace</h2>
+        <p class="lede">
+          Core workflows built into Vestra today, plus honest tier labels for capabilities still in development or planned.
+        </p>
+      </div>
+
+      <div class="pillar-grid" data-reveal-stagger>
+        {
+          highlights.map((h) => (
+            <article class="panel pillar-card">
+              <p class="label mono">{h.kicker}</p>
+              <h3>{h.title}</h3>
+              <p>{h.body}</p>
+              <a class="arrow-link" href={h.href}>{h.cta}</a>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="panel privacy-pack-callout" data-reveal>
+        <div>
+          <p class="label mono">INDIA PRIVACY OPERATIONS</p>
+          <h3>Tamper-evident DPDP records and read-derived regulator filing clocks</h3>
+          <p>
+            Freeze privacy notice versions by SHA-256, record consent grants and withdrawals against HMAC-SHA256 principal
+            references without storing raw subject identifiers at rest, manage DPDP rights requests with proof-gated completion,
+            and derive CERT-In, DPDP, RBI, and SEBI filing clocks flagged as unverified until legal counsel confirms them.
+          </p>
+        </div>
+        <a class="arrow-link" href="/#privacy">Inspect the India privacy preview</a>
+      </div>
+
+      <dl class="feature-directory">
+        {
+          FEATURES.map((f) => (
+            <div id={f.slug} class="feature-item">
+              <dt>
+                <span>{f.title}</span>
+                <TierPill tier={f.tier} />
+              </dt>
+              <dd>
+                <p>{f.summary}</p>
+                {f.proof && <p class="feature-proof">{f.proof}</p>}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <Closing id="close" title="See proof-gated compliance on your tenant." />
+</Base>

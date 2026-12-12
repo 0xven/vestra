@@ -1,0 +1,40 @@
+# Public site on Cloudflare Workers static assets. Build first: npm run build
+# Deploy (needs the user's go-ahead): npx wrangler deploy. No account IDs or tokens here.
+name = "vestra-site"
+main = "server/adapters/cloudflare.ts"
+compatibility_date = "2026-09-28"
+
+# Served directly on the domain (Workers custom domains, no redirect). Only
+# the domain serves the site; the workers.dev address is off.
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "vestra.example", custom_domain = true },
+  { pattern = "www.vestra.example", custom_domain = true },
+]
+
+# Only /api/* runs the Worker script; every other path is served as static
+# assets, and an unknown path returns 404 with dist/404.html.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+not_found_handling = "404-page"
+# Canonical URLs have no trailing slash: /product serves product/index.html, /product/ redirects.
+html_handling = "drop-trailing-slash"
+
+# Secrets, set from site/ and never committed:
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put CONTACT_TO
+# Local development: put the same names in site/.dev.vars (gitignored; see .dev.vars.example).
+
+# Per-IP rate limit for the form: 5 requests per 60 seconds.
+[[ratelimits]]
+name = "REQUEST_LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+# Sender for the form email. vestra.example is verified in Resend; the address
+# needs no inbox. Not a secret: it is the From line of mail sent to CONTACT_TO.
+[vars]
+CONTACT_FROM = "Vestra website <noreply@vestra.example>"

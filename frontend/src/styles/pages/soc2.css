@@ -1,0 +1,21 @@
+/* SOC 2 program page (/soc2). Tokens and shared primitives come from foundation.css. */
+
+.soc2-heading { font-size: var(--text-lg); margin: 28px 0 12px; }
+.soc2-scope { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.soc2-scope legend { font-weight: 620; font-size: var(--text-sm); padding: 0; margin-bottom: 6px; }
+.soc2-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.soc2-categories { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.soc2-categories li { display: grid; gap: 6px; }
+.soc2-categories__out { opacity: 0.7; }
+.soc2-categories__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.soc2-disclaimer { color: var(--muted); font-size: var(--text-xs); margin-top: 14px; }
+.soc2-family { margin-top: 18px; }
+.soc2-family h3 { font-size: var(--text-md); margin: 0 0 8px; }
+.soc2-family ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.soc2-criterion summary { display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 8px 0; }
+.soc2-criterion__code { font-weight: 620; min-width: 56px; }
+.soc2-criterion__summary { flex: 1; min-width: 0; color: var(--ink); }
+.soc2-criterion__detail { display: grid; grid-template-columns: 160px 1fr; gap: 6px 16px; margin: 4px 0 12px 68px; font-size: var(--text-sm); }
+.soc2-criterion__detail dt { color: var(--muted); }
+.soc2-criterion__detail dd { margin: 0; }
+@media (max-width: 640px) { .soc2-criterion__detail { grid-template-columns: 1fr; margin-left: 0; } }

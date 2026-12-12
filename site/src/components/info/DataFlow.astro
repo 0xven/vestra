@@ -1,0 +1,147 @@
+---
+// Where customer data goes, drawn as one path: the visitor's browser and API
+// clients, the Vestra hosted service, Postgres 16 + SHA-256 object storage,
+// and the read requests sent to connected providers. Styling and flow keyframes
+// (vestra-flow-y / vestra-flow-x) live in components.css.
+import { INTEGRATIONS } from "../../data/claims";
+
+const connectors = INTEGRATIONS.filter((i) => i.tier === "live").map((i) => i.name);
+
+interface Node {
+  area: string;
+  name: string;
+  role: string;
+  facts: string[];
+  emphasis?: boolean;
+}
+
+const browser: Node = {
+  area: "browser",
+  name: "Your browser & API clients",
+  role: "Where your team signs in and agents query posture",
+  facts: [
+    "Connects over HTTPS with HSTS enforced",
+    "Holds an HttpOnly, SameSite=Lax session cookie that page scripts cannot read",
+    "Never receives decrypted connector credentials",
+    "MCP clients and inbound webhooks authenticate with SHA-256 hashed scoped tokens",
+  ],
+};
+const app: Node = {
+  area: "app",
+  name: "Vestra hosted service",
+  role: "A hosted service we operate. There is nothing for you to install or patch.",
+  facts: [
+    "TLS ends at our reverse proxy, with automatic certificates and HSTS",
+    "Passwords stored only as salted scrypt hashes with account lockout after repeated failures",
+    "Strict route-level RBAC with cross-site write refusal",
+    "No public source maps; public marketing site isolated on Cloudflare",
+  ],
+};
+const db: Node = {
+  area: "db",
+  name: "Postgres 16 & SHA-256 storage",
+  role: "Where your evidence and vault live",
+  emphasis: true,
+  facts: [
+    "Postgres row level security with FORCE ROW LEVEL SECURITY scopes every query to your organization",
+    "Append-only evidence_snapshots and audit_events: the runtime role holds no update, delete, or TRUNCATE grants",
+    "Connector credentials encrypt at rest with pgcrypto under a server-held key and never return to a browser",
+    "Evidence binaries store by SHA-256 hash on local disk or S3 / Cloudflare R2 via SigV4 and verify on every read",
+  ],
+};
+---
+
+<figure class="flow" data-flow aria-labelledby="flow-cap">
+  <div class="grid">
+    {
+      [browser, app].map((n, i) => (
+        <>
+          <div class:list={["node", `a-${n.area}`]}>
+            <p class="name">{n.name}</p>
+            <p class="role">{n.role}</p>
+            <ul class="facts-list">
+              {n.facts.map((f) => (
+                <li>
+                  <span class="mark" aria-hidden="true" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class:list={["link", i === 0 ? "a-l1" : "a-l3"]}>
+            <span class="line" aria-hidden="true">
+              <span class="pulse" />
+            </span>
+            <span class="link-label">
+              <span class="sr-only">then, </span>
+              {i === 0 ? "HTTPS + HttpOnly / vst_mcp_" : "Scoped org transaction"}
+            </span>
+          </div>
+        </>
+      ))
+    }
+    <div class:list={["node", "a-db", db.emphasis && "strong"]}>
+      <p class="name">{db.name}</p>
+      <p class="role">{db.role}</p>
+      <ul class="facts-list">
+        {
+          db.facts.map((f) => (
+            <li>
+              <span class="mark" aria-hidden="true" />
+              {f}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="link a-l4 out">
+      <span class="line" aria-hidden="true">
+        <span class="pulse" />
+      </span>
+      <span class="link-label"><span class="sr-only">Separately, </span>The service sends read requests</span>
+    </div>
+    <div class="node a-out">
+      <p class="name">Connected providers</p>
+      <p class="role">Your systems, queried with read-only scopes over HTTPS</p>
+      <ul class="providers">
+        {connectors.map((c) => <li>{c}</li>)}
+      </ul>
+      <ul class="facts-list">
+        <li>
+          <span class="mark" aria-hidden="true" />
+          Vestra queries providers over HTTPS with redirects refused and secrets redacted. Checks are read-only; outbound Slack
+          drift alerts and Jira tickets run only when enabled.
+        </li>
+        <li>
+          <span class="mark" aria-hidden="true" />
+          Each run canonicalizes its payload, hashes it with SHA-256, and appends it as evidence
+        </li>
+      </ul>
+    </div>
+  </div>
+  <figcaption id="flow-cap">
+    How data moves through Vestra: your browser and API clients reach the service over HTTPS, the service stores evidence in
+    Postgres under row level security and SHA-256 verified storage, and it reads your connected systems with scoped read
+    permissions. Every item shown is built and running today.
+  </figcaption>
+</figure>
+
+<script>
+  import { motionAllowed } from "../../scripts/motion";
+
+  // Runs the faint vestra-flow-y / vestra-flow-x pulse only while the diagram
+  // is on screen, the tab is visible, and motion is allowed.
+  for (const fig of document.querySelectorAll<HTMLElement>("[data-flow]")) {
+    let onScreen = false;
+    const sync = () => fig.classList.toggle("is-flowing", onScreen && motionAllowed());
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        for (const e of entries) onScreen = e.isIntersecting;
+        sync();
+      }).observe(fig);
+    }
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("vestra-motionchange", sync);
+    window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", sync);
+  }
+</script>

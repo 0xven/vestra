@@ -1,0 +1,42 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vestra-design",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "frontend",
+        "vite",
+        "frontend",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5181",
+        "--strictPort"
+      ],
+      "env": {
+        "NULLEXPERT_API_PORT": "8444"
+      },
+      "port": 5181
+    },
+    {
+      "name": "site-worker",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd site && npx wrangler dev --ip 127.0.0.1 --port 8787 --local-upstream 127.0.0.1:8787"
+      ],
+      "port": 8787
+    },
+    {
+      "name": "site-dev",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd site && npx astro dev --host 127.0.0.1 --port 4330"
+      ],
+      "port": 4330
+    }
+  ]
+}

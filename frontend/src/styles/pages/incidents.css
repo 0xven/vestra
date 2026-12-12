@@ -1,0 +1,14 @@
+/* Incidents page (/incidents). Tokens and shared primitives come from foundation.css. */
+.incident-actions { display: grid; gap: 12px; }
+.incident-action { display: grid; gap: 4px; justify-items: start; }
+.incident-action small { color: var(--muted); font-size: var(--text-xs); line-height: 1.45; }
+.incident-checklist { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.incident-checklist li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: var(--text-sm); }
+.incident-checklist li span { color: var(--muted); }
+.incident-checklist li.is-done span { color: var(--green-ink); }
+.incident-facts { display: grid; grid-template-columns: minmax(110px, 30%) 1fr; gap: 8px 14px; margin: 0; font-size: var(--text-sm); }
+.incident-facts dt { color: var(--muted); font-weight: 620; }
+.incident-facts dd { margin: 0; color: var(--ink-2); line-height: 1.55; white-space: pre-wrap; }
+.incident-timeline { display: grid; gap: 10px; margin: 0 0 14px; padding: 0; list-style: none; font-size: var(--text-sm); }
+.incident-timeline li { display: grid; gap: 2px; }
+.incident-timeline time { color: var(--muted); font-size: var(--text-xs); }

@@ -1,0 +1,11 @@
+---
+// The founder note, signed by role only. No personal name, no biography.
+import { FOUNDER_NOTE } from "../../data/company";
+---
+
+<figure class="note founder-note">
+  <blockquote>
+    {FOUNDER_NOTE.map((p, i) => <p class:list={[i === 0 && "first"]}>{p}</p>)}
+  </blockquote>
+  <figcaption>Founder, Vestra</figcaption>
+</figure>

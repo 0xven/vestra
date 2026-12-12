@@ -1,0 +1,43 @@
+---
+// Now, Next, and Later from horizons(). Hollow marks, kind labels, no dates.
+// Each item that is not live links into the contact form as an interest.
+import TierPill from "../TierPill.astro";
+import { horizons } from "../../data/company";
+
+const list = horizons();
+---
+
+<div class="horizons">
+  {
+    list.map((h) => (
+      <section class="horizon" aria-labelledby={`h-${h.key}`} data-reveal>
+        <header>
+          <h3 id={`h-${h.key}`}>{h.label}</h3>
+          <p>{h.blurb}</p>
+        </header>
+        {h.items.length > 0 ? (
+          <ul class="items">
+            {h.items.map((i) => (
+              <li>
+                <span class="mark hollow" aria-hidden="true" />
+                <div class="what">
+                  <span class="name">{i.name}</span>
+                  <span class="kind">{i.kind}</span>
+                </div>
+                <TierPill tier={i.tier} />
+                {i.tier !== "live" && (
+                  <a class="need" href={`/contact?kind=interest&item=${i.id}`} aria-label={`I need this: ${i.name}`}>
+                    I need this
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="empty">Nothing is listed in this horizon right now.</p>
+        )}
+        {h.more > 0 && <p class="more">+{h.more} more planned</p>}
+      </section>
+    ))
+  }
+</div>

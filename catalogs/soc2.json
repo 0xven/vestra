@@ -1,0 +1,1192 @@
+{
+  "_meta": {
+    "framework": "SOC 2",
+    "framework_full_name": "SOC 2 (Trust Services Criteria for Security, Availability, Processing Integrity, Confidentiality, and Privacy)",
+    "version": "2017 Trust Services Criteria, with the 2022 revised points of focus",
+    "version_published": "2022-01-01",
+    "publisher": "American Institute of Certified Public Accountants (AICPA)",
+    "source_url": "https://www.aicpa-cima.com/resources/download/trust-services-criteria-for-security-availability-processing-integrity-confidentiality-and-privacy-2017",
+    "note": "Every summary and point of focus here is an original short paraphrase written for navigation inside Vestra, not the standard's text. The Trust Services Criteria and their points of focus are copyright AICPA and must be read from the AICPA publication. Verify wording, applicability, and points of focus against the official document before relying on any entry for an assessment.",
+    "scope_note": "This catalog models all 61 criteria of the 2017 Trust Services Criteria (2022 points of focus): the 33 Common Criteria (security, required in every SOC 2 report) plus Availability, Confidentiality, Processing Integrity, and Privacy. Which optional categories are in scope is chosen per SOC 2 program.",
+    "status_legend": {
+      "automatable": "Can be checked programmatically through a vendor API with no human judgment required",
+      "hybrid": "Partially automatable: configuration can be read through an API but the pass or fail decision needs human interpretation, or evidence mixes an automated pull with a manual attestation",
+      "manual": "Requires a human process, document review, interview, or physical verification, and is not automatable by this tool"
+    },
+    "field_legend": {
+      "check_modules": "Empty means no automated check exists yet. Each entry must correspond to a real module in src/checks/ and must be registered in src/runner.py before it proves anything.",
+      "category": "The Trust Services Category the criterion belongs to. Security is required; the others are chosen per program.",
+      "points_of_focus": "Original short paraphrases of the themes an auditor considers. Not the AICPA points of focus text.",
+      "coso_principle": "The COSO 2013 internal control principle that CC1 to CC5 restate."
+    },
+    "categories": [
+      {
+        "id": "security",
+        "title": "Security",
+        "required": true,
+        "description": "The Common Criteria, CC1 to CC9. Included in every SOC 2 report."
+      },
+      {
+        "id": "availability",
+        "title": "Availability",
+        "required": false,
+        "description": "Additional criteria for keeping the system available as committed."
+      },
+      {
+        "id": "processing_integrity",
+        "title": "Processing Integrity",
+        "required": false,
+        "description": "Additional criteria for complete, accurate, timely, and authorized processing."
+      },
+      {
+        "id": "confidentiality",
+        "title": "Confidentiality",
+        "required": false,
+        "description": "Additional criteria for protecting information designated as confidential."
+      },
+      {
+        "id": "privacy",
+        "title": "Privacy",
+        "required": false,
+        "description": "Additional criteria for collecting, using, keeping, disclosing, and disposing of personal information."
+      }
+    ]
+  },
+  "requirement_families": [
+    {
+      "id": "cc1",
+      "title": "Control Environment",
+      "phase": "tracked",
+      "category": "security",
+      "controls": [
+        {
+          "control_id": "CC1.1",
+          "summary": "Leadership sets, models, and upholds expectations for integrity and ethical conduct.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the code of conduct policy and its attestation fan out.",
+          "category": "security",
+          "points_of_focus": [
+            "Leaders show the expected conduct through their own decisions",
+            "A written code of conduct states what behavior is expected",
+            "Adherence to the code is checked for staff and contractors",
+            "Departures from the code are handled promptly and consistently"
+          ],
+          "coso_principle": 1
+        },
+        {
+          "control_id": "CC1.2",
+          "summary": "A governing body that is independent of management oversees how internal control is designed and run.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the board or governing body charter and meeting minutes covering security oversight.",
+          "category": "security",
+          "points_of_focus": [
+            "Oversight duties of the governing body are written down",
+            "Members bring the skills needed to question management",
+            "Members keep enough independence to judge objectively",
+            "Oversight reaches control design, operation, and results"
+          ],
+          "coso_principle": 2
+        },
+        {
+          "control_id": "CC1.3",
+          "summary": "Management, with board oversight, sets up structures, reporting lines, and authority to pursue objectives.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the org chart and documented security ownership.",
+          "category": "security",
+          "points_of_focus": [
+            "Structures cover every part of the organization that runs the system",
+            "Reporting lines let information reach the right decision makers",
+            "Authority and responsibility are assigned and kept within limits",
+            "Roles of vendors and other outside parties are defined"
+          ],
+          "coso_principle": 3
+        },
+        {
+          "control_id": "CC1.4",
+          "summary": "The organization hires, develops, and keeps people with the skills its objectives need.",
+          "status": "hybrid",
+          "check_modules": [
+            "bamboohr_workforce_offboarding"
+          ],
+          "notes": "Evidence is hiring, background check, onboarding, and security training records.",
+          "category": "security",
+          "points_of_focus": [
+            "Expected competence is set out in policies and job descriptions",
+            "Skill gaps are found and closed",
+            "Background checks are done in line with role sensitivity",
+            "Training and mentoring keep skills current",
+            "Succession plans exist for key roles"
+          ],
+          "coso_principle": 4
+        },
+        {
+          "control_id": "CC1.5",
+          "summary": "People are held answerable for the internal control duties assigned to them.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the assigned owner on each mapped policy and control record, plus performance review records where security responsibilities are graded.",
+          "category": "security",
+          "points_of_focus": [
+            "Accountability is built into roles and reporting lines",
+            "Performance measures and incentives reflect control duties",
+            "Excessive pressure on staff is watched for and reduced",
+            "Failures to meet duties lead to proportionate consequences"
+          ],
+          "coso_principle": 5
+        }
+      ]
+    },
+    {
+      "id": "cc2",
+      "title": "Communication and Information",
+      "phase": "tracked",
+      "category": "security",
+      "controls": [
+        {
+          "control_id": "CC2.1",
+          "summary": "The organization gathers or creates relevant, reliable information that supports internal control.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the asset and data inventory plus documented information requirements for key processes.",
+          "category": "security",
+          "points_of_focus": [
+            "Information needed to run controls is identified",
+            "Both internal and external sources are used",
+            "Raw data is processed into usable information",
+            "Information is kept accurate, complete, and timely",
+            "An inventory of information assets is maintained"
+          ],
+          "coso_principle": 13
+        },
+        {
+          "control_id": "CC2.2",
+          "summary": "Information about objectives and control duties is shared inside the organization so people can do their part.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is policy acknowledgement records, security awareness training, and an internal reporting channel.",
+          "category": "security",
+          "points_of_focus": [
+            "Staff learn their control duties and the objectives behind them",
+            "Management and the governing body exchange relevant information",
+            "A separate channel exists for raising concerns confidentially",
+            "Staff understand the system and the commitments made to customers",
+            "Security awareness training is delivered and tracked"
+          ],
+          "coso_principle": 14
+        },
+        {
+          "control_id": "CC2.3",
+          "summary": "The organization exchanges information about internal control with outside parties.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is customer facing commitments, the trust center, vendor communications, and an external reporting channel.",
+          "category": "security",
+          "points_of_focus": [
+            "Commitments and system information are shared with customers",
+            "Vendors and partners receive the requirements that apply to them",
+            "Outside parties have a way to report problems or concerns",
+            "Changes and incidents that affect users are communicated"
+          ],
+          "coso_principle": 15
+        }
+      ]
+    },
+    {
+      "id": "cc3",
+      "title": "Risk Assessment",
+      "phase": "tracked",
+      "category": "security",
+      "controls": [
+        {
+          "control_id": "CC3.1",
+          "summary": "Objectives are stated clearly enough that the risks to them can be found and judged.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is documented security objectives and service commitments tied to the risk register.",
+          "category": "security",
+          "points_of_focus": [
+            "Operational objectives reflect the commitments made to customers",
+            "Reporting objectives are defined",
+            "Legal and regulatory objectives are identified",
+            "Tolerances for variation from objectives are set"
+          ],
+          "coso_principle": 6
+        },
+        {
+          "control_id": "CC3.2",
+          "summary": "Risks to objectives are found across the organization and analyzed to decide how to handle them.",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Evidence is the Vestra risk register with scored likelihood and impact and a recorded treatment for each risk.",
+          "category": "security",
+          "points_of_focus": [
+            "Risk is considered at organization, unit, and function level",
+            "Internal and external factors, including threats and vulnerabilities, are considered",
+            "The right levels of management take part",
+            "Likelihood and impact are estimated",
+            "A response is chosen for each significant risk",
+            "Risks from vendors and business partners are included"
+          ],
+          "coso_principle": 7
+        },
+        {
+          "control_id": "CC3.3",
+          "summary": "The chance of fraud is weighed as part of assessing risk.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is a fraud risk section in the risk assessment.",
+          "category": "security",
+          "points_of_focus": [
+            "Different kinds of fraud are considered",
+            "Incentives and pressures that could lead to fraud are reviewed",
+            "Opportunities for misuse, including through technology, are reviewed",
+            "Attitudes and rationalizations are considered"
+          ],
+          "coso_principle": 8
+        },
+        {
+          "control_id": "CC3.4",
+          "summary": "Changes that could materially affect internal control are spotted and assessed.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the risk register review cadence and the significant changes log.",
+          "category": "security",
+          "points_of_focus": [
+            "Shifts in the external environment are reviewed",
+            "Changes to the business model or services are reviewed",
+            "Leadership changes are considered",
+            "New technology and vendor changes are considered"
+          ],
+          "coso_principle": 9
+        }
+      ]
+    },
+    {
+      "id": "cc4",
+      "title": "Monitoring Activities",
+      "phase": "tracked",
+      "category": "security",
+      "controls": [
+        {
+          "control_id": "CC4.1",
+          "summary": "Ongoing and separate evaluations confirm that each part of internal control is present and working.",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Partly evidenced by Vestra control monitors and registered checks. Independent assessments and penetration tests remain document evidence.",
+          "category": "security",
+          "points_of_focus": [
+            "A mix of continuous and periodic evaluations is used",
+            "Evaluations start from a known baseline",
+            "Evaluators understand what they are reviewing",
+            "Scope and frequency follow risk",
+            "Independent evaluations, such as penetration tests, are included"
+          ],
+          "coso_principle": 16
+        },
+        {
+          "control_id": "CC4.2",
+          "summary": "Control weaknesses are evaluated and reported in time to the people who must correct them.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the remediation task trail for failing checks, monitors, and audit findings.",
+          "category": "security",
+          "points_of_focus": [
+            "Evaluation results are assessed",
+            "Deficiencies go to the parties responsible for fixing them",
+            "Significant deficiencies reach senior management and the governing body",
+            "Corrective actions are tracked to completion"
+          ],
+          "coso_principle": 17
+        }
+      ]
+    },
+    {
+      "id": "cc5",
+      "title": "Control Activities",
+      "phase": "tracked",
+      "category": "security",
+      "controls": [
+        {
+          "control_id": "CC5.1",
+          "summary": "Control activities are selected and built to bring risk down to an acceptable level.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the control matrix linking each risk to the controls that treat it.",
+          "category": "security",
+          "points_of_focus": [
+            "Controls are tied to the results of the risk assessment",
+            "Factors specific to the organization are taken into account",
+            "Relevant business processes are covered",
+            "Preventive, detective, manual, and automated controls are combined",
+            "Segregation of duties is applied or compensated for"
+          ],
+          "coso_principle": 10
+        },
+        {
+          "control_id": "CC5.2",
+          "summary": "General controls over technology are selected and built to support objectives.",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Registered vendor checks evidence individual technology controls. The selection of general controls remains a human design decision.",
+          "category": "security",
+          "points_of_focus": [
+            "Dependence between business processes and technology is understood",
+            "Controls over technology infrastructure are defined",
+            "Security management controls are defined",
+            "Controls over acquiring, building, and maintaining technology are defined"
+          ],
+          "coso_principle": 11
+        },
+        {
+          "control_id": "CC5.3",
+          "summary": "Control activities are put in place through policies that set expectations and procedures that carry them out.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the policy library with owners, approval history, and review dates.",
+          "category": "security",
+          "points_of_focus": [
+            "Policies and procedures support management's directives",
+            "Responsibility for carrying them out is assigned",
+            "Activities are performed on time",
+            "Exceptions lead to corrective action",
+            "Policies are reviewed periodically and updated"
+          ],
+          "coso_principle": 12
+        }
+      ]
+    },
+    {
+      "id": "cc6",
+      "title": "Logical and Physical Access Controls",
+      "phase": "tracked",
+      "category": "security",
+      "controls": [
+        {
+          "control_id": "CC6.1",
+          "summary": "Logical access software, infrastructure, and architecture protect information assets against security events.",
+          "status": "hybrid",
+          "check_modules": [
+            "entra_mfa_coverage",
+            "entra_password_policy",
+            "github_org_two_factor",
+            "github_secret_scanning",
+            "aws_iam_mfa_root",
+            "aws_rds_encryption",
+            "okta_mfa_enforcement",
+            "gws_two_step_verification",
+            "slack_workspace_security",
+            "digitalocean_database_security",
+            "auth0_mfa_policy",
+            "auth0_attack_protection",
+            "jumpcloud_user_mfa",
+            "onelogin_mfa_users",
+            "gitlab_group_two_factor",
+            "bitbucket_workspace_access",
+            "sentry_org_security_controls",
+            "snowflake_mfa_and_network_policy",
+            "mcp_server_governance"
+          ],
+          "notes": "Multi-factor enforcement across Entra ID, AWS IAM, Okta, Google Workspace, GitHub, and Slack, plus Entra password policy, GitHub secret scanning, and AWS RDS encryption at rest are the automatable facets of this criterion. Broader access architecture review and asset inventory remain human evidence.",
+          "category": "security",
+          "points_of_focus": [
+            "Information assets are inventoried",
+            "Access to assets is restricted to what is needed",
+            "Users are identified and authenticated, including with multiple factors",
+            "Networks are segmented and access points are managed",
+            "Credentials and encryption keys are protected",
+            "Sensitive data at rest is encrypted"
+          ]
+        },
+        {
+          "control_id": "CC6.2",
+          "summary": "New users are registered and approved before they get credentials, and access is removed once it is no longer authorized.",
+          "status": "hybrid",
+          "check_modules": [
+            "entra_stale_accounts",
+            "okta_inactive_users",
+            "onelogin_inactive_users",
+            "bamboohr_workforce_offboarding",
+            "rippling_employee_lifecycle"
+          ],
+          "notes": "Automated as timely removal of stale or inactive accounts. Approval at hire and periodic access reviews are human processes evidenced by onboarding records and access review campaigns.",
+          "category": "security",
+          "points_of_focus": [
+            "Access is approved before credentials are issued",
+            "Access is removed promptly when someone leaves",
+            "Accounts are reviewed on a schedule",
+            "Inactive accounts are disabled"
+          ]
+        },
+        {
+          "control_id": "CC6.3",
+          "summary": "Access is granted, changed, and removed by role, applying least privilege and segregation of duties.",
+          "status": "hybrid",
+          "check_modules": [
+            "entra_privileged_roles",
+            "okta_admin_roles",
+            "gws_super_admins",
+            "vercel_team_sso_access",
+            "kubernetes_rbac_cluster_admins",
+            "bitbucket_workspace_access",
+            "circleci_context_restrictions",
+            "snowflake_accountadmin_least_privilege",
+            "mcp_server_governance"
+          ],
+          "notes": "Automated as continuous visibility into privileged role assignments. The access design and periodic reviews remain human processes evidenced by access review campaigns.",
+          "category": "security",
+          "points_of_focus": [
+            "Access is granted by role",
+            "Changes to access are approved",
+            "Access is adjusted when a person changes role",
+            "Least privilege is applied, especially for administrators",
+            "Conflicting duties are separated"
+          ]
+        },
+        {
+          "control_id": "CC6.4",
+          "summary": "Physical access to facilities and protected assets is limited to authorized people.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the data center provider's physical access attestation (for cloud-hosted infrastructure) plus office badge access records.",
+          "category": "security",
+          "points_of_focus": [
+            "Physical access is approved before it is granted",
+            "Physical access is removed when no longer needed",
+            "Physical access lists are reviewed",
+            "Responsibilities of hosting providers are understood"
+          ]
+        },
+        {
+          "control_id": "CC6.5",
+          "summary": "Protection over physical assets ends only after data on them can no longer be read or recovered.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the asset and media disposal and sanitization record.",
+          "category": "security",
+          "points_of_focus": [
+            "Assets holding data are identified before disposal",
+            "Approved wiping or destruction methods are used",
+            "Disposal is recorded",
+            "Assets leaving the organization's custody are tracked"
+          ]
+        },
+        {
+          "control_id": "CC6.6",
+          "summary": "Logical access measures defend against threats that originate outside the system boundary.",
+          "status": "hybrid",
+          "check_modules": [
+            "entra_conditional_access",
+            "cloudflare_waf_managed_rules",
+            "aws_s3_public_access",
+            "gcp_gcs_public_access",
+            "azure_storage_security",
+            "digitalocean_firewalls",
+            "vercel_project_deployment_protection",
+            "kubernetes_pod_security",
+            "auth0_attack_protection",
+            "fastly_waf_and_logging",
+            "snowflake_mfa_and_network_policy",
+            "mongodb_atlas_network_access"
+          ],
+          "notes": "Automated as tenant-wide conditional access enforcement and the Cloudflare web application firewall managed rules state. Intrusion detection and other boundary defenses remain human evidence.",
+          "category": "security",
+          "points_of_focus": [
+            "Access from outside the boundary is restricted",
+            "Remote access requires strong authentication",
+            "Boundary defenses such as firewalls and web application firewalls are in place",
+            "Attempts to breach the boundary are detected"
+          ]
+        },
+        {
+          "control_id": "CC6.7",
+          "summary": "Movement of information is limited to authorized parties and processes, and data is protected while in transit.",
+          "status": "hybrid",
+          "check_modules": [
+            "cloudflare_tls_minimum",
+            "cloudflare_always_use_https",
+            "azure_storage_security",
+            "fastly_tls_configuration",
+            "mongodb_atlas_cluster_security",
+            "stripe_webhook_tls_security"
+          ],
+          "notes": "Automated as the minimum TLS version and the always use HTTPS setting on public Cloudflare zones. Restrictions on internal data movement (DLP, removable media) remain a human process.",
+          "category": "security",
+          "points_of_focus": [
+            "Data transmission is restricted to authorized parties",
+            "Data in transit is encrypted",
+            "Removable media use is controlled",
+            "Endpoints and mobile devices are protected"
+          ]
+        },
+        {
+          "control_id": "CC6.8",
+          "summary": "Unauthorized or malicious software is prevented or detected, and acted on.",
+          "status": "hybrid",
+          "check_modules": [
+            "intune_device_compliance",
+            "kubernetes_pod_security",
+            "jumpcloud_device_encryption",
+            "crowdstrike_sensor_coverage",
+            "sentinelone_agent_health",
+            "kandji_device_encryption",
+            "kandji_os_compliance",
+            "jamf_filevault_encryption",
+            "jamf_endpoint_compliance"
+          ],
+          "notes": "Partly automated as Intune device compliance. Anti-malware detection reporting and software installation controls remain document evidence.",
+          "category": "security",
+          "points_of_focus": [
+            "Who can install software is restricted",
+            "Unauthorized changes to software are detected",
+            "Anti-malware tools are deployed and kept current",
+            "Device compliance policies are enforced",
+            "Infected or noncompliant systems are contained"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cc7",
+      "title": "System Operations",
+      "phase": "tracked",
+      "category": "security",
+      "controls": [
+        {
+          "control_id": "CC7.1",
+          "summary": "Detection and monitoring find configuration changes and new vulnerabilities that could weaken security.",
+          "status": "hybrid",
+          "check_modules": [
+            "github_dependabot_alerts",
+            "snyk_critical_vulnerabilities",
+            "snyk_project_coverage",
+            "wiz_critical_issues",
+            "wiz_cloud_account_scanning",
+            "mcp_tool_evidence_check"
+          ],
+          "notes": "Partly automated as open Dependabot alerts on GitHub repositories. Infrastructure vulnerability scanning and configuration baselines remain evidence from the vulnerability register and documents.",
+          "category": "security",
+          "points_of_focus": [
+            "Configuration standards are defined",
+            "Changes to configuration are monitored",
+            "Infrastructure is scanned for vulnerabilities",
+            "Software dependencies are tracked for known vulnerabilities",
+            "Findings are fixed within set timeframes"
+          ]
+        },
+        {
+          "control_id": "CC7.2",
+          "summary": "System components are watched for unusual activity that could signal an attack, error, or failure, and that activity is analyzed.",
+          "status": "hybrid",
+          "check_modules": [
+            "aws_cloudtrail_enabled",
+            "gcp_audit_logging",
+            "azure_activity_log_alerts",
+            "fastly_waf_and_logging",
+            "datadog_security_monitoring",
+            "datadog_log_indexes",
+            "wiz_critical_issues",
+            "mongodb_atlas_cluster_security",
+            "mcp_tool_evidence_check"
+          ],
+          "notes": "Automated as AWS CloudTrail multi-region logging verification. Broader alerting rules and samples of reviewed alerts remain human evidence.",
+          "category": "security",
+          "points_of_focus": [
+            "What to monitor is defined",
+            "Security relevant events are logged",
+            "Alerts are raised on suspicious activity",
+            "Unusual activity is analyzed",
+            "Monitoring tools are kept up to date"
+          ]
+        },
+        {
+          "control_id": "CC7.3",
+          "summary": "Security events are evaluated to decide whether they are incidents that threaten objectives.",
+          "status": "hybrid",
+          "check_modules": [
+            "crowdstrike_open_detections"
+          ],
+          "notes": "Evidence is the Vestra incident register with triage records.",
+          "category": "security",
+          "points_of_focus": [
+            "Response procedures define how events are triaged",
+            "Events are assessed to decide whether they are incidents",
+            "Effects on data and systems are assessed",
+            "Incidents that may need notification are identified"
+          ]
+        },
+        {
+          "control_id": "CC7.4",
+          "summary": "Confirmed security incidents are handled through a defined response program to understand, contain, fix, and communicate them.",
+          "status": "hybrid",
+          "check_modules": [
+            "pagerduty_oncall_coverage",
+            "pagerduty_incident_response"
+          ],
+          "notes": "Evidence is incident records with containment, resolution, and post-incident review, plus incident response tabletop exercises.",
+          "category": "security",
+          "points_of_focus": [
+            "Response roles are assigned",
+            "Incidents are contained",
+            "Root cause is found",
+            "Fixes are made and verified",
+            "Affected parties are informed",
+            "The response plan is tested and improved"
+          ]
+        },
+        {
+          "control_id": "CC7.5",
+          "summary": "Recovery activities restore normal operations after security incidents.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is incident recovery records and continuity exercises.",
+          "category": "security",
+          "points_of_focus": [
+            "Affected systems are restored",
+            "Recovery status is communicated",
+            "Lessons learned are captured",
+            "Plans and controls are updated after recovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cc8",
+      "title": "Change Management",
+      "phase": "tracked",
+      "category": "security",
+      "controls": [
+        {
+          "control_id": "CC8.1",
+          "summary": "Changes to infrastructure, data, software, and procedures follow a controlled path from approval through release.",
+          "status": "hybrid",
+          "check_modules": [
+            "github_branch_protection",
+            "jira_change_tracking",
+            "gitlab_branch_protection",
+            "bitbucket_branch_restrictions",
+            "circleci_context_restrictions",
+            "linear_change_tracking"
+          ],
+          "notes": "Automated as branch protection (required review, status checks, no force pushes) on the default branch of every active repository. Infrastructure and procedure changes remain human evidence.",
+          "category": "security",
+          "points_of_focus": [
+            "Changes are requested and approved before work starts",
+            "Changes are tested before release",
+            "Code changes are reviewed by someone other than the author",
+            "Emergency changes follow a defined path and are reviewed afterward",
+            "Baseline configurations are maintained",
+            "Development and production are kept separate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cc9",
+      "title": "Risk Mitigation",
+      "phase": "tracked",
+      "category": "security",
+      "controls": [
+        {
+          "control_id": "CC9.1",
+          "summary": "Risks from possible business disruption are identified, and mitigation activities are chosen and developed.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the business continuity plan, continuity exercises, and insurance coverage.",
+          "category": "security",
+          "points_of_focus": [
+            "Business continuity and disaster recovery plans exist",
+            "Insurance is considered to offset loss",
+            "Mitigation options are chosen for disruption risks"
+          ]
+        },
+        {
+          "control_id": "CC9.2",
+          "summary": "Risks tied to vendors and business partners are assessed and managed.",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Evidence is the Vestra vendor register with risk tiers, reviews, and contract documents.",
+          "category": "security",
+          "points_of_focus": [
+            "Requirements for vendors are set in agreements",
+            "Vendor risk is assessed before and during the relationship",
+            "Vendor performance and compliance are monitored",
+            "Vendor exceptions are handled",
+            "Offboarding of vendors is planned"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "title": "Availability",
+      "phase": "tracked",
+      "category": "availability",
+      "controls": [
+        {
+          "control_id": "A1.1",
+          "summary": "Current capacity and usage are tracked and evaluated so demand can be met and growth planned.",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Capacity metrics can be read from cloud provider APIs in a later phase. Evidence today is capacity reviews.",
+          "category": "availability",
+          "points_of_focus": [
+            "Capacity use is measured",
+            "Future demand is forecast",
+            "Capacity additions are planned before limits are reached"
+          ]
+        },
+        {
+          "control_id": "A1.2",
+          "summary": "Environmental protections, backups, and recovery infrastructure are put in place and maintained to meet availability objectives.",
+          "status": "hybrid",
+          "check_modules": [
+            "digitalocean_database_security",
+            "pagerduty_oncall_coverage",
+            "mongodb_atlas_cluster_security"
+          ],
+          "notes": "Evidence is backup configuration, hosting provider environmental attestations, and backup restore exercises.",
+          "category": "availability",
+          "points_of_focus": [
+            "Environmental threats are identified",
+            "Environmental protections are in place and monitored",
+            "Data is backed up and backups are monitored",
+            "Alternate processing capacity is available",
+            "Recovery infrastructure is maintained"
+          ]
+        },
+        {
+          "control_id": "A1.3",
+          "summary": "Recovery plans are tested to show the system can be brought back.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is disaster recovery and backup restore exercises with RTO and RPO targets and actuals.",
+          "category": "availability",
+          "points_of_focus": [
+            "Recovery plans are tested on a set schedule",
+            "Tests use realistic disruption scenarios",
+            "Backup integrity is confirmed by restoring data",
+            "Results are recorded and plans are updated"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "title": "Confidentiality",
+      "phase": "tracked",
+      "category": "confidentiality",
+      "controls": [
+        {
+          "control_id": "C1.1",
+          "summary": "Confidential information is identified and protected in line with confidentiality objectives.",
+          "status": "hybrid",
+          "check_modules": [
+            "sentry_org_security_controls"
+          ],
+          "notes": "Evidence is the data classification policy and the asset inventory classification field.",
+          "category": "confidentiality",
+          "points_of_focus": [
+            "Confidential information is identified when received or created",
+            "Confidential information is protected from destruction or exposure",
+            "Retention periods are defined for confidential information"
+          ]
+        },
+        {
+          "control_id": "C1.2",
+          "summary": "Confidential information is disposed of once its retention period ends.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is disposal records and the retention schedule.",
+          "category": "confidentiality",
+          "points_of_focus": [
+            "Information due for disposal is identified",
+            "Confidential information is destroyed securely",
+            "Disposal is recorded"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pi1",
+      "title": "Processing Integrity",
+      "phase": "tracked",
+      "category": "processing_integrity",
+      "controls": [
+        {
+          "control_id": "PI1.1",
+          "summary": "Relevant, quality information about processing objectives and data definitions is obtained or produced and used.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is product specifications and data definitions for the in-scope system.",
+          "category": "processing_integrity",
+          "points_of_focus": [
+            "Processing specifications are defined",
+            "Data definitions are documented",
+            "Processing objectives are shared with those who need them"
+          ]
+        },
+        {
+          "control_id": "PI1.2",
+          "summary": "Controls over inputs make sure they are complete and accurate.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is input validation design and error handling records.",
+          "category": "processing_integrity",
+          "points_of_focus": [
+            "Input requirements are defined",
+            "Inputs are validated",
+            "Input errors are corrected",
+            "A record of inputs is kept"
+          ]
+        },
+        {
+          "control_id": "PI1.3",
+          "summary": "Processing controls produce complete, accurate, and timely results.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is processing monitoring and reconciliation records.",
+          "category": "processing_integrity",
+          "points_of_focus": [
+            "Processing specifications are followed",
+            "Processing errors are detected and corrected",
+            "Processing activities are tracked",
+            "Results are reconciled"
+          ]
+        },
+        {
+          "control_id": "PI1.4",
+          "summary": "Outputs are delivered completely, accurately, on time, and only to intended recipients.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is output distribution controls and delivery monitoring.",
+          "category": "processing_integrity",
+          "points_of_focus": [
+            "Outputs are protected from unauthorized change",
+            "Distribution is limited to intended recipients",
+            "Outputs are checked for completeness and accuracy"
+          ]
+        },
+        {
+          "control_id": "PI1.5",
+          "summary": "Stored inputs, items in processing, and outputs are kept complete and accurate and are protected.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is storage integrity controls, backups, and retention records.",
+          "category": "processing_integrity",
+          "points_of_focus": [
+            "Stored data is protected from unauthorized change",
+            "Integrity checks are run on stored data",
+            "Stored data is backed up",
+            "Retention is defined and followed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "title": "Privacy: Notice",
+      "phase": "tracked",
+      "category": "privacy",
+      "controls": [
+        {
+          "control_id": "P1.1",
+          "summary": "Data subjects get a notice explaining how their personal information is handled.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the published privacy notice and its change history.",
+          "category": "privacy",
+          "points_of_focus": [
+            "A notice is provided to data subjects",
+            "The notice is given at or before collection",
+            "The notice is clear and easy to find",
+            "The notice is updated when practices change"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Privacy: Choice and Consent",
+      "phase": "tracked",
+      "category": "privacy",
+      "controls": [
+        {
+          "control_id": "P2.1",
+          "summary": "Data subjects are told their choices about their personal information, and consent is obtained and recorded where needed.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is consent records and the choice options in the product.",
+          "category": "privacy",
+          "points_of_focus": [
+            "Available choices are explained",
+            "Consent is obtained before collection where required",
+            "Explicit consent is obtained for sensitive information",
+            "The effect of declining is explained"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Privacy: Collection",
+      "phase": "tracked",
+      "category": "privacy",
+      "controls": [
+        {
+          "control_id": "P3.1",
+          "summary": "Personal information is collected only as needed for the stated privacy objectives.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the record of processing activities with purpose and data categories.",
+          "category": "privacy",
+          "points_of_focus": [
+            "Collection is limited to what is needed",
+            "Collection uses fair and lawful means",
+            "Information from third parties is checked for proper sourcing",
+            "Data subjects are told when new sources are used"
+          ]
+        },
+        {
+          "control_id": "P3.2",
+          "summary": "Where explicit consent is required for collection, data subjects are told and their consent is recorded.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is explicit consent records.",
+          "category": "privacy",
+          "points_of_focus": [
+            "Situations needing explicit consent are identified",
+            "Explicit consent is obtained",
+            "Consent is recorded"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Privacy: Use, Retention, and Disposal",
+      "phase": "tracked",
+      "category": "privacy",
+      "controls": [
+        {
+          "control_id": "P4.1",
+          "summary": "Personal information is used only for the purposes the organization has committed to.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the record of processing activities and purpose reviews.",
+          "category": "privacy",
+          "points_of_focus": [
+            "Use is limited to stated purposes",
+            "New uses are reviewed before they start",
+            "Staff are trained on permitted uses"
+          ]
+        },
+        {
+          "control_id": "P4.2",
+          "summary": "Personal information is kept only as long as needed to meet objectives.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the retention schedule.",
+          "category": "privacy",
+          "points_of_focus": [
+            "Retention periods are defined",
+            "Retained information is protected",
+            "Retention is reviewed"
+          ]
+        },
+        {
+          "control_id": "P4.3",
+          "summary": "Personal information is disposed of securely once it is no longer needed.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is deletion request handling and disposal records.",
+          "category": "privacy",
+          "points_of_focus": [
+            "Disposal requests are captured",
+            "Information is destroyed securely",
+            "Disposal is recorded"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Privacy: Access",
+      "phase": "tracked",
+      "category": "privacy",
+      "controls": [
+        {
+          "control_id": "P5.1",
+          "summary": "Data subjects can see and review their personal information on request, once their identity is confirmed.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the data subject request log.",
+          "category": "privacy",
+          "points_of_focus": [
+            "Requester identity is verified",
+            "Access is provided in a usable form",
+            "Refusals are explained to the requester"
+          ]
+        },
+        {
+          "control_id": "P5.2",
+          "summary": "Data subjects can correct or add to their personal information, and corrections are passed to third parties where needed.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the data subject request log with correction outcomes.",
+          "category": "privacy",
+          "points_of_focus": [
+            "Correction requests are handled",
+            "Refusals are explained to the requester",
+            "Corrections are sent to third parties that received the information"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "Privacy: Disclosure and Notification",
+      "phase": "tracked",
+      "category": "privacy",
+      "controls": [
+        {
+          "control_id": "P6.1",
+          "summary": "Personal information is disclosed to third parties only for stated purposes and with consent where required.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the subprocessor list and data processing agreements.",
+          "category": "privacy",
+          "points_of_focus": [
+            "Disclosures are limited to stated purposes",
+            "Consent is obtained for disclosures where required",
+            "Third parties are bound to protect the information"
+          ]
+        },
+        {
+          "control_id": "P6.2",
+          "summary": "Authorized disclosures of personal information are recorded completely and accurately.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the disclosure log.",
+          "category": "privacy",
+          "points_of_focus": [
+            "A record of disclosures is kept",
+            "Records show the recipient and the purpose",
+            "Records are retained"
+          ]
+        },
+        {
+          "control_id": "P6.3",
+          "summary": "Unauthorized disclosures, including breaches, are recorded completely and accurately.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is incident records flagged as involving personal information.",
+          "category": "privacy",
+          "points_of_focus": [
+            "Unauthorized disclosures are recorded",
+            "Records capture what information was involved",
+            "Records support later notification decisions"
+          ]
+        },
+        {
+          "control_id": "P6.4",
+          "summary": "Vendors and other third parties with access to personal information commit to protecting it, and their compliance is checked.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is vendor agreements and vendor reviews in the Vestra vendor register.",
+          "category": "privacy",
+          "points_of_focus": [
+            "Privacy commitments are included in agreements",
+            "Third party compliance is assessed periodically",
+            "Corrective action is taken when a third party falls short"
+          ]
+        },
+        {
+          "control_id": "P6.5",
+          "summary": "Vendors and other third parties report unauthorized disclosures of personal information to the organization.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is breach notification clauses in vendor agreements.",
+          "category": "privacy",
+          "points_of_focus": [
+            "Notification duties are written into agreements",
+            "A process exists to receive vendor reports",
+            "Vendor reports feed the incident process"
+          ]
+        },
+        {
+          "control_id": "P6.6",
+          "summary": "Affected data subjects, regulators, and others are notified of breaches in a timely way.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the breach notification procedure and notification records.",
+          "category": "privacy",
+          "points_of_focus": [
+            "A notification process is defined",
+            "Notifications contain the required information",
+            "Notifications are sent within required timeframes"
+          ]
+        },
+        {
+          "control_id": "P6.7",
+          "summary": "Data subjects can obtain an account of the personal information held about them and how it was disclosed.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the data subject request log.",
+          "category": "privacy",
+          "points_of_focus": [
+            "Information held about a person can be identified",
+            "Disclosures of that information can be listed",
+            "Accounts are provided on request"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "title": "Privacy: Quality",
+      "phase": "tracked",
+      "category": "privacy",
+      "controls": [
+        {
+          "control_id": "P7.1",
+          "summary": "Personal information is kept accurate, complete, and relevant to its purpose.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is data quality procedures for personal information.",
+          "category": "privacy",
+          "points_of_focus": [
+            "Accuracy is checked at collection",
+            "Information is kept up to date",
+            "Irrelevant information is removed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "title": "Privacy: Monitoring and Enforcement",
+      "phase": "tracked",
+      "category": "privacy",
+      "controls": [
+        {
+          "control_id": "P8.1",
+          "summary": "Privacy inquiries, complaints, and disputes are handled, and compliance with privacy commitments is monitored.",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the privacy inquiry and complaint log plus periodic privacy compliance reviews.",
+          "category": "privacy",
+          "points_of_focus": [
+            "A channel for privacy inquiries and complaints exists",
+            "Complaints are resolved and the outcome recorded",
+            "Compliance with privacy commitments is reviewed",
+            "Corrective actions are tracked",
+            "Monitoring of privacy practices is ongoing"
+          ]
+        }
+      ]
+    }
+  ]
+}

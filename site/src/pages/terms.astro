@@ -1,0 +1,57 @@
+---
+// Terms for vestra.example. Every body string comes from TERMS_SECTIONS in
+// site.ts and is listed in PENDING_LEGAL_REVIEW until a legal read.
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
+import { TERMS_SECTIONS } from "../data/site";
+
+const slug = (t: string) =>
+  t
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+const sections = TERMS_SECTIONS.map((s) => ({ ...s, id: slug(s.title) }));
+---
+
+<!-- needs legal review: confirm before treating as final -->
+<Base
+  title="Terms | Vestra"
+  description="Plain terms for using the vestra.example website. These are a short draft pending legal review."
+  path="/terms"
+>
+  <PageHero lede="Plain terms for this website. This is a short draft and needs legal review before it is final.">
+    Terms for using this site.
+  </PageHero>
+
+  <Section id="terms">
+    <div class="reading">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ol>
+          {
+            sections.map((s) => (
+              <li>
+                <a href={`#${s.id}`}>{s.title}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <article class="doc" aria-label="Terms">
+        <p class="status-row">
+          <span class="tag boxed stale"><span class="mark hollow" aria-hidden="true"></span>Draft, pending legal review</span>
+          <span class="status-note">Use of the Vestra console is covered by your agreement with us.</span>
+        </p>
+        {
+          sections.map((s) => (
+            <section id={s.id} aria-labelledby={`${s.id}-title`}>
+              <h2 id={`${s.id}-title`}>{s.title}</h2>
+              <p>{s.body}</p>
+            </section>
+          ))
+        }
+      </article>
+    </div>
+  </Section>
+</Base>

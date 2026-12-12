@@ -1,0 +1,94 @@
+---
+// Privacy for vestra.example. Plain, specific, and short. The facts here are
+// checked by test/dist.test.ts against what the request handler does.
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
+
+const sections = [
+  {
+    id: "requests",
+    title: "The contact form and \"I need this\" requests",
+    body: "When you send a request through the contact form, or tell us you need a roadmap item with the \"I need this\" button, one email is sent to Vestra. It carries your name (contact form only), your work email, your company, your role (optional), the frameworks you ticked (optional), your message or note (optional), the item you asked about (for \"I need this\"), the time you submitted it, and your country, which Cloudflare works out from your IP address. The submission is not stored by this website: there is no database behind the forms. The copy we hold is the email in our inbox, which we keep only as long as we need it to reply and follow up.",
+  },
+  {
+    id: "processors",
+    title: "Who processes your request",
+    body: "Cloudflare hosts this website and processes each request to it, so it sees your IP address and the request itself. Resend is our email delivery provider: your submission is passed to Resend only to deliver that one email to us, and it is used for nothing else.",
+  },
+  {
+    id: "analytics",
+    title: "Analytics",
+    body: "When enabled, we use Cloudflare Web Analytics, which is cookieless. It measures page views without identifying individual visitors or building a profile of them.",
+  },
+  {
+    id: "cookies",
+    title: "Cookies",
+    body: "This website sets no tracking cookies and shows no cookie banner because there is nothing to consent to. The controls save theme and motion choices in local storage on this device. If storage is blocked, those choices last for the current page. The Vestra console at app.vestra.example uses an HttpOnly session cookie to keep you signed in, and that is covered by your agreement with us.",
+  },
+  {
+    id: "choices",
+    title: "Your choices",
+    body: "To ask what we hold about you, or to have an email deleted, write to us through the contact page.",
+  },
+];
+
+const summary = [
+  "Form requests are emailed to us, never kept in a database",
+  "No tracking cookies and no cookie banner",
+  "Analytics, when enabled, is cookieless",
+];
+---
+
+<Base
+  title="Privacy | Vestra"
+  description="What this website does with your data: contact form and I need this requests are emailed to us and not stored by the site, Cloudflare hosts the site and Resend delivers the email, analytics is cookieless, and there are no tracking cookies."
+  path="/privacy"
+>
+  <PageHero lede="Short and specific. This covers vestra.example, not the console.">What this site does with your data.</PageHero>
+
+  <Section id="policy">
+    <div class="reading">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ol>
+          {
+            sections.map((s) => (
+              <li>
+                <a href={`#${s.id}`}>{s.title}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <article class="doc" aria-label="Privacy">
+        <ul class="summary" aria-label="In short">
+          {
+            summary.map((s) => (
+              <li>
+                <span class="mark" aria-hidden="true" />
+                {s}
+              </li>
+            ))
+          }
+        </ul>
+        {
+          sections.map((s) => (
+            <section id={s.id} aria-labelledby={`${s.id}-title`}>
+              <h2 id={`${s.id}-title`}>{s.title}</h2>
+              <p>
+                {s.id === "choices" ? (
+                  <>
+                    To ask what we hold about you, or to have an email deleted, write to us through the <a href="/contact">contact page</a>.
+                  </>
+                ) : (
+                  s.body
+                )}
+              </p>
+            </section>
+          ))
+        }
+      </article>
+    </div>
+  </Section>
+</Base>

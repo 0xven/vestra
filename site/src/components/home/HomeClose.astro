@@ -1,0 +1,56 @@
+---
+import RequestForm from "../RequestForm.astro";
+import { REPLY_TIME } from "../../data/site";
+
+const ASSURANCES = [
+  {
+    title: "Read-only connector walkthrough",
+    body: "Inspect scoped read permissions, pre-save diagnostic probes, and exact check rules before connecting your own tenant.",
+  },
+  {
+    title: "Live evidence trail inspection",
+    body: "Follow a control from its non-demo check snapshot and SHA-256 digest through a frozen manifest and deterministic Audit ZIP.",
+  },
+  {
+    title: "Transparent hosting and security brief",
+    body: "Review PostgreSQL FORCE RLS isolation, write-only pgcrypto credential storage, and exact scope before anything starts.",
+  },
+];
+---
+
+<section id="close" class="home-close" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="close-shell">
+      <div class="close-grid">
+        <div class="close-copy" data-reveal>
+          <p class="eyebrow mono">START WITH REAL EVIDENCE</p>
+          <h2 id="close-title">See your real controls, not a slide deck.</h2>
+          <p class="lede">
+            Walk through automated checks, cross-framework common controls, the MCP server, and deterministic audit
+            packages with the builders who work on Vestra. We reply {REPLY_TIME}.
+          </p>
+
+          <ul class="close-assurances">
+            {ASSURANCES.map((item) => (
+              <li>
+                <span class="mark sm" aria-hidden="true"></span>
+                <div>
+                  <strong>{item.title}:</strong> {item.body}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div class="actions">
+            <a class="arrow-link" href="/pricing">Review pricing and pilot structure</a>
+            <a class="arrow-link" href="/security">Inspect the security architecture</a>
+          </div>
+        </div>
+
+        <div id="home-demo-panel" class="home-demo-panel" data-reveal>
+          <RequestForm prefix="home-demo" kind="demo" lockKind submitLabel="Request a demo" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

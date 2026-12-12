@@ -1,0 +1,163 @@
+---
+// Security: how Vestra protects customer evidence. Only controls that
+// are built and running are listed (auth, Postgres FORCE RLS, append-only
+// storage, pgcrypto vault, scoped tokens); no third-party certificate is claimed.
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
+import Button from "../components/Button.astro";
+import Closing from "../components/Closing.astro";
+import DataFlow from "../components/info/DataFlow.astro";
+import { EVIDENCE_HOME, OUR_SECURITY } from "../data/site";
+
+const specTiles = [
+  { label: "ISOLATION", value: "Postgres 16 FORCE ROW LEVEL SECURITY", note: "Per-transaction app.current_org and pool RESET ALL" },
+  { label: "EVIDENCE LEDGER", value: "Append-only + SHA-256", note: "Zero UPDATE, DELETE, or TRUNCATE on runtime role" },
+  { label: "CREDENTIAL VAULT", value: "pgcrypto write-only", note: "Server-held key, 4-char suffix hint only" },
+  { label: "CERTIFICATIONS", value: "None claimed", note: "Honest disclosure below; inspect live controls" },
+];
+
+const boundaries = [
+  {
+    kicker: "POSTGRES 16 / FORCE RLS",
+    title: "Database-enforced tenant isolation",
+    body: "Every tenant table enforces Postgres row level security with FORCE ROW LEVEL SECURITY bound to a transaction-local organization ID (SET LOCAL app.current_org). The least-privilege runtime database role is non-superuser, cannot bypass RLS, holds zero TRUNCATE privileges, and runs RESET ALL on every pool checkin.",
+  },
+  {
+    kicker: "APPEND-ONLY / SHA-256 / SIGV4",
+    title: "Append-only ledger and checksum-verified storage",
+    body: "Automated evidence_snapshots and audit_events accept INSERT and SELECT only, committed atomically. Uploaded files are magic-byte validated and stored by SHA-256 digest on local disk or S3 / Cloudflare R2 via zero-dependency SigV4 with redirects refused and checksum re-verification on every read.",
+  },
+  {
+    kicker: "PGCRYPTO / WRITE-ONLY VAULT",
+    title: "Encrypted connector secrets that never reach browsers",
+    body: "Provider credentials encrypt at rest with pgcrypto under a server-held key validated at startup. API and MCP responses return at most a 4-character suffix hint, and editing connector metadata without supplying a new secret preserves existing ciphertext.",
+  },
+  {
+    kicker: "SCRYPT / HTTPONLY / SCOPED TOKENS",
+    title: "Hardened sessions, MCP tokens, webhooks, and clickwrap NDA",
+    body: "Console sign-in uses salted scrypt password hashing, account lockout, and HttpOnly session cookies (with no public source maps and Cloudflare edge separation for this marketing site). Scoped vst_mcp_ Bearer tokens, HMAC-SHA256 webhooks, and Trust Center clickwrap NDA share links are shown once and stored only as SHA-256 digests.",
+  },
+];
+
+const columns = [
+  { id: "evidence-home", title: "Where your evidence lives", items: EVIDENCE_HOME },
+  { id: "our-security", title: "How we protect the service", items: OUR_SECURITY },
+];
+
+const notHeld = [
+  { name: "A SOC 2 report", state: "Not held", held: false },
+  { name: "An ISO 27001 certificate", state: "Not held", held: false },
+  { name: "External penetration test report", state: "Not held", held: false },
+  { name: "Production truth boundary (demo data refused)", state: "Enforced", held: true },
+];
+---
+
+<Base
+  title="Security | Vestra"
+  description="How Vestra protects customer evidence: scrypt password hashing, HttpOnly session cookies with lockout, Postgres row level security, append-only SHA-256 evidence, S3/R2 SigV4 storage, pgcrypto credential encryption, and scoped MCP tokens."
+  path="/security"
+>
+  <PageHero lede="A compliance workspace holds sensitive audit evidence and provider credentials. This page documents only the controls built and running in Vestra today, and states plainly which third-party certificates we do not hold.">
+    How Vestra protects your evidence.
+    <Fragment slot="actions">
+      <Button href="/contact?kind=demo" variant="primary" size="lg">Book a demo</Button>
+      <Button href="#flow" variant="quiet" size="lg" arrow>Follow your data</Button>
+    </Fragment>
+    <Fragment slot="aside">
+      <ul class="spec-strip" aria-label="Security architecture summary">
+        {
+          specTiles.map((t) => (
+            <li class="panel spec-tile">
+              <p class="label mono">{t.label}</p>
+              <p class="spec-title">{t.value}</p>
+              <p class="spec-detail">{t.note}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </Fragment>
+  </PageHero>
+
+  <Section id="flow" tone="canvas" labelledby="flow-title">
+    <div class="sec-head split">
+      <h2 id="flow-title">Follow your data from sign-in to storage.</h2>
+      <p class="lede">
+        One hosted path, end to end. Every solid mark is a control running in the service today, verified by automated tests.
+      </p>
+    </div>
+    <div data-reveal>
+      <DataFlow />
+    </div>
+  </Section>
+
+  <Section id="facts" labelledby="facts-title">
+    <div class="sec-head split">
+      <h2 id="facts-title">The same controls, in plain words.</h2>
+      <p class="lede">Short enough to read before a security review, and specific enough for your engineering team to verify.</p>
+    </div>
+
+    <div class="arch-grid" data-reveal-stagger>
+      {
+        boundaries.map((b) => (
+          <article class="panel arch-card">
+            <p class="label mono">{b.kicker}</p>
+            <h3>{b.title}</h3>
+            <p>{b.body}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="cols">
+      {
+        columns.map((c) => (
+          <section class="col" aria-labelledby={c.id}>
+            <h3 id={c.id} class="col-title">
+              {c.title}
+            </h3>
+            <ul class="ruled items" data-reveal-stagger>
+              {c.items.map((it) => (
+                <li>
+                  <span class="mark lg" aria-hidden="true" />
+                  <div>
+                    <h4>{it.title}</h4>
+                    <p>{it.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section id="certification" tone="band" labelledby="cert-title">
+    <div class="cert">
+      <div>
+        <p class="label mono">TRANSPARENCY STATEMENT</p>
+        <h2 id="cert-title">We claim no certificate we do not hold.</h2>
+        <p class="lede">
+          Vestra does not hold a SOC 2 report or an ISO 27001 certificate today. The controls above are built into our own
+          codebase and enforced in production. Bring your security questionnaire or engineering team to a walkthrough and we will
+          inspect every control together.
+        </p>
+        <a class="arrow-link band-link" href="/contact?kind=demo">Ask about a control on a demo</a>
+      </div>
+      <ul class="held" aria-label="Assurance status">
+        {
+          notHeld.map((n) => (
+            <li>
+              <span class:list={["mark xl", !n.held && "hollow", n.held && "proof"]} aria-hidden="true" />
+              <span class="held-name">{n.name}</span>
+              <span class="held-state">{n.state}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Section>
+
+  <Closing title="Bring your own security questions." />
+</Base>

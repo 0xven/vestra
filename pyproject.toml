@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vestra-compliance"
+version = "0.2.0"
+description = "Open-source proof-gated continuous compliance, risk, and customer trust platform"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+keywords = [
+    "compliance",
+    "grc",
+    "pci-dss",
+    "soc2",
+    "trust-center",
+    "mcp",
+    "security",
+    "audit",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = [
+    "psycopg[binary]==3.3.5",
+]
+
+[project.urls]
+Homepage = "https://vestra.example"
+Repository = "https://github.com/0xven/vestra"
+Issues = "https://github.com/0xven/vestra/issues"
+
+[project.scripts]
+vestra = "src.dashboard.app:main"
+vestra-run = "src.runner:main"
+vestra-mcp = "src.mcp_server.stdio:main"
+# Backwards-compatible CLI entry points
+nullexpert = "src.dashboard.app:main"
+nullexpert-run = "src.runner:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

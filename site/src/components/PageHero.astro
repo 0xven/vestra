@@ -1,0 +1,26 @@
+---
+// Header for inner pages. The default slot is the h1; `lede` is the intro;
+// optional `eyebrow` adds a monospace kicker; the `actions` slot holds buttons;
+// the `aside` slot holds an optional figure or specification row under the lede.
+interface Props {
+  lede: string;
+  id?: string;
+  eyebrow?: string;
+}
+
+const { lede, id = "top", eyebrow } = Astro.props;
+const hasActions = Astro.slots.has("actions");
+const hasAside = Astro.slots.has("aside");
+---
+
+<section id={id} class="phero" aria-labelledby={`${id}-title`}>
+  <div class="wrap">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 id={`${id}-title`}><slot /></h1>
+    <div class="phero-row row">
+      <p class="lede">{lede}</p>
+      {hasActions && <div class="actions"><slot name="actions" /></div>}
+    </div>
+    {hasAside && <div class="phero-aside aside"><slot name="aside" /></div>}
+  </div>
+</section>

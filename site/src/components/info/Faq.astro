@@ -1,0 +1,20 @@
+---
+// Frequently asked questions as native disclosure elements: keyboard and
+// screen reader behavior come from the browser, and every answer is in the
+// HTML without JavaScript.
+import { FAQ } from "../../data/site";
+---
+
+<div class="faq">
+  {
+    FAQ.map((f) => (
+      <details class="item">
+        <summary>
+          <span class="q">{f.q}</span>
+          <span class="icon" aria-hidden="true" />
+        </summary>
+        <p class="a">{f.a}</p>
+      </details>
+    ))
+  }
+</div>

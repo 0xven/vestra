@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant B as Browser
+  participant S as NullExpert server
+  participant D as Demo Login env (db pair)
+  participant P as Real deployment env (db pair)
+
+  B->>S: POST /api/v1/auth/login (email, password)
+  S->>D: lookup email in Demo Login users table
+  alt found in Demo Login
+    S-->>B: Set-Cookie {demo_env_id}.{token}
+  else found in real deployment
+    S->>P: lookup email in real deployment users table
+    S-->>B: Set-Cookie {real_env_id}.{token}
+  end
+  B->>S: subsequent requests carry cookie
+  S->>S: route to the environment named by the cookie prefix only

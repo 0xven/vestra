@@ -1,0 +1,171 @@
+---
+// Frameworks: each live framework in depth (derived counts and the checks
+// that evidence it), cross-framework Common Controls overview, then frameworks
+// that are not live yet, hollow-marked. Zero per-framework /frameworks/* links.
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Section from "../../components/Section.astro";
+import Button from "../../components/Button.astro";
+import Closing from "../../components/Closing.astro";
+import FrameworkPanel from "../../components/catalog/FrameworkPanel.astro";
+import InterestList from "../../components/catalog/InterestList.astro";
+import { FRAMEWORKS } from "../../data/claims";
+import { liveChecks, liveFrameworks } from "../../data/derived";
+
+const live = liveFrameworks();
+const pending = FRAMEWORKS.filter((f) => f.tier !== "live");
+const names = live.map((f) => f.name);
+const joined = names.length <= 2 ? names.join(" and ") : `${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]}`;
+const checks = liveChecks();
+const sharedCount = checks.filter((check) => (check.controls.pci?.length ?? 0) > 0 && (check.controls.soc2?.length ?? 0) > 0).length;
+const checkCount = checks.length;
+
+const commonDomains = [
+  {
+    code: "CC-IAM-01 .. 05",
+    domain: "Identity & Access",
+    detail: "MFA coverage, Conditional Access, privileged role reviews, stale account deprovisioning, and password strength mapped across PCI DSS 7/8 and SOC 2 CC6.",
+  },
+  {
+    code: "CC-SDLC-01",
+    domain: "Code & Change Control",
+    detail: "Default branch protection reviews, status checks, and approved Jira change issues evidencing PCI DSS 6.2.1 / 6.5.1 and SOC 2 CC8.1 together.",
+  },
+  {
+    code: "CC-NET-01 .. 02",
+    domain: "Network & Edge Security",
+    detail: "Minimum TLS enforcement, Always Use HTTPS, managed WAF rules, and S3 Block Public Access mapped to PCI DSS 4.2.1 / 6.4.2 / 7.3.1 and SOC 2 CC6.6 / CC6.7.",
+  },
+  {
+    code: "CC-LOG-01 / CC-DATA-01",
+    domain: "Logging & Data Protection",
+    detail: "Multi-region CloudTrail logging, RDS storage encryption at rest, Dependabot alerts, and secret scanning mapped to PCI DSS 3.5.1 / 10.2.1 and SOC 2 CC6.1 / CC7.",
+  },
+];
+---
+
+<Base
+  title="Frameworks | Vestra"
+  description={`${joined}, modeled control by control with cross-framework Common Controls and the automated checks that evidence them.`}
+  path="/frameworks"
+>
+  <PageHero
+    lede={`${joined}, modeled from the product catalogs with each entry's scope, required proof, and which of the ${checkCount} automated checks inspect your systems for it.`}
+  >
+    The frameworks your buyers and assessors ask for, modeled control by control.
+    <Fragment slot="actions">
+      <Button href="/contact?kind=demo" variant="primary" size="lg">Book a demo</Button>
+      {pending.length > 0 && <Button href="#more" variant="quiet" size="lg" arrow>Frameworks not live yet</Button>}
+    </Fragment>
+  </PageHero>
+
+  <Section id="live" labelledby="live-title">
+    <div class="sec-head split">
+      <h2 id="live-title">What is modeled today.</h2>
+      <p class="lede">
+        Every control and criterion carries its requirement, required proof, and derived readiness. Catalog totals render directly
+        from the shipped manifests without JavaScript.
+      </p>
+    </div>
+    <p class="shared-summary">
+      <strong>{sharedCount} of {checkCount}</strong> registered checks evidence controls across both live frameworks simultaneously.
+    </p>
+    <div class="panels">
+      {live.map((f, i) => <FrameworkPanel framework={f} index={i} />)}
+    </div>
+
+    <div class="cc-summary" data-reveal>
+      <div class="sec-head split">
+        <div>
+          <p class="label mono">COMMON CONTROLS</p>
+          <h3>Verify once. Satisfy every mapped framework.</h3>
+        </div>
+        <p class="lede">
+          Instead of uploading duplicate screenshots for overlapping requirements, Vestra links shared controls under canonical
+          Common Controls and derives cross-framework readiness on read.
+        </p>
+      </div>
+      <div class="pillar-grid">
+        {
+          commonDomains.map((d) => (
+            <article class="panel pillar-card">
+              <p class="label mono">{d.code}</p>
+              <h4>{d.domain}</h4>
+              <p>{d.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="automation-note">
+        Automation boundary: every catalog entry is classified as automatable, hybrid, or manual. Automated API checks do not
+        replace policies, access reviews, or human assessments where a standard requires them.
+      </p>
+    </div>
+  </Section>
+
+  {
+    pending.length > 0 && (
+      <Section id="more" tone="canvas" labelledby="more-title">
+        <div class="sec-head split">
+          <h2 id="more-title">Not live yet.</h2>
+          <p class="lede">
+            These catalogs are not usable in the product today and carry zero fabricated counts. Tell us which standard you need
+            next and it helps set the order we build catalogs.
+          </p>
+        </div>
+        <InterestList
+          kind="framework"
+          label="Frameworks that are not live"
+          rows={pending.map((f) => ({ slug: f.slug, name: f.name, tier: f.tier, meta: f.version, note: f.whoNeedsIt }))}
+        />
+      </Section>
+    )
+  }
+
+  <div class="wrap faq-block">
+    <h2>Before your audit</h2>
+    <div class="faq">
+      <details class="item">
+        <summary>
+          <span class="q">Which audit does this support?</span>
+          <span class="icon" aria-hidden="true" />
+        </summary>
+        <p class="a">
+          Review the modeled PCI DSS controls and SOC 2 criteria with your assessor or QSA to confirm your formal assessment scope.
+        </p>
+      </details>
+      <details class="item">
+        <summary>
+          <span class="q">How does Vestra prevent one passing check from hiding a failing check on the same control?</span>
+          <span class="icon" aria-hidden="true" />
+        </summary>
+        <p class="a">
+          When multiple check modules map to one control, Vestra evaluates every module and assigns the worst state. A control
+          reports passing only when every mapped module holds a fresh pass from a non-demo run.
+        </p>
+      </details>
+      <details class="item">
+        <summary>
+          <span class="q">Does a demo check or sample record affect framework readiness?</span>
+          <span class="icon" aria-hidden="true" />
+        </summary>
+        <p class="a">
+          No. Demo runs and sample records are excluded from proof gating, readiness history, Buyer Trust Center publication, and
+          Audit Package ZIP exports.
+        </p>
+      </details>
+      <details class="item">
+        <summary>
+          <span class="q">Is evidence collection read-only and schedulable?</span>
+          <span class="icon" aria-hidden="true" />
+        </summary>
+        <p class="a">
+          Yes. Checks execute with server-side encrypted credentials on demand or on your configured connector schedule (hourly,
+          every 6 hours, or daily). See <a href="/pricing">engagement tiers and 30-day pilot terms</a>.
+        </p>
+      </details>
+    </div>
+  </div>
+
+  <Closing />
+</Base>

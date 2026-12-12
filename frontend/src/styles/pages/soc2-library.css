@@ -1,0 +1,36 @@
+/* SOC 2 policy library and guides: criteria links on policy templates, and written articles on the knowledge base. Tokens and primitives come from foundation.css. */
+
+/* The card frame moves to a wrapper so criteria links can sit beside the selection button (a link inside a button is invalid). */
+.policy-builder-page .template-item {
+  position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: var(--surface); box-shadow: var(--shadow-xs);
+  animation: compliance-rise var(--dur-slow) var(--ease-out) both; animation-delay: calc(min(var(--card-index, 0), 10) * 18ms);
+  transition: border-color var(--dur-base) ease, box-shadow var(--dur-base) ease, transform var(--dur-base) var(--ease-out), background var(--dur-base) ease;
+}
+.policy-builder-page .template-item:hover { border-color: var(--line-strong); transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.policy-builder-page .template-item:has(.template-card:focus-visible) { border-color: var(--accent); box-shadow: var(--ring-focus), var(--shadow-low); }
+.policy-builder-page .template-item.is-selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent-soft) 40%, var(--surface)); box-shadow: 0 0 0 1px var(--accent), 0 8px 20px color-mix(in srgb, var(--accent) 12%, transparent); }
+.policy-builder-page .template-item > .template-card,
+.policy-builder-page .template-item > .template-card:is(:hover, :active, :focus-visible, .is-selected) { flex: 1; border: 0; border-radius: inherit; background: transparent; box-shadow: none; transform: none; animation: none; }
+
+/* "Addresses SOC 2: CC6.1, CC6.2", one row per framework. */
+.policy-builder-page .criteria-links { display: grid; gap: 4px; color: var(--muted); font-size: var(--text-xs); }
+.policy-builder-page .template-item > .criteria-links { padding: 0 18px 14px 54px; }
+.policy-builder-page .criteria-links__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin: 0; }
+.policy-builder-page .criteria-links__label { font-weight: 620; }
+.policy-builder-page .criteria-links .criteria-links__row > a { padding: 1px 7px; border-radius: var(--radius-xs); background: var(--subtle-2); color: var(--accent-dark); font-weight: 650; text-decoration: none; }
+.policy-builder-page .criteria-links .criteria-links__row > a:hover { background: var(--accent-soft); text-decoration: underline; text-underline-offset: 2px; }
+.policy-builder-page .policy-preview .criteria-links { margin-top: 12px; }
+.policy-builder-page .generated-note a { color: var(--accent-dark); font-weight: 620; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Knowledge base guides: a summary card that opens to the full article in place. */
+.kb-page .kb-guide.is-open { grid-column: 1 / -1; }
+.kb-page .kb-guide > h3 { margin: 0; font-size: var(--text-base); font-weight: 650; letter-spacing: -.01em; line-height: 1.4; }
+.kb-page .kb-guide__toggle { justify-self: start; margin-top: 4px; border: 0; }
+.kb-page .kb-guide__toggle svg { transition: transform var(--dur-base) var(--ease-out); }
+.kb-page .kb-guide__toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+.kb-page .kb-guide__body { display: grid; gap: 10px; max-width: 72ch; padding-top: 12px; border-top: 1px solid var(--line); }
+.kb-page .kb-guide__body p { margin: 0; color: var(--ink-2); font-size: var(--text-sm); line-height: 1.7; }
+.kb-page .kb-guide__links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.kb-page .kb-guide__links a { color: var(--accent-dark); font-weight: 620; text-underline-offset: 3px; }
+.kb-page .kb-guide__links a:hover { text-decoration: underline; }

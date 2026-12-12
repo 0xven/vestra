@@ -1,0 +1,83 @@
+---
+// Company page: why Vestra exists, why now, where it is today, the
+// un-dated roadmap, the unsigned founder note, and ways to work with us.
+// Counts and tiers are derived; unfinished work renders through TierPill only.
+// Zero forms and zero live-pill badges on this page.
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Button from "../components/Button.astro";
+import Thesis from "../components/company/Thesis.astro";
+import Now from "../components/company/Now.astro";
+import Roadmap from "../components/company/Roadmap.astro";
+import Founder from "../components/company/Founder.astro";
+import WorkWithUs from "../components/company/WorkWithUs.astro";
+---
+
+<Base
+  title="Company | Vestra"
+  description="Why Vestra is building proof-gated compliance infrastructure instead of screenshots, what is built today, our un-dated roadmap, and ways to work with us."
+  path="/company"
+>
+  <section id="hero" class="hero company-hero" aria-labelledby="company-title">
+    <div class="wrap intro">
+      <h1 id="company-title">Compliance should be verified from the system, not asserted in a spreadsheet.</h1>
+      <div class="side">
+        <p class="lede">
+          Enterprise trust still relies on stale screenshots and unchecked badges, even as engineering teams and software agents
+          modify production infrastructure every hour. Vestra queries the system directly, records append-only proof, and separates
+          what is verified today from what is planned.
+        </p>
+        <p class="stage"><span class="mark hollow" aria-hidden="true" />Apache-2.0 open source. Hosted platform live.</p>
+        <div class="actions">
+          <Button href="#work-with-us" variant="primary" size="lg">Work with us</Button>
+          <Button href="#roadmap" variant="quiet" size="lg" arrow>See the roadmap</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Section id="why" tone="canvas" labelledby="why-title">
+    <div class="sec-head split">
+      <h2 id="why-title">Why this, and why now.</h2>
+      <p class="lede">Three engineering principles guide what gets built and in what order.</p>
+    </div>
+    <Thesis />
+  </Section>
+
+  <Section id="now" labelledby="now-title">
+    <div class="sec-head split">
+      <h2 id="now-title">Where Vestra is today.</h2>
+      <p class="lede">
+        Every figure below derives from the same manifest tested against our backend check registry and framework catalogs. These
+        counts describe shipped engineering, not customer volume.
+      </p>
+    </div>
+    <Now />
+  </Section>
+
+  <Section id="roadmap" tone="canvas" labelledby="roadmap-title">
+    <div class="sec-head split">
+      <h2 id="roadmap-title">The roadmap, in order, without dates.</h2>
+      <p class="lede">
+        Nothing here is live yet, and no item carries an invented launch date. Customer requests can move an item up, so tell us
+        which one you need.
+      </p>
+    </div>
+    <Roadmap />
+  </Section>
+
+  <Section id="founder" labelledby="founder-title">
+    <div class="sec-head">
+      <h2 id="founder-title">A note from the founder.</h2>
+    </div>
+    <Founder />
+  </Section>
+
+  <Section id="work-with-us" tone="canvas" labelledby="work-title">
+    <div class="sec-head split">
+      <h2 id="work-title">Work with us.</h2>
+      <p class="lede">Three ways to engage. Each path opens the contact page with the matching option preselected.</p>
+    </div>
+    <WorkWithUs />
+  </Section>
+</Base>

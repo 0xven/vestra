@@ -1,0 +1,39 @@
+{
+  "name": "vestra-site",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "vitest run test/truth.test.ts test/copy.test.ts",
+    "build": "astro check && astro build && tsx scripts/gen-headers.ts",
+    "preview": "astro preview",
+    "astro": "astro",
+    "test": "vitest run --exclude test/dist.test.ts",
+    "test:dist": "vitest run test/dist.test.ts",
+    "links": "tsx scripts/check-links.ts",
+    "og": "tsx scripts/gen-og.ts",
+    "layout": "node scripts/check-layout.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.4",
+    "@fontsource-variable/figtree": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "astro": "7.3.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.9",
+    "playwright": "1.64.1",
+    "tsx": "4.23.14",
+    "typescript": "6.0.3",
+    "vitest": "5.0.1",
+    "wrangler": "4.137.0"
+  },
+  "allowScripts": {
+    "esbuild": true
+  }
+}

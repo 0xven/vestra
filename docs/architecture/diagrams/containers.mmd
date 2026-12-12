@@ -1,0 +1,18 @@
+flowchart LR
+  subgraph Browser
+    spa[React 19 SPA\nTanStack Query, Zod, Router]
+  end
+  subgraph Server["Python stdlib HTTP server"]
+    router[api router\n136 /api/v1 routes]
+    dashboard[dashboard aggregation\n/api/dashboard]
+    runner[check runner\nrunner.py CHECK_REGISTRY]
+    appstore[appstore\nmigrations, audit trail]
+  end
+  spa --> router
+  spa --> dashboard
+  router --> appstore
+  dashboard --> catalog[catalogs/ index.json]
+  dashboard --> evdb[(pci_mvp.db)]
+  appstore --> appdb[(fides_app.db)]
+  runner --> evdb
+  runner --> snapshots[(data/evidence)]

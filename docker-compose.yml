@@ -1,0 +1,82 @@
+# Vestra one-command local evaluation stack (Docker Compose v2).
+#
+#   docker compose up --build
+#
+# Open http://127.0.0.1:8080 once the app reports healthy.
+#
+# Create your first administrator:
+#   docker compose exec app bootstrap \
+#     --org-name "My Organization" \
+#     --admin-email admin@example.com \
+#     --admin-name "Admin User"
+#
+# Or seed a demo organization (development mode only; clearly labeled demo):
+#   ORG_ID=$(docker compose exec -T app create-org "Vestra Demo" | awk '/Created org/{print $3}')
+#   docker compose exec -T app seed --org "$ORG_ID"
+#
+# WARNING: LOCAL EVALUATION ONLY. This file runs Vestra in development mode
+# with local-only credentials and HTTP on 127.0.0.1:8080. Never expose it to
+# the internet. For hardened production deployment with HTTPS, Caddy, nightly
+# backups, and fail-closed startup checks, use deploy/compose.yaml (docs/DEPLOY.md).
+
+name: vestra-local
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    init: true
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: "1.0"
+    pids_limit: 256
+    environment:
+      POSTGRES_USER: nullexpert
+      POSTGRES_PASSWORD: vestra_local_eval_owner_password
+      POSTGRES_DB: nullexpert
+    volumes:
+      - vestra_eval_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U nullexpert -d nullexpert"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    mem_limit: 512m
+    cpus: "1.0"
+    pids_limit: 256
+    tmpfs:
+      - /tmp
+    environment:
+      NULLEXPERT_ENV: development
+      NULLEXPERT_DATABASE_URL: postgresql://nullexpert:vestra_local_eval_owner_password@db:5432/nullexpert
+      NULLEXPERT_APP_DATABASE_URL: postgresql://nullexpert_app:vestra_local_eval_app_password@db:5432/nullexpert
+      NULLEXPERT_APP_DB_PASSWORD: vestra_local_eval_app_password
+      NULLEXPERT_CONNECTOR_SECRET_KEY: vestra-local-evaluation-only-do-not-use-in-production
+      NULLEXPERT_PUBLIC_URL: http://127.0.0.1:8080
+      NULLEXPERT_FILES_DIR: /app/data/files
+      NULLEXPERT_HOST: 0.0.0.0
+      NULLEXPERT_PORT: "8080"
+      # Bound to loopback on the host (127.0.0.1:8080); allow Docker bridge peers.
+      NULLEXPERT_API_ALLOWED_NETWORKS: 0.0.0.0/0,::/0
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - vestra_eval_files:/app/data/files
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  vestra_eval_pgdata:
+  vestra_eval_files:

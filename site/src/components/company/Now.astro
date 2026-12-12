@@ -1,0 +1,29 @@
+---
+// Where Vestra is today. Every figure is derived from claims.ts; no
+// customer, funding, team, or traction claims.
+import { INTEGRATIONS } from "../../data/claims";
+import { highlightLiveProviders, liveChecks, liveFrameworks, totalLiveControls } from "../../data/derived";
+
+const frameworks = liveFrameworks();
+const connectors = INTEGRATIONS.filter((i) => i.tier === "live");
+const figures = [
+  { value: frameworks.length, label: "frameworks modeled", names: frameworks.map((f) => f.name).join(", ") },
+  { value: totalLiveControls(), label: "modeled controls and criteria", names: "Cross-mapped through Common Controls" },
+  { value: liveChecks().length, label: "automated, read-only checks", names: "Cloud, identity, code, edge, security, MDM, HRIS, ops, data, and MCP" },
+  { value: connectors.length, label: "live connectors", names: highlightLiveProviders() },
+];
+---
+
+<dl class="now" data-reveal-stagger>
+  {
+    figures.map((f) => (
+      <div>
+        <dt>{f.label}</dt>
+        <dd>
+          <span class="n" data-count={f.value}>{f.value}</span>
+        </dd>
+        <dd class="names">{f.names}</dd>
+      </div>
+    ))
+  }
+</dl>

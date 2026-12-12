@@ -1,0 +1,264 @@
+.privacy-operations {
+  display: grid;
+  gap: 1rem;
+}
+.privacy-operations .card {
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+.privacy-operations fieldset,
+.privacy-operations label {
+  display: grid;
+  gap: 0.4rem;
+}
+.privacy-operations fieldset {
+  border: 0;
+  margin: 1rem 0 0;
+  padding: 0;
+  gap: 1rem;
+  max-width: 35rem;
+}
+.privacy-operations fieldset button {
+  justify-self: start;
+}
+.privacy-operations input:not([type="checkbox"]),
+.privacy-operations select,
+.privacy-operations textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 0.55rem;
+  border-radius: 0.35rem;
+  max-width: 100%;
+}
+.privacy-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.privacy-filters label:has(input[type="checkbox"]) {
+  display: block;
+}
+.privacy-table {
+  overflow-x: auto;
+}
+.privacy-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.privacy-table td,
+.privacy-table th {
+  padding: 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.privacy-operations code {
+  overflow-wrap: anywhere;
+}
+
+.privacy-operations summary,
+.privacy-table button {
+  cursor: pointer;
+}
+.privacy-operations details {
+  padding-block: 0.6rem;
+}
+.privacy-operations .notice-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.privacy-nav {
+  display: flex;
+  gap: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.privacy-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.privacy-nav a[aria-current="page"] {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+.privacy-workspace {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+.privacy-column {
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+}
+.privacy-workspace h2 {
+  font-size: 1.16rem;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.8rem;
+}
+.privacy-card-head,
+.privacy-counts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.privacy-card-head {
+  justify-content: space-between;
+  gap: 1rem;
+}
+.privacy-card-head h2 {
+  margin: 0;
+}
+.privacy-filters {
+  padding-block: 0.9rem;
+  border-block: 1px solid var(--line);
+}
+.privacy-workspace label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.privacy-workspace :is(input, select, textarea) {
+  min-width: 0;
+}
+.privacy-tools {
+  align-content: start;
+}
+.privacy-tools .card {
+  border-top: 3px solid var(--line-strong);
+}
+.privacy-tools .card:first-child {
+  border-top-color: var(--accent);
+}
+.privacy-tools form > .button {
+  margin-top: 0.8rem;
+}
+.privacy-empty {
+  padding: 2rem 1rem;
+  background: var(--subtle);
+  border-radius: 0.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+.privacy-library {
+  padding: 0;
+  list-style: none;
+}
+.privacy-library button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  text-align: start;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.95rem 0.65rem;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  font: inherit;
+}
+.privacy-library svg {
+  color: var(--accent-dark);
+}
+.privacy-library small,
+.privacy-table th {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.privacy-library button:hover,
+.privacy-table tr.is-selected {
+  background: var(--subtle);
+}
+.privacy-library button[aria-pressed="true"] {
+  background: var(--accent-soft);
+}
+.privacy-table button,
+.privacy-empty button {
+  border: 0;
+  background: transparent;
+  color: var(--accent-dark);
+  font: inherit;
+  font-weight: 650;
+  padding: 0.4rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.privacy-operations details + details {
+  border-top: 1px solid var(--line);
+}
+.privacy-operations summary {
+  padding: 0.4rem 0;
+  font-weight: 600;
+}
+.privacy-history {
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--line);
+  list-style: none;
+}
+.privacy-history li {
+  position: relative;
+  margin-block: 0.8rem;
+}
+.privacy-history li::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: -1.4rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.privacy-operations :is(button, a, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (min-width: 1150px) {
+  .privacy-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.43fr);
+  }
+}
+@media (max-width: 600px) {
+  .privacy-operations .card {
+    padding: 1rem;
+  }
+  .privacy-filters {
+    gap: 0.7rem;
+  }
+  .privacy-table table {
+    font-size: 0.86rem;
+  }
+  .privacy-nav {
+    gap: 0.85rem;
+  }
+  .privacy-library button {
+    padding-inline: 0.3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .privacy-table thead {
+    position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;
+  }
+  .privacy-table table,.privacy-table tbody {display:block;}
+  .privacy-table tbody tr {display:grid;grid-template-columns:1fr 1fr;gap:.4rem .75rem;padding:.9rem 0;border-bottom:1px solid var(--line);}
+  .privacy-table td {border:0;padding:0;min-width:0;}
+  .privacy-table td:first-child {grid-column:1;}
+  .privacy-table td[data-label="Status"] {grid-column:2;grid-row:1;text-align:right;align-self:center;}
+  .privacy-table td[data-label="Policy deadline"] {grid-column:span 2;}
+  .privacy-table td:is([data-label="Kind"],[data-label="Owner"],[data-label="Policy deadline"])::before {content:attr(data-label);display:block;font-size:.73rem;color:var(--muted);}
+  .privacy-table button {white-space:nowrap;min-height:36px;}
+}

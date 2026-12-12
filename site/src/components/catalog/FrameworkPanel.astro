@@ -1,0 +1,114 @@
+---
+// One live framework as a structured editorial panel: the derived size of the
+// catalog, what it is for, how many entries an automated check evidences,
+// and which live checks evidence which control ids. Read from claims.ts at build time.
+import type { Framework } from "../../data/claims";
+import { liveChecks } from "../../data/derived";
+
+interface Props {
+  framework: Framework;
+  index: number;
+}
+const { framework: f, index } = Astro.props;
+
+const KEY: Record<string, "pci" | "soc2" | "iso"> = { "pci-dss": "pci", "soc-2": "soc2", "iso-27001": "iso" };
+const key = KEY[f.slug];
+const unit = f.unit ?? "controls";
+const total = f.controlCount ?? 0;
+
+const mapped = key
+  ? liveChecks()
+      .filter((c) => (c.controls[key] ?? []).length > 0)
+      .map((c) => ({ check: c, ids: c.controls[key] ?? [] }))
+  : [];
+const covered = new Set(mapped.flatMap((m) => m.ids));
+const coveredCount = total > 0 ? Math.min(covered.size, total) : covered.size;
+const pct = total > 0 ? Math.round((coveredCount / total) * 1000) / 10 : 0;
+const entry = unit === "criteria" ? "criteria" : "controls";
+const barLabel = `${coveredCount} of ${total} ${entry} have an automated check. The rest rely on documents, policies, and monitors.`;
+const isSoc2 = f.slug === "soc-2";
+const isPci = f.slug === "pci-dss";
+const id = `fw-${f.slug}`;
+---
+
+<article class="panel framework-panel" id={id} aria-labelledby={`${id}-title`} data-reveal>
+  <div class="lead">
+    <p class="ix mono">{String(index + 1).padStart(2, "0")}</p>
+    <h2 id={`${id}-title`}>{f.name}</h2>
+    <p class="ver">{f.version}</p>
+    <p class="big" aria-label={`${total} ${entry}`}>
+      <span class="num" data-count>{total}</span>
+      <span class="unit">{entry}</span>
+    </p>
+  </div>
+
+  <div class="body">
+    <p class="summary">{f.summary}</p>
+    <dl class="who">
+      <dt>Who needs it</dt>
+      <dd>{f.whoNeedsIt}</dd>
+    </dl>
+
+    {
+      isPci && (
+        <div class="scope">
+          <h3>Scope boundary</h3>
+          <p>
+            Models the twelve principal requirements for an entity assessing itself. Service-provider-only requirements and
+            Appendices A1, A2, and A3 are outside the current catalog.
+          </p>
+        </div>
+      )
+    }
+
+    {
+      isSoc2 && (
+        <div class="scope">
+          <h3>Scope is yours to set</h3>
+          <p>
+            Security is always in scope. Availability, confidentiality, processing integrity, and privacy are chosen per program, and
+            readiness leaves out categories you did not choose instead of counting them as gaps.
+          </p>
+        </div>
+      )
+    }
+
+    <div class="coverage">
+      <svg class="bar" viewBox="0 0 100 3" preserveAspectRatio="none" role="img" aria-label={barLabel}>
+        <rect class="track" x="0" y="0" width="100" height="3" rx="1.5" />
+        <rect class="fill" x="0" y="0" width={pct} height="3" rx="1.5" />
+      </svg>
+      <p>
+        <strong>{coveredCount}</strong> of {total} {entry} have an automated check. For the rest, readiness rests on documents,
+        policies you link, and internal control monitors mapped in the workspace. A check evidences a control; it does not make you
+        compliant.
+      </p>
+    </div>
+
+    <h3 class="checks-title">Automated checks mapped to {f.name}</h3>
+    {
+      mapped.length > 0 ? (
+        <ul class="ruled compact checks" data-reveal-stagger>
+          {mapped.map(({ check, ids }) => (
+            <li>
+              <div class="ck">
+                <span class="mark" aria-hidden="true" />
+                <span class="ck-name">{check.title}</span>
+                <span class="ck-prov">{check.provider}</span>
+              </div>
+              <ul class="ids" aria-label={`${f.name} ${entry} evidenced by ${check.title}`}>
+                {ids.map((cid) => (
+                  <li class="chip">
+                    <strong>{cid}</strong>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="none">No automated check maps to this framework yet. Evidence comes from documents, policies, and monitors.</p>
+      )
+    }
+  </div>
+</article>

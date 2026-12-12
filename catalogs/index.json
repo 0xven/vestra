@@ -1,0 +1,18 @@
+{
+  "frameworks": [
+    {
+      "id": "pci-dss-4",
+      "path": "catalogs/pci_dss.json",
+      "title": "PCI DSS v4.0.1",
+      "control_count": 128,
+      "description": "Payment Card Industry Data Security Standard v4.0.1, the twelve principal requirements across 128 controls."
+    },
+    {
+      "id": "soc2",
+      "path": "catalogs/soc2.json",
+      "title": "SOC 2",
+      "control_count": 61,
+      "description": "AICPA 2017 Trust Services Criteria (2022 points of focus), 61 criteria across five categories: Security (the 33 Common Criteria, required), Availability, Processing Integrity, Confidentiality, and Privacy."
+    }
+  ]
+}

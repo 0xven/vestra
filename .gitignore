@@ -1,0 +1,30 @@
+node_modules/
+config/config.yaml
+config/*.bak*
+/data/
+*.db
+.env
+deploy/.env
+deploy/config/config.yaml
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/dist/
+frontend/coverage/
+.run/
+.venv/
+*.egg-info/
+output/
+
+# Local AI agent runtime and personal settings
+.claude/scheduled_tasks.lock
+.claude/settings.local.json
+.superpowers/
+
+# Public site (site/)
+site/dist/
+site/.astro/
+site/.dev.vars
+site/node_modules/
+**/.wrangler/

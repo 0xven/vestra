@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Vestra control script wrapper. Delegates to ./nullexpert for backwards
+# compatibility with existing automation and scripts.
+exec "$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/nullexpert" "$@"

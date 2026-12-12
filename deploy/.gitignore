@@ -1,0 +1,3 @@
+# Real secrets live in deploy/.env and deploy/config/config.yaml: never commit them.
+.env
+config/config.yaml

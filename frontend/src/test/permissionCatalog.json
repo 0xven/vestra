@@ -1,0 +1,798 @@
+{
+ "resources": [
+  {
+   "resource": "policies",
+   "group": "Compliance",
+   "label": "Policies",
+   "actions": [
+    {
+     "key": "policies:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "policies:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "policies:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    },
+    {
+     "key": "policies:acknowledge",
+     "action": "acknowledge",
+     "label": "Acknowledge"
+    }
+   ]
+  },
+  {
+   "resource": "controls",
+   "group": "Compliance",
+   "label": "Controls",
+   "actions": [
+    {
+     "key": "controls:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "controls:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "controls:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "frameworks",
+   "group": "Compliance",
+   "label": "Frameworks",
+   "actions": [
+    {
+     "key": "frameworks:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "frameworks:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "frameworks:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "documents",
+   "group": "Compliance",
+   "label": "Documents and evidence",
+   "actions": [
+    {
+     "key": "documents:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "documents:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "documents:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "audits",
+   "group": "Compliance",
+   "label": "Audits",
+   "actions": [
+    {
+     "key": "audits:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "audits:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "audits:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    },
+    {
+     "key": "audits:review_assigned",
+     "action": "review_assigned",
+     "label": "Review submitted evidence for assigned audits"
+    }
+   ]
+  },
+  {
+   "resource": "requests",
+   "group": "Compliance",
+   "label": "Audit information requests",
+   "actions": [
+    {
+     "key": "requests:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "requests:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "requests:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    },
+    {
+     "key": "requests:submit",
+     "action": "submit",
+     "label": "Submit"
+    }
+   ]
+  },
+  {
+   "resource": "people",
+   "group": "Workspace",
+   "label": "Personnel",
+   "actions": [
+    {
+     "key": "people:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "people:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "people:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    },
+    {
+     "key": "people:read_own",
+     "action": "read_own",
+     "label": "View their own"
+    }
+   ]
+  },
+  {
+   "resource": "tasks",
+   "group": "Workspace",
+   "label": "Security tasks",
+   "actions": [
+    {
+     "key": "tasks:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "tasks:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "tasks:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    },
+    {
+     "key": "tasks:read_own",
+     "action": "read_own",
+     "label": "View their own"
+    },
+    {
+     "key": "tasks:complete",
+     "action": "complete",
+     "label": "Complete their own"
+    }
+   ]
+  },
+  {
+   "resource": "access",
+   "group": "Workspace",
+   "label": "Access requests",
+   "actions": [
+    {
+     "key": "access:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "access:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "access:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    },
+    {
+     "key": "access:request",
+     "action": "request",
+     "label": "Raise"
+    }
+   ]
+  },
+  {
+   "resource": "vulnerabilities",
+   "group": "Risk & vendors",
+   "label": "Vulnerabilities",
+   "actions": [
+    {
+     "key": "vulnerabilities:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "vulnerabilities:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "vulnerabilities:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "vendors",
+   "group": "Risk & vendors",
+   "label": "Vendors",
+   "actions": [
+    {
+     "key": "vendors:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "vendors:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "vendors:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "risks",
+   "group": "Risk & vendors",
+   "label": "Risk register",
+   "actions": [
+    {
+     "key": "risks:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "risks:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "risks:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "answers",
+   "group": "Customer trust",
+   "label": "Answer library",
+   "actions": [
+    {
+     "key": "answers:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "answers:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "answers:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "questionnaires",
+   "group": "Customer trust",
+   "label": "Questionnaires",
+   "actions": [
+    {
+     "key": "questionnaires:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "questionnaires:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "questionnaires:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "trust_center",
+   "group": "Customer trust",
+   "label": "Trust Center",
+   "actions": [
+    {
+     "key": "trust_center:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "trust_center:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "trust_center:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    },
+    {
+     "key": "trust_center:read_published",
+     "action": "read_published",
+     "label": "View what is published"
+    }
+   ]
+  },
+  {
+   "resource": "ai_systems",
+   "group": "Risk & vendors",
+   "label": "AI inventory",
+   "actions": [
+    {
+     "key": "ai_systems:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "ai_systems:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "ai_systems:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "roadmap",
+   "group": "Workspace",
+   "label": "Roadmap",
+   "actions": [
+    {
+     "key": "roadmap:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "roadmap:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "roadmap:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "assets",
+   "group": "Workspace",
+   "label": "Assets",
+   "actions": [
+    {
+     "key": "assets:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "assets:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "assets:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "privacy",
+   "group": "Workspace",
+   "label": "Privacy",
+   "actions": [
+    {
+     "key": "privacy:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "privacy:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "privacy:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "custom_tests",
+   "group": "Compliance",
+   "label": "Custom tests",
+   "actions": [
+    {
+     "key": "custom_tests:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "custom_tests:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "custom_tests:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "reports",
+   "group": "Workspace",
+   "label": "Reports",
+   "actions": [
+    {
+     "key": "reports:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "reports:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "reports:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    },
+    {
+     "key": "reports:read_admin",
+     "action": "read_admin",
+     "label": "Run admin-only reports"
+    }
+   ]
+  },
+  {
+   "resource": "integrations",
+   "group": "Workspace",
+   "label": "Integrations",
+   "actions": [
+    {
+     "key": "integrations:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "integrations:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "integrations:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    },
+    {
+     "key": "integrations:bookmark",
+     "action": "bookmark",
+     "label": "Save"
+    }
+   ]
+  },
+  {
+   "resource": "evidence",
+   "group": "Compliance",
+   "label": "Monitoring and checks",
+   "actions": [
+    {
+     "key": "evidence:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "evidence:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "evidence:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "soc2",
+   "group": "Compliance",
+   "label": "SOC 2 program",
+   "actions": [
+    {
+     "key": "soc2:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "soc2:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "soc2:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "incidents",
+   "group": "Risk & vendors",
+   "label": "Incidents",
+   "actions": [
+    {
+     "key": "incidents:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "incidents:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "incidents:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    },
+    {
+     "key": "incidents:report",
+     "action": "report",
+     "label": "Report"
+    }
+   ]
+  },
+  {
+   "resource": "continuity",
+   "group": "Risk & vendors",
+   "label": "Business continuity",
+   "actions": [
+    {
+     "key": "continuity:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "continuity:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "continuity:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "access_reviews",
+   "group": "Workspace",
+   "label": "Access reviews",
+   "actions": [
+    {
+     "key": "access_reviews:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "access_reviews:write",
+     "action": "write",
+     "label": "Create and edit"
+    },
+    {
+     "key": "access_reviews:approve",
+     "action": "approve",
+     "label": "Approve and accept"
+    }
+   ]
+  },
+  {
+   "resource": "history",
+   "group": "Compliance",
+   "label": "Record history",
+   "actions": [
+    {
+     "key": "history:read",
+     "action": "read",
+     "label": "View"
+    }
+   ]
+  },
+  {
+   "resource": "monitors",
+   "group": "Compliance",
+   "label": "Control monitors",
+   "actions": [
+    {
+     "key": "monitors:read",
+     "action": "read",
+     "label": "View"
+    }
+   ]
+  },
+  {
+   "resource": "privacy_rights",
+   "group": "Workspace",
+   "label": "Privacy notices, consent, and rights requests",
+   "actions": [
+    {
+     "key": "privacy_rights:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "privacy_rights:manage",
+     "action": "manage",
+     "label": "Manage"
+    }
+   ]
+  },
+  {
+   "resource": "regulatory",
+   "group": "Risk & vendors",
+   "label": "Regulator clocks",
+   "actions": [
+    {
+     "key": "regulatory:read",
+     "action": "read",
+     "label": "View"
+    },
+    {
+     "key": "regulatory:manage",
+     "action": "manage",
+     "label": "Manage"
+    }
+   ]
+  },
+  {
+   "resource": "users",
+   "group": "Administration",
+   "label": "Users",
+   "actions": [
+    {
+     "key": "users:manage",
+     "action": "manage",
+     "label": "Manage"
+    }
+   ]
+  },
+  {
+   "resource": "org_settings",
+   "group": "Administration",
+   "label": "Organization and single sign-on",
+   "actions": [
+    {
+     "key": "org_settings:manage",
+     "action": "manage",
+     "label": "Manage"
+    }
+   ]
+  },
+  {
+   "resource": "connectors",
+   "group": "Administration",
+   "label": "Connector credentials",
+   "actions": [
+    {
+     "key": "connectors:manage",
+     "action": "manage",
+     "label": "Manage"
+    }
+   ]
+  },
+  {
+   "resource": "audit_log",
+   "group": "Administration",
+   "label": "Audit log",
+   "actions": [
+    {
+     "key": "audit_log:read",
+     "action": "read",
+     "label": "View"
+    }
+   ]
+  },
+  {
+   "resource": "roles",
+   "group": "Administration",
+   "label": "Roles",
+   "actions": [
+    {
+     "key": "roles:manage",
+     "action": "manage",
+     "label": "Manage"
+    }
+   ]
+  }
+ ],
+ "system_roles": [
+  {
+   "key": "admin",
+   "name": "Admin",
+   "description": "Everything, including people, settings, connectors, and roles."
+  },
+  {
+   "key": "approver",
+   "name": "Approver",
+   "description": "Edits every register and approves, accepts, and publishes."
+  },
+  {
+   "key": "owner",
+   "name": "Owner",
+   "description": "Edits every register. Cannot approve, accept, or publish."
+  },
+  {
+   "key": "employee",
+   "name": "Employee",
+   "description": "Reads policies and posture, and works their own tasks and attestations."
+  },
+  {
+   "key": "auditor",
+   "name": "Auditor",
+   "description": "Reads assessment evidence and the audit log. Cannot change anything."
+  }
+ ]
+}

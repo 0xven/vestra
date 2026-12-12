@@ -1,0 +1,2 @@
+/* Wave 2: breadcrumb truncation for long page trails (KLR-078). */
+.topbar__crumbs,.topbar-trail li:last-child,.topbar-trail li:last-child span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

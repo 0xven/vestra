@@ -1,0 +1,12 @@
+---
+// Content card surface. `frosted` adds subtle backdrop blur with opaque fallbacks.
+interface Props {
+  frosted?: boolean;
+  as?: "div" | "article" | "aside";
+  class?: string;
+}
+
+const { frosted = false, as: Tag = "div", class: className } = Astro.props;
+---
+
+<Tag class:list={["panel", frosted && "panel--frosted", className]}><slot /></Tag>

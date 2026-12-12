@@ -1,0 +1,52 @@
+---
+import { BRAND } from "../data/brand";
+import { GITHUB_URL, NAV, SIGN_IN_URL } from "../data/site";
+import Button from "./Button.astro";
+import Logo from "./Logo.astro";
+
+const here = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => href !== "/" && (here === href || here.startsWith(`${href}/`));
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${BRAND} home`}>
+      <Logo />
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="sr-only">Menu</span>
+      <span class="bars" aria-hidden="true"></span>
+    </button>
+    <nav id="primary-nav" aria-label="Primary">
+      <ul class="links">
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="end">
+        <button
+          class="theme-toggle header-theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-label="Switch to light theme"
+          hidden
+        >
+          <span class="dot" aria-hidden="true"></span>
+          <span class="theme-toggle-label" data-theme-label>Dark</span>
+        </button>
+        <a class="signin header-github" href={GITHUB_URL} rel="noopener noreferrer">GitHub</a>
+        <a class="signin" href={SIGN_IN_URL}>Sign in</a>
+        <Button href="/contact?kind=demo" variant="primary">Book a demo</Button>
+      </div>
+    </nav>
+    <dialog aria-label="Navigation">
+      <button type="button" class="close-menu">Close menu</button>
+    </dialog>
+  </div>
+</header>

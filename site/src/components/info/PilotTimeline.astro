@@ -1,0 +1,26 @@
+---
+// The 30-day pilot as four weeks on one rail, ending on day 30 when the
+// customer decides. Copy is FIRST_30_DAYS in site.ts.
+import { FIRST_30_DAYS } from "../../data/site";
+---
+
+<div class="pilot">
+  <ol class="weeks" data-reveal-stagger>
+    {
+      FIRST_30_DAYS.map((w) => (
+        <li class="week">
+          <p class="when mono">{w.week}</p>
+          <h3>{w.title}</h3>
+          <p class="body">{w.body}</p>
+        </li>
+      ))
+    }
+    <li class="week end">
+      <p class="when mono">Day 30</p>
+      <h3>You decide</h3>
+      <p class="body">
+        You see exactly what is proven and what is not. Continue or stop; there is no auto-renewal and no surprise invoice.
+      </p>
+    </li>
+  </ol>
+</div>

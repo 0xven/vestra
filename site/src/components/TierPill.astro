@@ -1,0 +1,23 @@
+---
+// Tier marker for unfinished work. Live is the default state and carries no
+// badge; In development and Planned are drawn hollow, because nothing proves
+// them yet.
+import type { Tier } from "../data/claims";
+import { TIER_LABEL } from "../data/claims";
+
+interface Props {
+  tier: Tier;
+}
+
+const { tier } = Astro.props;
+const tone = tier === "in_build" ? "stale" : "road";
+---
+
+{
+  tier !== "live" && (
+    <span class={`pill ${tier} tag boxed ${tone}`}>
+      <span class="mark hollow" aria-hidden="true" />
+      {TIER_LABEL[tier]}
+    </span>
+  )
+}

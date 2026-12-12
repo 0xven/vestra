@@ -1,0 +1,238 @@
+---
+// Pricing: Open Source / Community (Apache-2.0, free self-hosted) alongside
+// transparent managed engagement tiers (Foundation, Growth, Enterprise),
+// written scope clarity, 30-day isolated tenant pilot, and buyer FAQ.
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Button from "../components/Button.astro";
+import TierPill from "../components/TierPill.astro";
+import Closing from "../components/Closing.astro";
+import QuoteSheet from "../components/info/QuoteSheet.astro";
+import PilotTimeline from "../components/info/PilotTimeline.astro";
+import Faq from "../components/info/Faq.astro";
+import { FEATURES } from "../data/claims";
+import { liveChecks, liveFrameworks, liveProviders } from "../data/derived";
+import { MCP_PROTOCOL_VERSION, MCP_TOOLS } from "../data/mcp";
+import { GITHUB_URL, LICENSE_NAME, PRICING_INCLUDED, PRICING_INTRO } from "../data/site";
+
+const published = FEATURES.find((f) => f.slug === "published-pricing");
+const showPublished = published !== undefined && published.tier !== "live";
+
+const fwList = liveFrameworks();
+const checkList = liveChecks();
+const providerList = liveProviders();
+const joinedFrameworks = fwList.map((f) => f.name).join(" and ");
+
+const whole = [
+  { value: fwList.length, label: fwList.length === 1 ? "live framework" : "live frameworks" },
+  { value: checkList.length, label: "automated, read-only checks" },
+  { value: providerList.length, label: providerList.length === 1 ? "connector" : "connectors" },
+];
+
+const tiers = [
+  {
+    name: "Open Source",
+    badge: `${LICENSE_NAME} · Free forever`,
+    featured: false,
+    summary: "Self-host the complete Vestra platform on your own infrastructure with Docker Compose and Postgres 16.",
+    commercial: "$0 · Apache-2.0 · Unlimited users & auditors",
+    items: [
+      `All ${fwList.length} live catalogs (${joinedFrameworks}) and Cross-Framework Common Controls`,
+      `All ${providerList.length} server-backed connectors and ${checkList.length} automated checks`,
+      `Bidirectional MCP (${MCP_PROTOCOL_VERSION}, ${MCP_TOOLS.length} tools) + outbound MCP connector`,
+      "Proof-gated readiness, internal monitors, and per-entity snooze exceptions",
+      "Deterministic Audit Evidence Package ZIP exports with SHA256SUMS.txt",
+      "Buyer Trust Center (/trust/{slug}), clickwrap NDA, and approved-library questionnaires",
+      "Postgres 16 FORCE RLS, pgcrypto vault, S3/R2 SigV4 storage, and OIDC SSO",
+      "Community support via GitHub Issues and Discussions",
+    ],
+    primary: { label: "Deploy from GitHub", href: GITHUB_URL, external: true },
+    secondary: { label: "Inspect all connectors", href: "/integrations", external: false },
+  },
+  {
+    name: "Foundation",
+    badge: "Managed · Single-framework",
+    featured: false,
+    summary: "For lean security and engineering teams who want an isolated hosted tenant without operating infrastructure.",
+    commercial: "Guided Annual Quote · Zero external auditor seat fees",
+    items: [
+      `1 managed catalog from ${joinedFrameworks}`,
+      `All ${providerList.length} server-backed connectors and ${checkList.length} automated checks`,
+      "Managed Postgres 16 FORCE RLS, encrypted nightly backups, and automatic TLS",
+      "Proof-gated control readiness and internal control monitors",
+      "Policy revision history, attestation, and sequential PBC request seeding",
+      "Scoped external auditor access (audits:review_assigned)",
+      "Questionnaire import and approved answer library (zero generated text)",
+      "Direct email support from the builders",
+    ],
+    primary: { label: "Request a pilot", href: "/contact?kind=pilot", external: false },
+    secondary: { label: "Book a demo", href: "/contact?kind=demo", external: false },
+  },
+  {
+    name: "Growth",
+    badge: "Managed · Recommended",
+    featured: true,
+    summary: "For scaling teams running multiple frameworks, active buyer reviews, and closed-loop engineering automation.",
+    commercial: "Guided Annual Quote · All live frameworks + Trust Center + MCP",
+    items: [
+      `All ${fwList.length} live frameworks plus Cross-Framework Common Controls`,
+      "Per-entity failing resource detail and time-boxed audited snooze exceptions",
+      "Per-connector sync cadences (manual, daily, every 6h, hourly)",
+      "Signed HMAC-SHA256 webhooks, Slack drift alerts, and Jira remediation tickets",
+      "Frozen audit manifests and deterministic Audit Evidence Package ZIP exports",
+      "Buyer Trust Center (/trust/{slug}) with auto-withholding and clickwrap NDA",
+      `Managed bidirectional MCP (${MCP_PROTOCOL_VERSION}) over Streamable HTTP and stdio`,
+      "Guided 4-week onboarding with the builders",
+    ],
+    primary: { label: "Book a demo", href: "/contact?kind=demo", external: false },
+    secondary: { label: "Request a pilot", href: "/contact?kind=pilot", external: false },
+  },
+  {
+    name: "Enterprise",
+    badge: "Managed · Multi-program",
+    featured: false,
+    summary: "For regulated or multi-program organizations needing OIDC SSO setup, custom RBAC, and India Privacy Ops.",
+    commercial: "Custom Annual Agreement · Full platform + written SLA",
+    items: [
+      "Everything in Growth, with multi-account cloud onboarding",
+      "Scoped vst_mcp_ automation tokens across read_only and compliance_ops roles",
+      "India Privacy Operations Pack (DPDP rights inbox, SHA-256 notices, HMAC consent ledger, regulator clocks)",
+      "OIDC SSO with group-to-role mapping and browser-bound state checks",
+      "Custom per-organization RBAC roles with non-escalation enforcement",
+      "Dedicated security architecture review with your InfoSec and procurement team",
+    ],
+    primary: { label: "Book a demo", href: "/contact?kind=demo", external: false },
+    secondary: { label: "Request a pilot", href: "/contact?kind=pilot", external: false },
+  },
+];
+---
+
+<Base
+  title="Pricing | Vestra"
+  description="Self-host Vestra for free under Apache-2.0, or compare managed Foundation, Growth, and Enterprise tiers with zero headcount taxes and zero per-auditor seat fees."
+  path="/pricing"
+>
+  <section id="top" class="hero pricing-hero" aria-labelledby="top-title">
+    <div class="wrap hero-grid">
+      <div class="copy">
+        <p class="label mono">OPEN SOURCE &amp; MANAGED HOSTING</p>
+        <h1 id="top-title">Free to self-host. Transparent managed tiers when you want us to run it.</h1>
+        <p class="lede">{PRICING_INTRO}</p>
+        <div class="actions">
+          <Button href={GITHUB_URL} variant="primary" size="lg">Self-host on GitHub</Button>
+          <Button href="/contact?kind=demo" variant="secondary" size="lg">Book a demo</Button>
+          <Button href="/contact?kind=pilot" variant="quiet" size="lg" arrow>Request a pilot</Button>
+        </div>
+        {
+          showPublished && published && (
+            <p class="later">
+              <span class="later-title">{published.title}</span>
+              <TierPill tier={published.tier} />
+              <span class="later-body">{published.summary}</span>
+            </p>
+          )
+        }
+      </div>
+      <div class="visual">
+        <QuoteSheet />
+      </div>
+    </div>
+  </section>
+
+  <Section id="tiers" labelledby="tiers-title">
+    <div class="sec-head split">
+      <h2 id="tiers-title">Self-hosted Apache-2.0 or managed cloud, zero paywalled checks.</h2>
+      <p class="lede">
+        Every connector, check, and MCP tool ships in the open-source core. Managed tiers add isolated hosting, backups, SLAs, and hands-on engineering onboarding.
+      </p>
+    </div>
+
+    <dl class="whole" data-reveal>
+      {
+        whole.map((w) => (
+          <div>
+            <dt>{w.label}</dt>
+            <dd data-count>{w.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="tier-grid tier-grid--4" data-reveal-stagger>
+      {
+        tiers.map((t) => (
+          <article class:list={["panel tier-card", t.featured && "tier-featured"]}>
+            <header class="tier-head">
+              <p class="label mono">{t.badge}</p>
+              <h3>{t.name}</h3>
+              <p class="tier-summary">{t.summary}</p>
+              <p class="tier-commercial">{t.commercial}</p>
+            </header>
+            <ul class="ruled compact tier-list">
+              {t.items.map((item) => (
+                <li>
+                  <span class="mark" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="tier-actions">
+              <Button href={t.primary.href} variant={t.featured ? "primary" : "secondary"}>
+                {t.primary.label}
+              </Button>
+              <Button href={t.secondary.href} variant="quiet" arrow>
+                {t.secondary.label}
+              </Button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section id="included" tone="canvas" labelledby="included-title">
+    <div class="sec-head split">
+      <h2 id="included-title">Commercial commitments in writing.</h2>
+      <p class="lede">
+        Every managed quote states your framework scope, connectors, and annual fee upfront. External CPA or QSA audit firm fees remain
+        contracted directly between your company and your independent assessor to preserve objectivity.
+      </p>
+    </div>
+    <ul class="facts three incl" data-reveal-stagger>
+      {
+        PRICING_INCLUDED.map((p) => (
+          <li>
+            <span class="mark lg" aria-hidden="true" />
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section id="pilot" labelledby="pilot-title">
+    <div class="sec-head split">
+      <h2 id="pilot-title">Thirty days on your real systems.</h2>
+      <p class="lede">
+        A pilot runs on your own isolated tenant, not a demo workspace, so what turns green is proven by your actual evidence.
+      </p>
+    </div>
+    <PilotTimeline />
+    <div class="pilot-cta">
+      <Button href="/contact?kind=pilot" variant="secondary" arrow>Request a pilot</Button>
+    </div>
+  </Section>
+
+  <Section id="faq" tone="canvas" labelledby="faq-title">
+    <div class="faq-grid">
+      <div class="faq-head">
+        <h2 id="faq-title">Questions, answered plainly.</h2>
+        <p class="lede">Anything else, open a discussion on GitHub or ask us on a demo call. You will hear back from a person who builds Vestra.</p>
+      </div>
+      <Faq />
+    </div>
+  </Section>
+
+  <Closing title="Self-host today or get a written managed scope." />
+</Base>

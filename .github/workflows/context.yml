@@ -1,0 +1,37 @@
+name: Shared AI context
+
+# ci.yml ignores Markdown and docs/ changes, but the shared context check reads
+# those files, so a docs-only change that broke them would otherwise be missed.
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - "docs/ai/**"
+      - "scripts/check_ai_context.sh"
+      - ".github/workflows/context.yml"
+  pull_request:
+    paths:
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - "docs/ai/**"
+      - "scripts/check_ai_context.sh"
+      - ".github/workflows/context.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: context-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  context:
+    name: Shared AI context (docs changes)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: scripts/check_ai_context.sh

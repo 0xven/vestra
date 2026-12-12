@@ -1,0 +1,17 @@
+---
+import { BRAND, MARK_PATH, WORDMARK } from "../data/brand";
+
+interface Props {
+  size?: "sm" | "lg";
+  tone?: "light" | "dark";
+}
+
+const { size = "sm", tone } = Astro.props;
+---
+
+<span class:list={["wordmark", size, tone]} role="img" aria-label={BRAND}>
+  <svg class="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path d={MARK_PATH} fill="currentColor" fill-rule="evenodd" />
+  </svg>
+  <span class="wordmark-text" aria-hidden="true">{WORDMARK}</span>
+</span>

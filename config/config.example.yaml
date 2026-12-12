@@ -1,0 +1,216 @@
+# Copy to config.yaml and fill in real values. Never commit config.yaml.
+# These connector blocks are read only by --demo / env-fallback runs; real
+# (non-demo) credentials are stored per-org in Postgres (encrypted via
+# pgcrypto), configured with `connector-set` or the Connectors admin page.
+#
+# A production deployment (docs/DEPLOY.md) does not require this file for most
+# settings. Every NULLEXPERT_* environment variable named in a comment below
+# overrides the matching key here when set and not empty, so a deployment can
+# run with no config.yaml at all. Internal NULLEXPERT_* variable names are
+# kept for backwards compatibility.
+
+# "development" (the default) or "production". Production turns on the startup
+# checks in src/production.py and the hardened behavior in src/dashboard/app.py
+# (Secure session cookie, HSTS), and refuses demo check runs and seeding.
+# Any other value stops the server. Overridden by NULLEXPERT_ENV.
+environment: "development"
+
+entra:
+  tenant_id: "YOUR_TENANT_ID"
+  client_id: "YOUR_APP_REGISTRATION_CLIENT_ID"
+  # Preserved env var name for backwards compatibility with existing setups.
+  client_secret_env_var: "PCI_MVP_ENTRA_CLIENT_SECRET"
+  required_scopes:
+    - "Directory.Read.All"
+    - "Policy.Read.All"
+    - "AuditLog.Read.All"
+    - "UserAuthenticationMethod.Read.All"
+    # Application permission for intune_device_compliance. The tenant also
+    # needs an active Intune license, or Graph answers with an error.
+    - "DeviceManagementManagedDevices.Read.All"
+
+github:
+  organization: "YOUR_GITHUB_ORG"
+  token_env_var: "NULLEXPERT_GITHUB_TOKEN"
+  # Fine-grained token needs read-only Administration and Metadata on the org.
+  # Branch protection and Dependabot alert enablement are readable only by a
+  # repository admin. github_org_two_factor reads two_factor_requirement_enabled
+  # from GET /orgs/{org}, which GitHub returns only to organization owners (a
+  # classic token also needs the admin:org scope). With a token that cannot
+  # see it, that check records check_failed, not a pass or a fail.
+
+cloudflare:
+  token_env_var: "NULLEXPERT_CLOUDFLARE_API_TOKEN"
+  # API token needs Zone:Read, Zone Settings:Read and Zone WAF:Read (managed
+  # WAF rules). Nothing else.
+
+# Additional connectors (AWS, Okta, Google Workspace, Jira, Slack, Cloud/CI/
+# Security/MDM/HRIS/Data/MCP providers) are configured per organization via
+# Administration > Connectors or the connector setup API.
+
+# Password reset and daily digest emails. Optional: with no host configured,
+# development prints the reset link to the server log instead of emailing it,
+# and production writes no link at all. password_env_var, like every other
+# connector in this file, is a variable name, not the secret itself; it
+# defaults to NULLEXPERT_SMTP_PASSWORD.
+# Environment overrides: NULLEXPERT_SMTP_HOST, NULLEXPERT_SMTP_PORT,
+# NULLEXPERT_SMTP_USERNAME, NULLEXPERT_SMTP_FROM, NULLEXPERT_SMTP_SECURITY.
+smtp:
+  host: "smtp.YOUR_PROVIDER.com"      # NULLEXPERT_SMTP_HOST
+  port: 587                           # NULLEXPERT_SMTP_PORT (587 for starttls, 465 for ssl)
+  username: "YOUR_SMTP_USERNAME"      # NULLEXPERT_SMTP_USERNAME
+  password_env_var: "NULLEXPERT_SMTP_PASSWORD"
+  from_address: "no-reply@yourcompany.com"   # NULLEXPERT_SMTP_FROM
+  # How the connection is secured: "starttls" (the default), "ssl", or "none".
+  # Overridden by NULLEXPERT_SMTP_SECURITY. The older use_tls and use_ssl flags
+  # still work when this key is absent.
+  security: "starttls"
+
+storage:
+  # Migration-owner connection. Used ONLY to run AppStore.migrate() (DDL
+  # needs owner privileges). Never used for normal request handling.
+  # Overridden by NULLEXPERT_DATABASE_URL. Production refuses the built-in
+  # default below and any known development password.
+  postgres_dsn: "postgresql://nullexpert:nullexpert@127.0.0.1:7777/nullexpert"
+  # Runtime connection used by the running application for every request.
+  # MUST be a non-superuser role (nullexpert_app) - a superuser connection
+  # silently bypasses Row-Level Security, defeating tenant isolation.
+  # Overridden by NULLEXPERT_APP_DATABASE_URL. Production checks that this
+  # role is not a superuser and cannot bypass RLS.
+  postgres_app_dsn: "postgresql://nullexpert_app:nullexpert_app_dev_password@127.0.0.1:7777/nullexpert"
+  # Passphrase for pgcrypto encryption of per-org connector credentials.
+  # Read from an env var in production, never committed. Production requires
+  # the named variable to hold at least 32 characters.
+  connector_secret_key_env_var: "NULLEXPERT_CONNECTOR_SECRET_KEY"
+  # Evidence attachment backend: "local" (default) or "s3" (AWS S3, Cloudflare
+  # R2, or MinIO via built-in SigV4). Overridden by NULLEXPERT_STORAGE_BACKEND.
+  backend: "local"
+  # Where files attached to evidence documents are kept when backend is "local",
+  # one folder per org, named by content hash. A relative path is under the
+  # project root. data/ is ignored by Git. Overridden by NULLEXPERT_FILES_DIR.
+  files_dir: "data/files"
+  # Optional S3 / R2 object storage settings (used when backend is "s3").
+  # Every key can also be set via NULLEXPERT_S3_* environment variables.
+  # s3:
+  #   bucket: "vestra-evidence"
+  #   region: "us-east-1"
+  #   endpoint: "https://YOUR_ACCOUNT_ID.r2.cloudflarestorage.com"
+  #   access_key_id: "YOUR_ACCESS_KEY_ID"
+  #   secret_access_key_env_var: "NULLEXPERT_S3_SECRET_ACCESS_KEY"
+  #   prefix: "evidence"
+  #   path_style: true
+
+# Optional per-check cadence and staleness overrides. Registered checks default
+# to 24h interval and 48h stale_after_hours when omitted here.
+checks:
+  entra_mfa_coverage:
+    interval_hours: 24
+    stale_after_hours: 48
+  entra_conditional_access:
+    interval_hours: 24
+    stale_after_hours: 48
+  entra_privileged_roles:
+    interval_hours: 24
+    stale_after_hours: 48
+  entra_stale_accounts:
+    interval_hours: 24
+    stale_after_hours: 48
+  entra_password_policy:
+    interval_hours: 24
+    stale_after_hours: 48
+  intune_device_compliance:
+    interval_hours: 24
+    stale_after_hours: 48
+  github_branch_protection:
+    interval_hours: 24
+    stale_after_hours: 48
+  github_org_two_factor:
+    interval_hours: 24
+    stale_after_hours: 48
+  github_dependabot_alerts:
+    interval_hours: 24
+    stale_after_hours: 48
+  github_secret_scanning:
+    interval_hours: 24
+    stale_after_hours: 48
+  cloudflare_tls_minimum:
+    interval_hours: 24
+    stale_after_hours: 48
+  cloudflare_waf_managed_rules:
+    interval_hours: 24
+    stale_after_hours: 48
+  cloudflare_always_use_https:
+    interval_hours: 24
+    stale_after_hours: 48
+
+dashboard:
+  # Where the Python server listens. `./vestra start` (`scripts/nullexpert.sh`)
+  # passes its own --host and --port (8444 by default), which win over these keys.
+  host: "127.0.0.1"     # NULLEXPERT_HOST
+  port: 5001            # NULLEXPERT_PORT
+  # The address people open in a browser, with no trailing slash, for example
+  # "https://compliance.example.com". Password reset and digest links are built
+  # from it and never from a request header. Production requires an https://
+  # value. Leave it empty in development: links then point at the local server.
+  # Overridden by NULLEXPERT_PUBLIC_URL.
+  public_url: ""
+  # Client addresses allowed to call /api, as IP addresses or CIDR ranges. The
+  # default allows this machine only. A deployment behind a reverse proxy lists
+  # the proxy's network (the Docker bundle sets this for you), because the
+  # server checks the socket's peer address and never a forwarded header.
+  # /api/health is not subject to it. Overridden by NULLEXPERT_API_ALLOWED_NETWORKS
+  # (comma separated).
+  api_allowed_networks:
+    - "127.0.0.1/32"
+    - "::1/128"
+
+# Single sign-on. Keyed by provider id: any standards-compliant OIDC identity
+# provider (Microsoft Entra ID, Okta, and others) plugs in with the same five
+# endpoints, so adding a provider is a configuration change, not new code.
+# client_secret_env_var never appears here as a value; the secret itself is
+# read from the named environment variable at call time, same as every other
+# connector in this file. allow_signup controls whether a first-time sign-in
+# from this provider may create a new Vestra account, or must match an email
+# an admin already added. redirect_uri is the address the provider sends the
+# browser back to: the examples below use plain Vite (port 5173); when you
+# start the stack with ./vestra use its web port (8443 by default), and in
+# production use https://<your domain>/api/v1/auth/sso/<provider id>/callback.
+sso:
+  entra:
+    label: "Microsoft Entra ID"
+    authorize_endpoint: "https://login.microsoftonline.com/YOUR_TENANT_ID/oauth2/v2.0/authorize"
+    token_endpoint: "https://login.microsoftonline.com/YOUR_TENANT_ID/oauth2/v2.0/token"
+    userinfo_endpoint: "https://graph.microsoft.com/oidc/userinfo"
+    client_id: "YOUR_SSO_APP_REGISTRATION_CLIENT_ID"
+    client_secret_env_var: "NULLEXPERT_SSO_ENTRA_CLIENT_SECRET"
+    redirect_uri: "http://127.0.0.1:5173/api/v1/auth/sso/entra/callback"
+    allow_signup: false
+  okta:
+    label: "Okta"
+    authorize_endpoint: "https://YOUR_OKTA_DOMAIN/oauth2/default/v1/authorize"
+    token_endpoint: "https://YOUR_OKTA_DOMAIN/oauth2/default/v1/token"
+    userinfo_endpoint: "https://YOUR_OKTA_DOMAIN/oauth2/default/v1/userinfo"
+    client_id: "YOUR_OKTA_APP_CLIENT_ID"
+    client_secret_env_var: "NULLEXPERT_SSO_OKTA_CLIENT_SECRET"
+    redirect_uri: "http://127.0.0.1:5173/api/v1/auth/sso/okta/callback"
+    allow_signup: false
+    # Optional role mapping: sets each person's Vestra role from the groups
+    # claim in this provider's userinfo response, at every sign-in. Rules are
+    # read top to bottom and the first match wins; matching is exact. A role
+    # is a built-in key (admin, approver, owner, employee, auditor) or a
+    # custom role key from Administration > Roles in the person's workspace;
+    # a rule naming any other role grants nothing, is skipped, and is logged
+    # as security.sso_role_mapping_invalid. default_role applies when no rule
+    # matches; leave it out to keep the person's current role. The last
+    # active admin is never demoted. Quote every group value. In Okta, add a
+    # groups claim to the authorization server and include it in userinfo.
+    # Microsoft Entra ID's userinfo endpoint does not return groups, so this
+    # block has no effect on an Entra ID provider today.
+    # role_mapping:
+    #   groups_claim: groups
+    #   rules:
+    #     - group: "Vestra-Admins"
+    #       role: admin
+    #     - group: "Security-Auditors"
+    #       role: auditor
+    #   default_role: employee

@@ -1,0 +1,14 @@
+/* Control monitors page (/monitors). Tokens and shared primitives come from foundation.css. */
+
+.monitors__summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.monitors__stamp { color: var(--muted, inherit); font-size: 0.85rem; margin: 0 0 12px; }
+.monitors__list { display: grid; gap: 12px; margin-top: 16px; }
+.monitor { padding: 16px; display: grid; gap: 8px; }
+.monitor__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.monitor__head h3 { margin: 0; flex: 1 1 240px; }
+.monitor__meta, .monitor__note { margin: 0; font-size: 0.875rem; }
+.monitor__criteria { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; }
+.monitor__criteria dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.monitor__criteria dd { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.monitor__failing summary { cursor: pointer; font-weight: 600; }
+.monitor__failing ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }

@@ -1,0 +1,239 @@
+---
+// Integrations: all live server-backed connectors and the checks each one runs,
+// category + search filtering, derived connector states, MCP v2 callout, and
+// planned connectors. Keeps section IDs ["top", "connectors", "states",
+// "planned", "cta"] and id="conn-${i.slug}" on every live connector row.
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
+import Button from "../components/Button.astro";
+import Closing from "../components/Closing.astro";
+import ConnectorRow from "../components/catalog/ConnectorRow.astro";
+import InterestList from "../components/catalog/InterestList.astro";
+import { CHECKS, INTEGRATIONS } from "../data/claims";
+import { CONNECTOR_CATEGORIES, CONNECTOR_META } from "../data/connectorMeta";
+import { liveChecks } from "../data/derived";
+import { MCP_PROMPTS, MCP_PROTOCOL_VERSION, MCP_RESOURCES, MCP_RESOURCE_TEMPLATES, MCP_TOOLS } from "../data/mcp";
+import { GITHUB_URL, LICENSE_NAME } from "../data/site";
+
+const live = INTEGRATIONS.filter((i) => i.tier === "live");
+const pending = INTEGRATIONS.filter((i) => i.tier !== "live");
+const checkCount = liveChecks().length;
+
+const liveEntries = live.map((integration, index) => {
+  const metaCategory = CONNECTOR_META[integration.slug]?.category ?? "Workflow & Ops";
+  const checks = CHECKS.filter((c) => integration.checkIds.includes(c.id) && c.tier === "live");
+  const searchText = [
+    integration.name,
+    integration.slug,
+    integration.category,
+    metaCategory,
+    ...checks.map((c) => `${c.title} ${c.module ?? ""}`),
+  ]
+    .join(" ")
+    .toLowerCase();
+  return { integration, index, metaCategory, searchText };
+});
+
+const categoryCounts = CONNECTOR_CATEGORIES.map((category) => ({
+  category,
+  key: category.toLowerCase(),
+  count: liveEntries.filter((e) => e.metaCategory === category).length,
+})).filter((c) => c.count > 0);
+
+const guarantees = [
+  { label: "VAULT", title: "Write-only pgcrypto vault", detail: "Credentials encrypt inside Postgres and never return to browsers or MCP reads." },
+  { label: "PROBE", title: "Pre-save live probe", detail: "Test Connection checks reachability and read scope before saving, redacting secrets from errors." },
+  { label: "CADENCE", title: "Scheduled syncs", detail: "Run on demand or configure manual, hourly, every 6 hours, or daily collection per connector." },
+  { label: "WEBHOOKS", title: "HMAC-SHA256 ingest", detail: "Verify signed inbound webhooks in constant time and append every delivery to webhook_deliveries." },
+];
+
+const states = [
+  { label: "Declared", console: "Declared, no check", mark: "hollow" },
+  { label: "Registered", console: "Not configured", mark: "hollow" },
+  { label: "Configured", console: "Configured, never run", mark: "hollow" },
+  { label: "Check failed", console: "Needs attention", mark: "fail" },
+  { label: "Verified", console: "Collecting evidence", mark: "proof" },
+];
+
+const operations = [
+  {
+    kicker: "SYNC SCHEDULER",
+    title: "Per-connector collection cadences",
+    body: "Configure manual, hourly, every 6 hours, or daily runs per provider with computed next_run_at scheduling and optional failure alerts.",
+  },
+  {
+    kicker: "SIGNED WEBHOOKS",
+    title: "Constant-time HMAC-SHA256 verification",
+    body: "Receive signed inbound events at POST /api/v1/webhooks/ingest/{webhook_id} verified with X-Vestra-Signature over raw request bytes.",
+  },
+  {
+    kicker: "CLOSED-LOOP REMEDIATION",
+    title: "Slack drift alerts & Jira tickets",
+    body: "Send Block Kit drift alerts to Slack or create Jira remediation tickets when checks regress, falling back to tracked internal tasks when Jira is unconfigured.",
+  },
+];
+---
+
+<Base
+  title="Integrations | Vestra"
+  description={`Read-only connectors across ${live.length} cloud, identity, code, edge, security, endpoint, HRIS, workflow, data, payments, and outbound MCP integrations, with pre-save probes, scheduled syncs, and HMAC-SHA256 webhooks.`}
+  path="/integrations"
+>
+  <PageHero
+    lede={`${live.length} server-backed connectors and ${checkCount} automated checks, open-source under ${LICENSE_NAME}. Nothing to install on endpoints: store a scoped credential in the write-only pgcrypto vault, verify access with a read-only probe, and collect evidence on demand or on schedule.`}
+  >
+    Connects to the tools you already run, and only reads.
+    <Fragment slot="actions">
+      <Button href="/contact?kind=demo" variant="primary" size="lg">Book a demo</Button>
+      <Button href="#connectors" variant="quiet" size="lg" arrow>See the connectors</Button>
+      <Button href={GITHUB_URL} variant="secondary" size="lg">Inspect source on GitHub</Button>
+    </Fragment>
+    <Fragment slot="aside">
+      <ul class="spec-strip" aria-label="Connector engineering guarantees">
+        {
+          guarantees.map((g) => (
+            <li class="panel spec-tile">
+              <p class="label mono">{g.label}</p>
+              <p class="spec-title">{g.title}</p>
+              <p class="spec-detail">{g.detail}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </Fragment>
+  </PageHero>
+
+  <Section id="connectors" labelledby="connectors-title">
+    <div class="sec-head split">
+      <h2 id="connectors-title">Live connectors, and what each one checks.</h2>
+      <p class="lede">
+        Each check states what it reads and when it fails, and maps to the controls it evidences. Intune device compliance is a
+        check read through the Microsoft Entra ID connector and Microsoft Graph, not a separate integration.
+      </p>
+    </div>
+
+    <div class="dir-wrapper" data-integrations-directory>
+      <div class="connector-controls-bar dir-controls">
+        <div class="connector-category-bar filter-chips" role="group" aria-label="Filter integrations by category">
+          <button type="button" class="filter-chip" data-dir-category="all" aria-pressed="true">
+            All ({live.length})
+          </button>
+          {categoryCounts.map(({ category, key, count }) => (
+            <button type="button" class="filter-chip" data-dir-category={key} aria-pressed="false">
+              {category} ({count})
+            </button>
+          ))}
+        </div>
+
+        <div class="connector-search-wrap">
+          <label class="sr-only" for="integrations-dir-search">Search connectors and check modules</label>
+          <input
+            id="integrations-dir-search"
+            type="search"
+            class="connector-search-input"
+            placeholder="Search connectors or checks..."
+            autocomplete="off"
+            data-dir-search
+          />
+          <p class="connector-rail-count mono t-mono tabular" data-dir-count aria-live="polite">
+            Showing {live.length} of {live.length} connectors
+          </p>
+        </div>
+      </div>
+
+      <div class="rows">
+        {liveEntries.map(({ integration, index, metaCategory, searchText }) => (
+          <div
+            class="connector-row-slot"
+            data-connector-row
+            data-category={metaCategory.toLowerCase()}
+            data-search-text={searchText}
+          >
+            <ConnectorRow integration={integration} index={index} />
+          </div>
+        ))}
+      </div>
+
+      <p class="connector-empty dir-empty" data-dir-empty hidden>
+        No live connectors match that search. Clear the filter or choose All.
+      </p>
+    </div>
+
+    <aside class="panel mcp-callout" aria-labelledby="mcp-callout-title" data-reveal>
+      <div class="mcp-callout-copy">
+        <p class="label mono">BIDIRECTIONAL MODEL CONTEXT PROTOCOL · {MCP_PROTOCOL_VERSION}</p>
+        <h3 id="mcp-callout-title">Query compliance posture from your IDE, or audit external MCP servers</h3>
+        <p>
+          Connect Claude Desktop, Claude Code, Cursor, VS Code, Antigravity, or CI scripts over Streamable HTTP
+          (<code class="mono">POST /api/v1/mcp</code>) or local stdio with {MCP_TOOLS.length} tools, {MCP_RESOURCES.length} resources,{" "}
+          {MCP_RESOURCE_TEMPLATES.length} URI templates, and {MCP_PROMPTS.length} prompts using scoped <code class="mono">vst_mcp_</code>{" "}
+          Bearer tokens. Or register an external Streamable HTTP MCP server under the <code class="mono">mcp</code> connector to audit its governance and collect read-only evidence.
+        </p>
+      </div>
+      <div class="mcp-callout-actions">
+        <Button href="/#mcp" variant="secondary" arrow>Explore the MCP workbench</Button>
+      </div>
+    </aside>
+  </Section>
+
+  <Section id="states" tone="canvas" labelledby="states-title">
+    <div class="sec-head split">
+      <h2 id="states-title">A connector is never just &ldquo;connected&rdquo;.</h2>
+      <p class="lede">
+        Vestra derives the state of each connector from the check registry, the stored vault configuration, and recorded runs.
+        Only a non-demo run reaches verified. A demo run proves nothing about your vendor.
+      </p>
+    </div>
+    <ol class="states" aria-label="Connector states, from declared to verified" data-reveal-stagger>
+      {
+        states.map((s) => (
+          <li>
+            <span class:list={["mark lg", s.mark === "hollow" && "hollow", s.mark]} aria-hidden="true" />
+            <span class="txt">
+              <span class="state">{s.label}</span>
+              <span class="console">Console: &ldquo;{s.console}&rdquo;</span>
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+    <a class="arrow-link more" href="/product#states">How connector states work</a>
+
+    <div class="ops-grid" data-reveal-stagger>
+      {
+        operations.map((op) => (
+          <article class="panel ops-card">
+            <p class="label mono">{op.kicker}</p>
+            <h3>{op.title}</h3>
+            <p>{op.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  {
+    pending.length > 0 && (
+      <Section id="planned" labelledby="planned-title">
+        <div class="sec-head split">
+          <h2 id="planned-title">Not live yet.</h2>
+          <p class="lede">
+            These connectors are not usable today. Tell us which ones matter to you or contribute a read-only plugin on GitHub.
+          </p>
+        </div>
+        <InterestList
+          kind="integration"
+          label="Integrations that are not live"
+          rows={pending.map((i) => ({ slug: i.slug, name: i.name, tier: i.tier, meta: i.category }))}
+        />
+      </Section>
+    )
+  }
+
+  <Closing />
+</Base>
+
+<script>
+  import "../scripts/connectorExplorer";
+</script>

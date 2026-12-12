@@ -1,0 +1,15 @@
+---
+// Link styled as a button. Styles live in components.css (.btn) so forms and
+// components share them.
+interface Props {
+  href: string;
+  variant: "primary" | "secondary" | "quiet";
+  size?: "md" | "lg";
+  arrow?: boolean;
+  class?: string;
+}
+
+const { href, variant, size = "md", arrow = false, class: className } = Astro.props;
+---
+
+<a class:list={["btn", variant, size, className]} href={href}><slot />{arrow && <span class="arrow" aria-hidden="true">&rarr;</span>}</a>

@@ -1,0 +1,45 @@
+---
+// The pricing hero visual: what a written engagement scope covers before
+// anything starts. Scope, connectors, and checks come from claims.ts;
+// the fee is agreed in writing on the call.
+import { highlightLiveProviders, liveChecks, liveFrameworks } from "../../data/derived";
+import { LICENSE_NAME } from "../../data/site";
+
+const list = (items: string[]): string =>
+  items.length <= 2 ? items.join(" and ") : `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+
+const rows = [
+  { label: "Open-source core", value: `${LICENSE_NAME} (self-hosted free)`, note: "Full platform, Docker Compose, zero paywalled checks" },
+  { label: "Framework scope", value: list(liveFrameworks().map((f) => f.name)), note: "Open Source, Foundation, Growth, or Enterprise" },
+  { label: "Connectors", value: highlightLiveProviders(), note: "Read-only checks, zero endpoint agents" },
+  { label: "Automated checks", value: String(liveChecks().length), note: "Every live check included, no add-on tax", count: true },
+  { label: "Auditor seats", value: "Included at zero extra cost", note: "Scoped audits:review_assigned access" },
+  { label: "Managed fee", value: "Agreed in writing before start", note: "Scoped by workflow, never headcount" },
+];
+---
+
+<figure class="frame sheet" aria-labelledby="sheet-cap">
+  <div class="frame-bar">
+    <p class="frame-title">Written engagement scope <span class="mono">/ before anything starts</span></p>
+    <p class="sample-note">Illustrative sample</p>
+  </div>
+  <dl class="terms">
+    {
+      rows.map((r) => (
+        <div class="term">
+          <dt>
+            <span class="mark" aria-hidden="true" />
+            {r.label}
+          </dt>
+          <dd>
+            {r.count ? <span class="value" data-count>{r.value}</span> : <span class="value">{r.value}</span>}
+            <span class="note">{r.note}</span>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+  <figcaption id="sheet-cap" class="foot">
+    An illustrative outline of a Vestra engagement scope. Self-host under {LICENSE_NAME} for free, or agree managed terms in writing before anything starts.
+  </figcaption>
+</figure>

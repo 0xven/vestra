@@ -1,0 +1,38 @@
+---
+// A ruled list of things that are not live yet, each with a hollow tier marker
+// and an "I need this" link into the interest flow on /contact.
+import TierPill from "../TierPill.astro";
+import type { Tier } from "../../data/claims";
+
+interface Row {
+  slug: string;
+  name: string;
+  tier: Tier;
+  meta: string;
+  note?: string;
+}
+interface Props {
+  kind: "framework" | "integration";
+  rows: Row[];
+  label: string;
+}
+const { kind, rows, label } = Astro.props;
+---
+
+<ul class="ruled interest" aria-label={label} data-reveal-stagger>
+  {
+    rows.map((r) => (
+      <li>
+        <div class="what">
+          <h3>{r.name}</h3>
+          <span class="meta">{r.meta}</span>
+          <TierPill tier={r.tier} />
+        </div>
+        {r.note && <p class="note">{r.note}</p>}
+        <a class="arrow-link need" href={`/contact?kind=interest&item=${kind}:${r.slug}`}>
+          I need this<span class="sr-only">: {r.name}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

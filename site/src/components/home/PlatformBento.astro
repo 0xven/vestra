@@ -1,0 +1,233 @@
+---
+import {
+  framework,
+  frameworkCountText,
+  joinedLiveFrameworks,
+  liveChecks,
+  mappedControlCount,
+  sharedChecks,
+  totalLiveControls,
+} from "../../data/derived";
+import { SAMPLE_LABEL } from "../../data/readings";
+
+const liveFrameworkNames = joinedLiveFrameworks();
+const allChecks = liveChecks();
+const totalControls = totalLiveControls();
+const sharedCheckCount = sharedChecks().length;
+
+const pci = framework("pci-dss");
+const soc2 = framework("soc-2");
+const pciCountText = frameworkCountText("pci-dss");
+const soc2CountText = frameworkCountText("soc-2");
+const pciMappedControls = mappedControlCount("pci");
+const soc2MappedCriteria = mappedControlCount("soc2");
+
+const VENDOR_ROWS = [
+  { name: "Cloud Infrastructure", artifact: "SOC 2 Type II", status: "Current", statusClass: "pass" as const },
+  { name: "Payments Processor", artifact: "SOC 2 Type II", status: "Expiring in 28d", statusClass: "stale" as const },
+  { name: "Analytics Service", artifact: "Critical vendor gate", status: "Report missing", statusClass: "fail" as const },
+] as const;
+
+const SLA_CHIPS = [
+  { label: "Critical", window: "7d SLA", cls: "fail" as const },
+  { label: "High", window: "30d SLA", cls: "stale" as const },
+  { label: "Medium", window: "90d SLA", cls: "planned" as const },
+] as const;
+
+const ZIP_ENTRIES = [
+  { path: "MANIFEST.json", note: "canonical index" },
+  { path: "SHA256SUMS.txt", note: "offline verify" },
+  { path: "control-matrix.csv", note: "formula-safe" },
+  { path: "requests/IR-001/observation.json", note: "non-demo only" },
+  { path: "disclosures/snoozes.json", note: "audited exceptions" },
+] as const;
+---
+
+<section id="platform" class="sec-platform" aria-labelledby="platform-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="eyebrow">The platform</p>
+      <h2 id="platform-title">One proof-gated workspace for every compliance, risk, audit, and buyer review.</h2>
+      <p class="lede">
+        Connect automated checks, approved policies, current documents, and internal monitors directly to mapped controls so every status reflects verified evidence on read.
+      </p>
+    </div>
+
+    <div class="bento-grid">
+      <article class="bento-card bento-card--wide card" id="bento-compliance" data-reveal>
+        <div class="bento-copy">
+          <p class="eyebrow">Proof-gated readiness</p>
+          <h3 class="bento-title">Compliance &amp; evidence</h3>
+          <p class="bento-lede">
+            Proof-gated readiness across {liveFrameworkNames} ({totalControls} modeled items and {allChecks.length} automated checks alongside internal record monitors). A control counts as implemented only when a current document, approved policy, passing non-demo check, or passing monitor backs it. Sample, demo, draft, and expired records never count.
+          </p>
+        </div>
+
+        <div class="bento-viz bento-viz--matrix" aria-label="Illustrative common controls proof matrix">
+          <div class="bento-viz-head">
+            <span class="mono t-mono">Common Controls Matrix</span>
+            <span class="badge badge--sample">{SAMPLE_LABEL}</span>
+          </div>
+
+          <div class="matrix-tracks">
+            <div class="matrix-track-row">
+              <div class="matrix-track-meta">
+                <strong>{pci.name} {pci.version}</strong>
+                <span class="mono t-mono tabular">{pciCountText} · {pciMappedControls} automated</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <span class="progress-fill progress-fill--pci"></span>
+              </div>
+            </div>
+
+            <div class="matrix-track-row">
+              <div class="matrix-track-meta">
+                <strong>{soc2.name}</strong>
+                <span class="mono t-mono tabular">{soc2CountText} · {soc2MappedCriteria} automated</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <span class="progress-fill progress-fill--soc2"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gate-strip">
+            <span class="badge badge--pass">Passing check + Approved policy = Ready</span>
+            <span class="badge badge--fail">Demo run / Expired doc = Blocked</span>
+          </div>
+
+          <p class="bento-viz-foot mono t-mono tabular">
+            {sharedCheckCount} of {allChecks.length} automated checks evidence both frameworks simultaneously.
+          </p>
+        </div>
+
+        <div class="bento-links">
+          <a class="arrow-link" href="/product#evidence">Explore evidence management</a>
+          <a class="arrow-link" href="/frameworks">Inspect frameworks</a>
+        </div>
+      </article>
+
+      <article class="bento-card bento-card--narrow card" id="bento-risk" data-reveal>
+        <div class="bento-copy">
+          <p class="eyebrow">Risk &amp; third parties</p>
+          <h3 class="bento-title">Risk &amp; vendor oversight</h3>
+          <p class="bento-lede">
+            Score risks on read from likelihood and impact, enforce severity-bound vulnerability remediation windows, and track third-party SOC 2 and ISO 27001 reports with automatic expiry warnings.
+          </p>
+        </div>
+
+        <div class="bento-viz bento-viz--vendors" aria-label="Illustrative vendor assurance and SLA tracker">
+          <div class="bento-viz-head">
+            <span class="mono t-mono">Vendor &amp; SLA Queue</span>
+            <span class="badge badge--sample">{SAMPLE_LABEL}</span>
+          </div>
+
+          <ul class="mini-rows">
+            {VENDOR_ROWS.map((row) => (
+              <li class="mini-row">
+                <div>
+                  <strong>{row.name}</strong>
+                  <span class="mini-row-sub mono t-mono">{row.artifact}</span>
+                </div>
+                <span class={`badge badge--${row.statusClass}`}>{row.status}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="sla-chips">
+            {SLA_CHIPS.map((chip) => (
+              <span class={`badge badge--${chip.cls} mono t-mono`}>{chip.label}: {chip.window}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="bento-links">
+          <a class="arrow-link" href="/product">Explore the workspace</a>
+          <a class="arrow-link" href="/security">Review security controls</a>
+        </div>
+      </article>
+
+      <article class="bento-card bento-card--narrow card" id="bento-audit" data-reveal>
+        <div class="bento-copy">
+          <p class="eyebrow">Deterministic fieldwork</p>
+          <h3 class="bento-title">Audit preparation</h3>
+          <p class="bento-lede">
+            Auto-seed PBC requests across your framework scope, lock frozen manifests for scoped reviewers, and export a deterministic Audit Evidence Package ZIP with verified SHA-256 checksums.
+          </p>
+        </div>
+
+        <div class="bento-viz bento-viz--zip code-block" aria-label="Illustrative audit package ZIP manifest">
+          <div class="code-head mono t-mono">
+            <span>vestra-audit-2026-package.zip</span>
+            <span>SHA-256 verified</span>
+          </div>
+          <ul class="zip-tree mono t-mono">
+            {ZIP_ENTRIES.map((entry) => (
+              <li class="zip-entry">
+                <code>{entry.path}</code>
+                <span class="zip-note">{entry.note}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="zip-verify mono t-mono">$ shasum -a 256 -c SHA256SUMS.txt</p>
+        </div>
+
+        <div class="bento-links">
+          <a class="arrow-link" href="/product#record">Follow an evidence record</a>
+          <a class="arrow-link" href="/security">Inspect archive integrity</a>
+        </div>
+      </article>
+
+      <article class="bento-card bento-card--wide card" id="bento-trust" data-reveal>
+        <div class="bento-copy">
+          <p class="eyebrow">Live buyer portal</p>
+          <h3 class="bento-title">Customer trust</h3>
+          <p class="bento-lede">
+            Publish a reference-backed Trust Center that recomputes live records on every visit and automatically withholds expired or archived items on read. Gate sensitive reports behind clickwrap NDAs, an approval queue, and expiring SHA-256 share links, and answer questionnaires from your approved library with zero generated text.
+          </p>
+        </div>
+
+        <div class="bento-viz bento-viz--trust" aria-label="Illustrative Trust Center clickwrap NDA approval flow">
+          <div class="bento-viz-head">
+            <span class="mono t-mono">/trust/acme-sample · Clickwrap NDA Flow</span>
+            <span class="badge badge--sample">{SAMPLE_LABEL}</span>
+          </div>
+
+          <div class="trust-flow">
+            <div class="trust-flow-step">
+              <span class="trust-step-num mono t-mono">01</span>
+              <div>
+                <strong>Clickwrap NDA accepted</strong>
+                <span class="mini-row-sub mono t-mono">buyer@enterprise.example · sha256:4d19...8c3a</span>
+              </div>
+              <span class="badge badge--pass">Recorded</span>
+            </div>
+
+            <div class="trust-flow-step">
+              <span class="trust-step-num mono t-mono">02</span>
+              <div>
+                <strong>Admin approval queue</strong>
+                <span class="mini-row-sub">Scoped access review with full audit event</span>
+              </div>
+              <span class="badge badge--accent">Approve</span>
+            </div>
+
+            <div class="trust-flow-step">
+              <span class="trust-step-num mono t-mono">03</span>
+              <div>
+                <strong>Expiring share link issued</strong>
+                <span class="mini-row-sub mono t-mono">7-day hashed token · auto-withhold active</span>
+              </div>
+              <span class="badge badge--pass">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-links">
+          <a class="arrow-link" href="/product#trust-center">Explore the Trust Center</a>
+          <a class="arrow-link" href="/frameworks">See modeled frameworks</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

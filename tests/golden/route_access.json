@@ -1,0 +1,2368 @@
+{
+ "DELETE /api/v1/admin/connectors/{provider_id}": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "DELETE /api/v1/ai-systems/{system_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/ai-systems/{system_id}/controls/{control_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/answers/{answer_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/assets/{asset_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/assets/{asset_id}/controls/{control_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/common-controls/{common_control_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/common-controls/{common_control_id}/links/{control_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/continuity/exercises/{exercise_id}/document": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/continuity/exercises/{exercise_id}/risk": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/controls/{control_id}/documents/{document_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/controls/{control_id}/policies/{policy_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/custom-tests/{test_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/documents/{document_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/documents/{document_id}/files/{file_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/integration-bookmarks/{integration_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/policies/{policy_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/processing-activities/{activity_id}/assets/{asset_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/processing-activities/{activity_id}/vendors/{vendor_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/questionnaires/{questionnaire_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/roadmap/{milestone_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/roadmap/{milestone_id}/controls/{control_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/roadmap/{milestone_id}/dependencies/{depends_on_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/roles/{role_key}": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "DELETE /api/v1/soc2/subservice-orgs/{subservice_id}/csocs/{csoc_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/soc2/system-changes/{change_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/trust-center/items/{item_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "DELETE /api/v1/vendors/{vendor_id}/files/{file_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/access-requests": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/access-reviews": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/access-reviews/{review_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/access-reviews/{review_id}/export": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/admin/connectors": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "GET /api/v1/admin/org-settings": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "GET /api/v1/admin/sso-providers": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "GET /api/v1/ai-systems": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/ai-systems/{system_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/answer-matches": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/answers": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/answers/{answer_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/assets": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/assets/{asset_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/audit-events": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "GET /api/v1/audits": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/audits/{audit_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/audits/{audit_id}/export": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/audits/{audit_id}/requests/{request_id}/files/{file_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/common-controls": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/common-controls/{common_control_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/connectors/catalog": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/continuity/exercises": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/continuity/exercises/{exercise_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/continuity/summary": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/controls": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/controls/{control_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/custom-tests": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/custom-tests/{test_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/documents": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/documents/{document_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/documents/{document_id}/files/{file_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/frameworks": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/incidents": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/incidents/summary": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/incidents/{incident_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/incidents/{incident_id}/clocks": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/integration-bookmarks": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/integrations/schedules": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/integrations/webhooks": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "GET /api/v1/integrations/webhooks/deliveries": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "GET /api/v1/jobs": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/jobs/{job_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/mcp/catalog": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/mcp/tokens": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "GET /api/v1/monitors": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/monitors/{monitor_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/observations/{snapshot_id}/notes": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/people": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/people/{user_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/people/{user_id}/workload": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/permissions": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "GET /api/v1/policies": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/policies/{policy_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/policies/{policy_id}/assignments": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/policies/{policy_id}/audit": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/policies/{policy_id}/versions": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/privacy/consent/{principal_ref}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/privacy/notices": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/privacy/notices/{notice_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/privacy/rights-requests": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/privacy/rights-requests/{request_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/privacy/settings": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/processing-activities": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/processing-activities/{activity_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/questionnaire-items/{item_id}/suggestions": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/questionnaires": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/questionnaires/{questionnaire_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/questionnaires/{questionnaire_id}/export": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/readiness-history": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/regulatory-clocks": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/regulatory-profile": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/regulatory-rules": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/remediation-tickets": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/report-runs/{run_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/reports": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/risks": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/risks/{risk_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/roadmap": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/roadmap/{milestone_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/roles": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/soc2/control-matrix": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/soc2/criteria": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/soc2/cuecs": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/soc2/program": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/soc2/readiness": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/soc2/subservice-orgs": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/soc2/system-changes": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/soc2/system-description": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/soc2/system-description/export": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/tasks": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/tests": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/tests/{test_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/trust-center": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/trust-center/access-requests": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/trust-center/candidates": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/trust-center/nda": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/trust-center/public": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "GET /api/v1/vendors": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/vendors/{vendor_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/vendors/{vendor_id}/files/{file_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/vulnerabilities": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "GET /api/v1/vulnerabilities/{finding_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "allow",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/access-reviews/{review_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/admin/org-settings": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "PATCH /api/v1/admin/users/{user_id}": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "PATCH /api/v1/ai-systems/{system_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/answers/{answer_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/assets/{asset_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/audits/{audit_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/common-controls/{common_control_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/continuity/exercises/{exercise_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/controls/{control_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/custom-tests/{test_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/documents/{document_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/frameworks/{framework_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/incidents/{incident_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/people/{user_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/policies/{policy_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/privacy/rights-requests/{request_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/processing-activities/{activity_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/questionnaires/{questionnaire_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/remediation-tickets/{ticket_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/risks/{risk_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/roadmap/{milestone_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/roles/{role_key}": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "PATCH /api/v1/soc2/cuecs/{cuec_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/soc2/subservice-orgs/{subservice_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/soc2/subservice-orgs/{subservice_id}/csocs/{csoc_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/soc2/system-changes/{change_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/trust-center": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/vendors/{vendor_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/vendors/{vendor_id}/files/{file_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PATCH /api/v1/vulnerabilities/{finding_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/access-requests": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "POST /api/v1/access-requests/{request_id}/approve": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/access-requests/{request_id}/deny": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/access-requests/{request_id}/revoke": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/access-reviews": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/access-reviews/{review_id}/cancel": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/access-reviews/{review_id}/complete": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/access-reviews/{review_id}/import": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/access-reviews/{review_id}/import/preview": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/access-reviews/{review_id}/items/{item_id}/decide": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/access-reviews/{review_id}/items/{item_id}/remediation": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/access-reviews/{review_id}/populate": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/access-reviews/{review_id}/start": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/admin/users": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/admin/users/{user_id}/password": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/ai-systems": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/ai-systems/{system_id}/approve": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/ai-systems/{system_id}/controls": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/ai-systems/{system_id}/restrict": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/ai-systems/{system_id}/start-review": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/answers": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/answers/{answer_id}/approve": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/answers/{answer_id}/archive": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/answers/{answer_id}/restore": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/answers/{answer_id}/sources": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/answers/{answer_id}/sources/remove": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/assets": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/assets/{asset_id}/controls": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/assets/{asset_id}/review": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/assets/{asset_id}/scope": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/audits": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/audits/{audit_id}/advance": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/audits/{audit_id}/requests": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/audits/{audit_id}/seed-requests": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/common-controls": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/common-controls/seed": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/common-controls/{common_control_id}/links": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/connectors/{provider}/sync": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/connectors/{provider}/test": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/continuity/exercises": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/continuity/exercises/{exercise_id}/cancel": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/continuity/exercises/{exercise_id}/complete": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/continuity/exercises/{exercise_id}/document": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/continuity/exercises/{exercise_id}/risk": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/controls/{control_id}/documents": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/controls/{control_id}/policies": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/custom-tests": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/documents": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/documents/{document_id}/activate": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/documents/{document_id}/archive": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/documents/{document_id}/files": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/documents/{document_id}/renew": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/documents/{document_id}/restore": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/incidents": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "POST /api/v1/incidents/{incident_id}/clocks/{rule_code}/filings": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/incidents/{incident_id}/close": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/incidents/{incident_id}/contain": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/incidents/{incident_id}/reopen": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/incidents/{incident_id}/resolve": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/incidents/{incident_id}/triage": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/incidents/{incident_id}/updates": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/information-requests/{request_id}/attach": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/information-requests/{request_id}/decide": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/information-requests/{request_id}/submit": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "POST /api/v1/integrations/alerts/slack": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/integrations/webhooks": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/integrations/webhooks/{webhook_id}/revoke": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/mcp/playground": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/mcp/tokens": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/mcp/tokens/{token_id}/revoke": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/observations/{snapshot_id}/notes": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/onboarding/dismiss": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/onboarding/restore": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/people": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/people/import": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/people/{user_id}/activate": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/people/{user_id}/offboard": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/people/{user_id}/offboard-cancel": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/people/{user_id}/offboard-complete": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/people/{user_id}/onboard": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/policies": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/policies/{policy_id}/approve": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/policies/{policy_id}/archive": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/policies/{policy_id}/assignments": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/policies/{policy_id}/publish": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/policies/{policy_id}/restore": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/policies/{policy_id}/submit": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/policies/{policy_id}/versions": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/policy-assignments/{assignment_id}/acknowledge": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "POST /api/v1/privacy/consent-events": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/privacy/notices": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/privacy/notices/{notice_id}/versions": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/privacy/rights-requests": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/processing-activities": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/processing-activities/{activity_id}/activate": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/processing-activities/{activity_id}/archive": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/processing-activities/{activity_id}/assets": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/processing-activities/{activity_id}/restore": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/processing-activities/{activity_id}/review": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/processing-activities/{activity_id}/vendors": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/questionnaire-items/{item_id}/answer": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/questionnaire-items/{item_id}/approve": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/questionnaire-items/{item_id}/promote": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/questionnaires": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/questionnaires/{questionnaire_id}/import": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/questionnaires/{questionnaire_id}/items": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/questionnaires/{questionnaire_id}/reopen": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/questionnaires/{questionnaire_id}/submit": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/remediation-tickets": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/reports/{report_key}/generate": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/risks": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/risks/{risk_id}/approve": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/risks/{risk_id}/close": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/risks/{risk_id}/controls": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/risks/{risk_id}/reopen": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/risks/{risk_id}/submit": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/risks/{risk_id}/vendors": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/roadmap": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/roadmap/{milestone_id}/block": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/roadmap/{milestone_id}/complete": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/roadmap/{milestone_id}/controls": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/roadmap/{milestone_id}/dependencies": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/roadmap/{milestone_id}/reopen": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/roadmap/{milestone_id}/start": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/roadmap/{milestone_id}/unblock": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/roles": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/roles/{role_key}/duplicate": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/soc2/cuecs": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/soc2/cuecs/{cuec_id}/archive": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/soc2/cuecs/{cuec_id}/restore": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/soc2/subservice-orgs": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/soc2/subservice-orgs/{subservice_id}/archive": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/soc2/subservice-orgs/{subservice_id}/csocs": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/soc2/subservice-orgs/{subservice_id}/restore": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/soc2/system-changes": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/soc2/system-description/sections/{section_id}/approve": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/soc2/system-description/sections/{section_id}/submit": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/tasks": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/tasks/{task_id}/attach": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "POST /api/v1/tasks/{task_id}/complete": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "POST /api/v1/tasks/{task_id}/waive": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/tests/exceptions/{exception_id}/revoke": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/tests/run": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/tests/{test_id}/exceptions": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/trust-center/access-requests/{request_id}/approve": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/trust-center/access-requests/{request_id}/deny": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/trust-center/access-requests/{request_id}/revoke": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/trust-center/items": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/trust-center/publish": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/trust-center/unpublish": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/vendor-findings/{finding_id}/decide": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/vendors": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/vendors/{vendor_id}/activate": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/vendors/{vendor_id}/assessment/complete": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/vendors/{vendor_id}/assessment/start": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/vendors/{vendor_id}/documents": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/vendors/{vendor_id}/files": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/vendors/{vendor_id}/findings": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/vendors/{vendor_id}/offboard": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/vendors/{vendor_id}/terminate": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/vulnerabilities": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/vulnerabilities/{finding_id}/defer": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/vulnerabilities/{finding_id}/dismiss": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "POST /api/v1/vulnerabilities/{finding_id}/reopen": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/vulnerabilities/{finding_id}/resolve": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/vulnerabilities/{finding_id}/start": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "POST /api/v1/vulnerabilities/{finding_id}/verify": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PUT /api/v1/admin/connectors/{provider_id}": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "PUT /api/v1/incidents/{incident_id}/regulatory-facts": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PUT /api/v1/integration-bookmarks/{integration_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "allow",
+  "owner": "allow"
+ },
+ "PUT /api/v1/integrations/schedules/{provider}": {
+  "admin": "allow",
+  "approver": "deny",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "deny"
+ },
+ "PUT /api/v1/privacy/settings": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PUT /api/v1/regulatory-profile": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PUT /api/v1/soc2/program": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PUT /api/v1/soc2/system-description/sections/{section_id}": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ },
+ "PUT /api/v1/trust-center/nda": {
+  "admin": "allow",
+  "approver": "allow",
+  "auditor": "deny",
+  "employee": "deny",
+  "owner": "allow"
+ }
+}

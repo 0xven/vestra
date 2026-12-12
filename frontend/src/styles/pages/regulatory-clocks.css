@@ -1,0 +1,37 @@
+/* Regulator clocks: the incident panel and /regulatory-clocks. Tokens and primitives come from foundation.css. */
+.clock-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.clock-row { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-md, 10px); background: var(--surface, transparent); }
+.clock-row__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; font-size: var(--text-sm); }
+.clock-row__badges, .regclock-badges { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.clock-row__time { margin: 0; font-size: var(--text-md, 1rem); font-weight: 640; font-variant-numeric: tabular-nums; }
+.clock-countdown.is-overdue { color: var(--red-ink); }
+.clock-countdown.is-file_now { color: var(--amber-ink, var(--ink)); }
+.clock-progress { width: 100%; height: 6px; border: 0; border-radius: 999px; overflow: hidden; background: var(--subtle); accent-color: var(--accent); }
+.clock-progress::-webkit-progress-bar { background: var(--subtle); }
+.clock-progress::-webkit-progress-value { background: var(--accent); }
+.clock-progress.is-file_now::-webkit-progress-value { background: var(--amber); }
+.clock-progress.is-overdue::-webkit-progress-value { background: var(--red); }
+.clock-row__facts { display: grid; grid-template-columns: minmax(70px, 22%) 1fr; gap: 4px 12px; margin: 0; font-size: var(--text-sm); }
+.clock-row__facts dt { color: var(--muted); font-weight: 620; }
+.clock-row__facts dd { margin: 0; color: var(--ink-2); }
+.clock-row__filings h4 { margin: 0 0 4px; font-size: var(--text-sm); }
+.clock-row__filings ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.clock-row__filings li { display: grid; gap: 1px; }
+.clock-row__filings li small { color: var(--muted); font-size: var(--text-xs); }
+.clock-row__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.regclock-facts { margin-bottom: 14px; }
+.regclock-facts-read { margin-bottom: 14px; }
+.regclock-page { display: grid; gap: 18px; align-content: start; }
+.regclock-card-head { display: grid; gap: 2px; padding: 16px 18px 8px; }
+.regclock-card-head h2 { margin: 0; font-size: var(--text-lg, 1.05rem); }
+.regclock-card-head p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+.regclock-profile .form-grid { padding: 8px 18px 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.regclock-profile .span-2 { grid-column: 1 / -1; }
+.regclock-profile__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.regclock-incident, .regclock-due, .regclock-rule { display: grid; gap: 2px; }
+.regclock-incident small, .regclock-due small, .regclock-rule small { color: var(--muted); font-size: var(--text-xs); line-height: 1.45; white-space: normal; }
+@media (max-width: 640px) {
+  .regclock-profile .form-grid { grid-template-columns: 1fr; }
+  .clock-row__facts { grid-template-columns: 1fr; gap: 0; }
+  .clock-row__facts dd { margin-bottom: 6px; }
+}

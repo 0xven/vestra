@@ -1,0 +1,23 @@
+---
+import RequestForm from "./RequestForm.astro";
+---
+
+<dialog id="demo-request" class="demo-dialog" aria-labelledby="demo-heading">
+  <button type="button" class="dismiss">Close</button>
+  <h2 id="demo-heading">Book a demo</h2>
+  <RequestForm prefix="demo-modal" kind="demo" lockKind submitLabel="Request a demo" />
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#demo-request");
+  if (dialog && typeof dialog.showModal === "function") {
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!(event.target instanceof Element) || !event.target.closest('a[href="/contact?kind=demo"]')) return;
+      event.preventDefault();
+      document.querySelector<HTMLDialogElement>(".site-header dialog[open]")?.close();
+      dialog.showModal();
+    });
+    dialog.querySelector(".dismiss")?.addEventListener("click", () => dialog.close());
+  }
+</script>

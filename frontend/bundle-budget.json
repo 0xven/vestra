@@ -1,0 +1,9 @@
+{
+  "description": "Gzip size budgets for the production frontend in frontend/dist, in KiB (1 KiB = 1024 bytes). Checked by npm run budget and scripts/nullexpert.sh verify. Each budget was set to the measured size plus about 10 percent, rounded up. Raise a budget only in the change that needs it, and say why. 2026-10-30: total JS and total CSS raised for the six SOC 2 pages (program, system description, monitors, incidents, continuity, access reviews) and the framework switcher; measured 409.8 and 72.2 KiB. 2026-11-20: entry JS and largest other chunk raised for the minor-and-patch dependency update (React 19.3, React Router 8.5, zod 4.6, motion 13.5, Base UI 1.9); measured 114.6 and 78.8 KiB. 2026-11-26: largest other chunk raised for the regulator clocks feature, which adds shared app API schemas; measured 88.59 KiB, budget set to 98 KiB for about 10 percent headroom. 2026-12-07: total JS raised for Wave 2 (MCP Integrations Studio, Common Controls Matrix, integration sync schedules/webhooks, and test remediation tickets/Slack alerts); measured 466.80 KiB, budget set to 514 KiB for about 10 percent headroom.",
+  "budgets": {
+    "entry JS": 126,
+    "largest other JS chunk": 98,
+    "total JS": 514,
+    "total CSS": 80
+  }
+}

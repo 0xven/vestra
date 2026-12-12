@@ -1,0 +1,26 @@
+---
+// Standard page section wrapper. `tone` selects surface contrast ("surface" or
+// "canvas" for tinted surface, "band" for a dark contrast band).
+interface Props {
+  id: string;
+  scene?: "dawn" | "midday" | "dusk" | "night";
+  horizon?: boolean;
+  labelledby?: string;
+  tone?: string;
+  tight?: boolean;
+  class?: string;
+}
+
+const { id, tone, tight = false, labelledby, class: className } = Astro.props;
+const toneClass = tone === "band" ? "section-band" : tone ? "tinted" : undefined;
+---
+
+<section
+  id={id}
+  class:list={["content-section", toneClass, tight && "section-tight", className]}
+  aria-labelledby={labelledby}
+>
+  <div class="wrap">
+    <slot />
+  </div>
+</section>

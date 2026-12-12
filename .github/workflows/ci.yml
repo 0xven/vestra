@@ -1,0 +1,174 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+    paths-ignore:
+      # Site has its own workflow; docs and notes never change the app.
+      - "site/**"
+      - "docs/**"
+      - "**/*.md"
+      - ".claude/**"
+      - ".github/workflows/site.yml"
+      - ".github/ISSUE_TEMPLATE/**"
+  pull_request:
+    paths-ignore:
+      - "site/**"
+      - "docs/**"
+      - "**/*.md"
+      - ".claude/**"
+      - ".github/workflows/site.yml"
+      - ".github/ISSUE_TEMPLATE/**"
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend (typecheck, tests, build, budget)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run budget
+
+  backend:
+    # Two shards, each with its own throwaway Postgres, split the test files
+    # round-robin; together they run every test file exactly once.
+    name: Backend (unittest on Postgres, shard ${{ matrix.shard }} of 2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: nullexpert
+          POSTGRES_PASSWORD: nullexpert
+          POSTGRES_DB: nullexpert_test
+        ports:
+          - 5433:5432
+        # A throwaway database: keep it in memory. Durability is tuned off
+        # below, since most tests rebuild the schema and disk flushes dominate.
+        options: >-
+          --tmpfs /var/lib/postgresql/data
+          --health-cmd "pg_isready -U nullexpert -d nullexpert_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install "psycopg[binary]==3.3.5"
+      - name: Tune Postgres for tests
+        env:
+          PGPASSWORD: nullexpert
+        run: |
+          for setting in "fsync = off" "synchronous_commit = off" "full_page_writes = off"; do
+            psql -h 127.0.0.1 -p 5433 -U nullexpert -d nullexpert_test -c "ALTER SYSTEM SET $setting"
+          done
+          psql -h 127.0.0.1 -p 5433 -U nullexpert -d nullexpert_test -c "SELECT pg_reload_conf()"
+      - name: Unit tests (this shard)
+        env:
+          PYTHONUNBUFFERED: "1"
+          SHARD: ${{ matrix.shard }}
+        run: |
+          modules=$(ls tests/test_*.py | sort | awk -v n=2 -v i="$SHARD" '(NR - 1) % n == i' | sed 's#/#.#; s#\.py$##')
+          test -n "$modules" || { echo "shard $SHARD has no test files"; exit 1; }
+          python -m unittest -v $modules
+
+  context:
+    name: Shared AI context
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: scripts/check_ai_context.sh
+
+  docker:
+    name: Docker (scripts, compose, image build, production smoke test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check shell scripts, compose files, and Caddyfile
+        run: |
+          for script in deploy/entrypoint.sh deploy/scheduler.sh deploy/backup.sh deploy/restore.sh; do
+            sh -n "$script"
+          done
+          for script in ./nullexpert ./vestra scripts/nullexpert.sh scripts/dev_postgres.sh deploy/nullexpert-server.sh deploy/smoke-test.sh; do
+            bash -n "$script"
+          done
+          docker compose -f docker-compose.yml config --quiet
+          # Throwaway values, only so production compose can interpolate the file.
+          {
+            echo "NULLEXPERT_DOMAIN=ci.example.test"
+            echo "ACME_EMAIL=ci@example.test"
+            echo "POSTGRES_PASSWORD=ci-owner-password-0000000000000000"
+            echo "NULLEXPERT_APP_DB_PASSWORD=ci-app-password-0000000000000000"
+            echo "NULLEXPERT_CONNECTOR_SECRET_KEY=ci-connector-key-000000000000000000000"
+          } > "$RUNNER_TEMP/compose-check.env"
+          docker compose --env-file "$RUNNER_TEMP/compose-check.env" -f deploy/compose.yaml config --quiet
+          docker run --rm -e NULLEXPERT_DOMAIN=ci.example.test -e ACME_EMAIL=ci@example.test \
+            -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            caddy:2 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      - uses: docker/setup-buildx-action@v3
+      - name: Build the image (not pushed)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: vestra:ci
+          build-args: |
+            VERSION=ci
+            VCS_REF=${{ github.sha }}
+            VCS_URL=https://github.com/${{ github.repository }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Smoke test (production mode, Postgres 16)
+        run: deploy/smoke-test.sh vestra:ci
+      # Only a push to the default branch that passed the smoke test is
+      # published. Pull requests never publish.
+      - name: Log in to GitHub Container Registry
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish the tested image
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          short="${GITHUB_SHA::7}"
+          for tag in latest "sha-$short"; do
+            docker tag vestra:ci "$image:$tag"
+            docker push "$image:$tag"
+          done
+          echo "Published $image:latest and $image:sha-$short" >> "$GITHUB_STEP_SUMMARY"

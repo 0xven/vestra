@@ -1,0 +1,71 @@
+---
+// Contact. One calm page: who replies and when, what happens after you
+// send, and the shared request form. `?kind=` preselects the request type.
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import RequestForm from "../components/RequestForm.astro";
+import { REPLY_TIME } from "../data/site";
+
+const next = [
+  {
+    title: "A reply from a builder",
+    body: `Someone who builds Vestra reads your request and replies by email ${REPLY_TIME}. Not a sales sequence, not a bot.`,
+  },
+  {
+    title: "A walkthrough, if you want one",
+    body: "We walk through the workspace with your engineering, security, and compliance questions, or agree your scope for a pilot.",
+  },
+  {
+    title: "For a pilot, thirty days on your own systems",
+    body: "Read-only connections on an isolated tenant, honest results, and on day 30 you decide whether to continue with zero auto-renewal.",
+  },
+];
+---
+
+<Base
+  title="Contact | Vestra"
+  description="Book a demo, request a 30-day pilot, or send us a question. Requests are emailed to Vestra and not stored by the website."
+  path="/contact"
+>
+  <Section id="form" labelledby="contact-title">
+    <div class="layout contact-layout">
+      <div class="intro">
+        <p class="label mono">DIRECT ENGINEERING RESPONSE</p>
+        <h1 id="contact-title">Talk to the people who build Vestra.</h1>
+        <p class="lede">Tell us what you need. We reply by email {REPLY_TIME}.</p>
+
+        <h2 class="next-title" id="next-title">What happens after you send</h2>
+        <ol class="next" aria-labelledby="next-title" data-reveal-stagger>
+          {
+            next.map((s) => (
+              <li>
+                <span class="mark hollow" aria-hidden="true" />
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <ul class="aside">
+          <li>
+            Investor? Choose <a href="/contact?kind=investor">Investor conversation</a> and it is marked for the founder.
+          </li>
+          <li>Your request is emailed to us and not stored by this website. <a href="/privacy">How we handle it</a>.</li>
+        </ul>
+      </div>
+
+      <div class="panel contact-panel" data-reveal>
+        <div class="panel-bar">
+          <span class="panel-title">New request</span>
+          <span class="panel-meta">Emailed to us, not stored by this site</span>
+        </div>
+        <div class="panel-body">
+          <RequestForm prefix="contact" kind="contact" readQuery />
+        </div>
+      </div>
+    </div>
+  </Section>
+</Base>

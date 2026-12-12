@@ -1,0 +1,256 @@
+# Vestra production stack for a single Linux VM (Docker Compose v2).
+#
+#   cp deploy/.env.example deploy/.env      # then fill it in
+#   docker compose -f deploy/compose.yaml up -d --build
+#
+# See docs/DEPLOY.md. Only the proxy publishes ports (80, 443). The database
+# and the app are reachable only on the private compose network.
+
+name: nullexpert
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-app-environment: &app-environment
+  NULLEXPERT_ENV: production
+  # Owner DSN (superuser): runs migrations and provisions the app role.
+  NULLEXPERT_DATABASE_URL: postgresql://nullexpert:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/.env}@db:5432/nullexpert
+  # Runtime DSN: the non-superuser role nullexpert_app, so row-level security applies.
+  NULLEXPERT_APP_DATABASE_URL: postgresql://nullexpert_app:${NULLEXPERT_APP_DB_PASSWORD:?Set NULLEXPERT_APP_DB_PASSWORD in deploy/.env}@db:5432/nullexpert
+  NULLEXPERT_APP_DB_PASSWORD: ${NULLEXPERT_APP_DB_PASSWORD:?Set NULLEXPERT_APP_DB_PASSWORD in deploy/.env}
+  NULLEXPERT_CONNECTOR_SECRET_KEY: ${NULLEXPERT_CONNECTOR_SECRET_KEY:?Set NULLEXPERT_CONNECTOR_SECRET_KEY in deploy/.env}
+  NULLEXPERT_PUBLIC_URL: https://${NULLEXPERT_DOMAIN:?Set NULLEXPERT_DOMAIN in deploy/.env}
+  NULLEXPERT_FILES_DIR: /app/data/files
+  NULLEXPERT_HOST: 0.0.0.0
+  NULLEXPERT_PORT: "8080"
+  # Only the reverse proxy may call /api. Loopback stays allowed so the
+  # container healthcheck and `docker compose exec` probes work.
+  NULLEXPERT_API_ALLOWED_NETWORKS: ${NULLEXPERT_PROXY_IP:-172.30.0.10}/32,127.0.0.0/8
+  # Reverse proxies trusted to supply X-Real-IP / X-Forwarded-For for per-client
+  # rate limiting. Must match Caddy's container IP on the compose network.
+  NULLEXPERT_TRUSTED_PROXIES: "${NULLEXPERT_TRUSTED_PROXIES:-172.30.0.10/32}"
+  # Optional. A name with no value is passed through only if it is set in
+  # deploy/.env (or the shell), so unset options stay unset in the container.
+  NULLEXPERT_STORAGE_BACKEND:
+  NULLEXPERT_S3_BUCKET:
+  NULLEXPERT_S3_REGION:
+  NULLEXPERT_S3_ENDPOINT:
+  NULLEXPERT_S3_ACCESS_KEY_ID:
+  NULLEXPERT_S3_SECRET_ACCESS_KEY:
+  NULLEXPERT_S3_SESSION_TOKEN:
+  NULLEXPERT_S3_PREFIX:
+  NULLEXPERT_S3_PATH_STYLE:
+  NULLEXPERT_SMTP_HOST:
+  NULLEXPERT_SMTP_PORT:
+  NULLEXPERT_SMTP_USERNAME:
+  NULLEXPERT_SMTP_FROM:
+  NULLEXPERT_SMTP_SECURITY:
+  NULLEXPERT_SMTP_PASSWORD:
+  # SSO client secrets named by client_secret_env_var in deploy/config/config.yaml.
+  # Add a line here for any other variable name that file uses.
+  NULLEXPERT_SSO_ENTRA_CLIENT_SECRET:
+  NULLEXPERT_SSO_OKTA_CLIENT_SECRET:
+
+x-hardening: &hardening
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging: *default-logging
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    init: true
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    cpus: "1.0"
+    pids_limit: 256
+    environment:
+      POSTGRES_USER: nullexpert
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/.env}
+      POSTGRES_DB: nullexpert
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1 tests TCP. Without it pg_isready reports ready against the
+      # temporary socket-only server that runs during first-time initialisation.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U nullexpert -d nullexpert"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    logging: *default-logging
+    networks:
+      - nullexpert
+
+  app:
+    <<: *hardening
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        VERSION: ${NULLEXPERT_VERSION:-latest}
+        VCS_REF: ${NULLEXPERT_VCS_REF:-unknown}
+    image: ${NULLEXPERT_IMAGE:-nullexpert}:${NULLEXPERT_VERSION:-latest}
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: "1.0"
+    pids_limit: 256
+    environment: *app-environment
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - files:/app/data/files
+      - ./config:/app/config:ro
+    expose:
+      - "8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - nullexpert
+
+  proxy:
+    <<: *hardening
+    # Caddy binds 80 and 443 inside its container, so give back that one capability.
+    cap_add: [NET_BIND_SERVICE]
+    image: caddy:2
+    restart: unless-stopped
+    read_only: true
+    mem_limit: 256m
+    cpus: "0.5"
+    pids_limit: 128
+    tmpfs:
+      - /tmp
+    environment:
+      NULLEXPERT_DOMAIN: ${NULLEXPERT_DOMAIN:?Set NULLEXPERT_DOMAIN in deploy/.env}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in deploy/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      nullexpert:
+        ipv4_address: ${NULLEXPERT_PROXY_IP:-172.30.0.10}
+
+  scheduler:
+    <<: *hardening
+    # Same image as app (built or pulled for the app service). Runs the daily job.
+    image: ${NULLEXPERT_IMAGE:-nullexpert}:${NULLEXPERT_VERSION:-latest}
+    pull_policy: never
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: "0.5"
+    pids_limit: 128
+    entrypoint: ["/bin/sh", "/app/deploy/scheduler.sh"]
+    # Replaces the image's HTTP probe (nothing listens in this container).
+    # Unhealthy when the last run-daily failed or nothing succeeded for 25
+    # hours. The status file is written by deploy/scheduler.sh.
+    healthcheck:
+      test: ["CMD-SHELL", "set -- $$(cat /tmp/nullexpert-scheduler.status) && [ \"$$1\" != failed ] && [ $$(( $$(date -u +%s) - $$2 )) -lt 90000 ]"]
+      interval: 5m
+      timeout: 10s
+      retries: 1
+      start_period: 30s
+    environment:
+      <<: *app-environment
+      DAILY_RUN_TIME_UTC:
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - ./config:/app/config:ro
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      - nullexpert
+
+  backup:
+    <<: *hardening
+    image: postgres:16
+    restart: unless-stopped
+    read_only: true
+    mem_limit: 512m
+    cpus: "0.5"
+    pids_limit: 128
+    tmpfs:
+      - /tmp
+    entrypoint: ["sh", "/backup.sh"]
+    # Unhealthy when the last backup failed or none succeeded for 25 hours.
+    # The status file is written by deploy/backup.sh.
+    healthcheck:
+      test: ["CMD-SHELL", "set -- $$(cat /tmp/nullexpert-backup.status) && [ \"$$1\" != failed ] && [ $$(( $$(date -u +%s) - $$2 )) -lt 90000 ]"]
+      interval: 5m
+      timeout: 10s
+      retries: 1
+      start_period: 30s
+    environment:
+      PGHOST: db
+      PGUSER: nullexpert
+      PGDATABASE: nullexpert
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/.env}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-14}
+      BACKUP_TIME_UTC:
+    volumes:
+      - ./backup.sh:/backup.sh:ro
+      - files:/files:ro
+      # A host path if BACKUP_DIR is set (an absolute path), else the named
+      # volume `backups`.
+      - ${BACKUP_DIR:-backups}:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - nullexpert
+
+  # Used by deploy/restore.sh only. Never starts with `up`.
+  restore:
+    profiles: ["tools"]
+    image: postgres:16
+    init: true
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: "0.5"
+    pids_limit: 128
+    entrypoint: ["sh", "/restore.sh", "--inside"]
+    environment:
+      PGHOST: db
+      PGUSER: nullexpert
+      PGDATABASE: nullexpert
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/.env}
+    volumes:
+      - ./restore.sh:/restore.sh:ro
+      - files:/files
+      - ${BACKUP_DIR:-backups}:/backups:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    logging: *default-logging
+    networks:
+      - nullexpert
+
+volumes:
+  pgdata:
+  files:
+  backups:
+  caddy_data:
+  caddy_config:
+
+networks:
+  nullexpert:
+    ipam:
+      config:
+        - subnet: ${NULLEXPERT_SUBNET:-172.30.0.0/24}

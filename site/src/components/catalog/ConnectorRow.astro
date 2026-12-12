@@ -1,0 +1,76 @@
+---
+// One live connector: name, category, access model, and the live checks it runs
+// with the control ids each one maps to. Derived from claims.ts.
+import { CHECKS } from "../../data/claims";
+import type { Integration } from "../../data/claims";
+import { framework } from "../../data/derived";
+
+interface Props {
+  integration: Integration;
+  index: number;
+}
+const { integration: i, index } = Astro.props;
+const checks = CHECKS.filter((c) => i.checkIds.includes(c.id) && c.tier === "live");
+const pci = framework("pci-dss").name;
+const soc2 = framework("soc-2").name;
+const id = `conn-${i.slug}`;
+const viaGraph = (m?: string): boolean => m === "intune_device_compliance";
+const outboundNote: Record<string, string> = {
+  jira: "Read-only checks plus optional outbound remediation ticket creation when configured.",
+  slack: "Read-only checks plus optional outbound Block Kit drift alerts when configured.",
+};
+---
+
+<article class="row connector-row" id={id} aria-labelledby={`${id}-title`} data-reveal>
+  <header class="who">
+    <p class="ix mono">{String(index + 1).padStart(2, "0")}</p>
+    <h3 id={`${id}-title`}>{i.name}</h3>
+    <p class="cat">{i.category}</p>
+    <p class="tag proof"><span class="mark" aria-hidden="true"></span>Read requests only</p>
+    {outboundNote[i.slug] && <p class="conn-outbound">{outboundNote[i.slug]}</p>}
+    <p class="count">
+      <span data-count>{checks.length}</span>
+      <span class="count-label">{checks.length === 1 ? "live check" : "live checks"}</span>
+    </p>
+  </header>
+
+  <ul class="ruled compact checks" aria-label={`Live checks that read through ${i.name}`} data-reveal-stagger>
+    {
+      checks.map((c) => (
+        <li class="check-entry">
+          <div class="ck">
+            <span class="mark" aria-hidden="true" />
+            <span class="ck-name">{c.title}</span>
+            {c.module && <code class="ck-mod mono">{c.module}</code>}
+          </div>
+          <ul class="ids" aria-label={`Controls evidenced by ${c.title}`}>
+            {(c.controls.pci ?? []).map((cid) => (
+              <li class="chip">
+                {pci} <strong>{cid}</strong>
+              </li>
+            ))}
+            {(c.controls.soc2 ?? []).map((cid) => (
+              <li class="chip">
+                {soc2} <strong>{cid}</strong>
+              </li>
+            ))}
+          </ul>
+          <div class="ck-details">
+            <p class="ck-reads">
+              <strong>Reads:</strong> {c.reads}
+            </p>
+            <p class="ck-fails">
+              <strong>Fails when:</strong> {c.failsWhen}
+            </p>
+            {c.limit && <p class="ck-limit">{c.limit}</p>}
+          </div>
+          {viaGraph(c.module) && (
+            <p class="via">
+              Read through this connector and Microsoft Graph. There is no separate Intune connector to set up.
+            </p>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</article>

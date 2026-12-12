@@ -1,0 +1,230 @@
+/* Vestra public site design tokens (Obsidian Precision & Architectural Daylight).
+   Dark Obsidian is the flagship default. Explicit light mode switches via the
+   theme attribute on the document root. Permanent dark terminal tokens keep
+   code blocks and the MCP band legible in both themes.
+   Status colors carry semantic proof meaning only and are never decorative. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces (Obsidian Precision) */
+  --bg: #07090f;
+  --surface: #0d111a;
+  --surface-2: #0f1420;
+  --panel: #141926;
+  --panel-hover: #1a2132;
+  --code-bg: #0a0d15;
+  --header-bg: rgba(7, 9, 15, 0.86);
+  --panel-alpha: 0.90;
+
+  /* Hairlines and interactive boundaries */
+  --line: rgba(244, 246, 251, 0.10);
+  --line-strong: rgba(244, 246, 251, 0.18);
+  --line-accent: rgba(107, 158, 255, 0.36);
+  --border-control: #6b768f;
+  --border-accent: #6b9eff;
+  --focus-ring: #6b9eff;
+
+  /* Ink hierarchy (verified >= 4.5:1 across all surfaces) */
+  --ink: #f4f6fb;
+  --ink-2: #a9b4c7;
+  --ink-3: #8996ad;
+
+  /* Brand and interactive accent */
+  --accent: #6b9eff;
+  --accent-strong: #8fb5ff;
+  --accent-bright: #8fb5ff;
+  --accent-solid: #2847e8;
+  --accent-solid-hover: #1f3cd4;
+  --accent-fill: #6b9eff;
+  --accent-soft: rgba(107, 158, 255, 0.14);
+  --on-accent: #ffffff;
+  --link: #85afff;
+
+  /* Primary solid CTA inversion */
+  --solid: #f4f6fb;
+  --on-solid: #07090f;
+
+  /* Reserved semantic status tokens */
+  --status-pass: #3ddc97;
+  --status-pass-fill: #10b981;
+  --status-pass-bg: rgba(61, 220, 151, 0.12);
+
+  --status-fail: #ff7383;
+  --status-fail-fill: #f43f5e;
+  --status-fail-bg: rgba(255, 115, 131, 0.12);
+
+  --status-stale: #f2b84b;
+  --status-stale-fill: #f59e0b;
+  --status-stale-bg: rgba(242, 184, 75, 0.12);
+
+  --status-planned: #9aa7bd;
+  --status-planned-bg: rgba(154, 167, 189, 0.12);
+
+  /* Semantic proof aliases */
+  --proof: #3ddc97;
+  --fail: #ff7383;
+  --stale: #f2b84b;
+  --road: #9aa7bd;
+
+  /* Permanent dark terminal tokens (inherited in light mode) */
+  --term-bg: #0a0d15;
+  --term-surface: #0f1420;
+  --term-panel: #141926;
+  --term-ink: #f4f6fb;
+  --term-ink-2: #a9b4c7;
+  --term-ink-3: #8996ad;
+  --term-accent: #6b9eff;
+  --term-pass: #3ddc97;
+  --term-stale: #f2b84b;
+  --term-fail: #ff7383;
+  --term-line: rgba(244, 246, 251, 0.12);
+
+  /* Code surface aliases (inherited in light mode) */
+  --code-ink: #f4f6fb;
+  --code-ink-2: #a9b4c7;
+  --code-ink-3: #8996ad;
+  --code-accent: #6b9eff;
+  --code-pass: #3ddc97;
+  --code-stale: #f2b84b;
+  --code-fail: #ff7383;
+  --code-planned: #9aa7bd;
+  --code-line: rgba(244, 246, 251, 0.12);
+  --code-border-control: #6b768f;
+
+  /* Contrast band tokens */
+  --band-bg: #0a0d15;
+  --band-ink: #f4f6fb;
+  --band-ink-2: #a9b4c7;
+  --band-accent: #6b9eff;
+  --band-line: rgba(244, 246, 251, 0.14);
+
+  /* Typography */
+  --font-sans: "Figtree Variable", "Figtree", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-text: var(--font-sans);
+  --font-ui: var(--font-sans);
+  --font-code: var(--font-mono);
+
+  /* Fluid type scale */
+  --fs-hero: clamp(2.5rem, 1.65rem + 3.2vw, 4.375rem);
+  --fs-display: var(--fs-hero);
+  --fs-h1: clamp(2.125rem, 1.5rem + 2.3vw, 3.375rem);
+  --fs-h2: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem);
+  --fs-h3: clamp(1.125rem, 1.04rem + 0.32vw, 1.3125rem);
+  --fs-lede: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-xs: 0.75rem;
+  --fs-mono-sm: 0.8125rem;
+
+  /* Layout and spacing */
+  --max: 1240px;
+  --narrow: 760px;
+  --gutter: clamp(16px, 3vw, 40px);
+  --section-y: clamp(64px, 7.5vw, 120px);
+  --stack: clamp(32px, 4.5vw, 64px);
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Elevation and atmospheric lighting */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.42), 0 12px 32px rgba(0, 0, 0, 0.34);
+  --shadow-frame: 0 0 0 1px rgba(244, 246, 251, 0.08), 0 28px 80px rgba(0, 0, 0, 0.65);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.36), 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-2: var(--shadow-card);
+  --shadow-3: var(--shadow-frame);
+  --hero-aura:
+    radial-gradient(60% 45% at 50% 0%, rgba(40, 71, 232, 0.22) 0%, rgba(40, 71, 232, 0.06) 45%, transparent 72%),
+    radial-gradient(38% 30% at 84% 16%, rgba(61, 220, 151, 0.08) 0%, transparent 70%);
+  --grid-line: rgba(244, 246, 251, 0.045);
+
+  /* Motion (crisp, under 280ms, zero bounce) */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-tick: steps(4, end);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+}
+
+/* Architectural Daylight (explicit light theme) */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #f7f8fb;
+  --surface: #eef1f7;
+  --surface-2: #eef1f7;
+  --panel: #ffffff;
+  --panel-hover: #f9fafc;
+  --code-bg: #0a0d15;
+  --header-bg: rgba(247, 248, 251, 0.88);
+  --panel-alpha: 0.92;
+
+  /* Hairlines and interactive boundaries */
+  --line: rgba(11, 15, 25, 0.10);
+  --line-strong: rgba(11, 15, 25, 0.18);
+  --line-accent: rgba(30, 78, 216, 0.34);
+  --border-control: #768399;
+  --border-accent: #1e4ed8;
+  --focus-ring: #1e4ed8;
+
+  /* Ink hierarchy */
+  --ink: #0b0f19;
+  --ink-2: #435066;
+  --ink-3: #526077;
+
+  /* Brand and interactive accent */
+  --accent: #1e4ed8;
+  --accent-strong: #173eb0;
+  --accent-bright: #173eb0;
+  --accent-solid: #1e4ed8;
+  --accent-solid-hover: #173eb0;
+  --accent-fill: #1e4ed8;
+  --accent-soft: rgba(30, 78, 216, 0.09);
+  --on-accent: #ffffff;
+  --link: #1e4ed8;
+
+  /* Primary solid CTA inversion */
+  --solid: #0b0f19;
+  --on-solid: #ffffff;
+
+  /* Reserved semantic status tokens */
+  --status-pass: #047857;
+  --status-pass-fill: #0d9466;
+  --status-pass-bg: rgba(13, 148, 102, 0.06);
+
+  --status-fail: #be123c;
+  --status-fail-fill: #e11d48;
+  --status-fail-bg: rgba(190, 18, 60, 0.08);
+
+  --status-stale: #8a5200;
+  --status-stale-fill: #b45309;
+  --status-stale-bg: rgba(138, 82, 0, 0.08);
+
+  --status-planned: #4b5563;
+  --status-planned-bg: rgba(75, 85, 99, 0.09);
+
+  /* Semantic proof aliases */
+  --proof: #047857;
+  --fail: #be123c;
+  --stale: #8a5200;
+  --road: #4b5563;
+
+  /* Elevation and atmospheric lighting */
+  --shadow-card: 0 1px 2px rgba(11, 15, 25, 0.05), 0 8px 24px rgba(11, 15, 25, 0.06);
+  --shadow-frame: 0 0 0 1px rgba(11, 15, 25, 0.08), 0 24px 64px rgba(11, 15, 25, 0.12);
+  --shadow-1: 0 1px 2px rgba(11, 15, 25, 0.05), 0 4px 14px rgba(11, 15, 25, 0.05);
+  --shadow-2: var(--shadow-card);
+  --shadow-3: var(--shadow-frame);
+  --hero-aura:
+    radial-gradient(60% 45% at 50% 0%, rgba(30, 78, 216, 0.11) 0%, rgba(30, 78, 216, 0.03) 45%, transparent 72%),
+    radial-gradient(36% 30% at 84% 16%, rgba(4, 120, 87, 0.06) 0%, transparent 70%);
+  --grid-line: rgba(11, 15, 25, 0.045);
+}

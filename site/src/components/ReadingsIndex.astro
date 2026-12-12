@@ -1,0 +1,36 @@
+---
+import type { Check } from "../data/claims";
+
+interface Props {
+  checks: Check[];
+  compact?: boolean;
+}
+const { checks, compact } = Astro.props;
+---
+
+<ul class="readings">
+  {
+    checks.map((check) => (
+      <li class="reading-row">
+        <div class="reading-head">
+          <strong>{check.title}</strong>
+          {!compact && check.module && <code class="mono">{check.module}</code>}
+        </div>
+        <div class="reading-body">
+          <p>{check.reads}</p>
+          {!compact && (
+            <>
+              <p>
+                <strong>Fails when</strong> {check.failsWhen}
+              </p>
+              {check.limit && <p class="reading-limit">{check.limit}</p>}
+            </>
+          )}
+        </div>
+        <small class="reading-controls mono">
+          {[...(check.controls.pci ?? []).map((id) => `PCI ${id}`), ...(check.controls.soc2 ?? [])].join(" · ")}
+        </small>
+      </li>
+    ))
+  }
+</ul>

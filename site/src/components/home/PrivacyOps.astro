@@ -1,0 +1,189 @@
+---
+const PRIVACY_TABS = [
+  { id: "rights", label: "Rights Inbox" },
+  { id: "notices", label: "Notice Versions" },
+  { id: "consent", label: "Consent Ledger" },
+  { id: "clocks", label: "Regulator Clocks" },
+] as const;
+
+const CONSENT_ROWS = [
+  { key: "hmac:7c9e...b410", notice: "Notice v2.0", state: "Granted", tone: "pass", time: "2026-11-18 09:14 UTC" },
+  { key: "hmac:3a1f...92c4", notice: "Notice v2.0", state: "Withdrawn", tone: "stale", time: "2026-11-21 14:42 UTC" },
+  { key: "hmac:d48b...10e7", notice: "Notice v2.0", state: "Granted", tone: "pass", time: "2026-11-24 11:05 UTC" },
+];
+
+const REGULATOR_CLOCKS = [
+  {
+    regulator: "CERT-In",
+    window: "6 hours from notice",
+    basis: "Derived on read from noticed timestamp",
+  },
+  {
+    regulator: "DPDP",
+    window: "Board & principal notice",
+    basis: "Derived on read from aware timestamp",
+  },
+  {
+    regulator: "RBI",
+    window: "Regulated entity incident filing",
+    basis: "Derived on read from detected timestamp",
+  },
+  {
+    regulator: "SEBI",
+    window: "Sector reporting clock",
+    basis: "Placeholder rule row awaiting counsel confirmation",
+  },
+];
+---
+
+<section id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap privacy-grid">
+    <div class="privacy-copy" data-reveal>
+      <p class="eyebrow mono">GLOBAL &amp; INDIA PRIVACY OPERATIONS</p>
+      <h2 id="privacy-title">From a data principal request to an auditable record of action.</h2>
+      <p class="lede">
+        Manage DPDP rights requests through proof-enforced transitions, publish SHA-256 frozen privacy notice versions,
+        and record consent grants and withdrawals against per-organization HMAC-SHA256 principal keys so raw subject
+        identifiers never rest in Postgres. Track statutory incident reporting clocks for CERT-In, DPDP, RBI, and SEBI
+        without legal overclaims.
+      </p>
+      <div class="privacy-notice legal-callout">
+        <strong>Legal boundary:</strong> Deadlines are research grade and not yet confirmed by counsel.
+      </div>
+      <a class="arrow-link" href="/contact?kind=demo">See the privacy workspace</a>
+    </div>
+
+    <div class="privacy-console" data-privacy-tabs data-tabs data-reveal>
+      <div class="console-chrome">
+        <strong class="mono">Privacy &amp; Regulatory Operations</strong>
+        <span class="badge stale">Illustrative sample</span>
+      </div>
+
+      <div class="privacy-tabs-bar tablist" role="tablist" aria-label="Privacy operations modules" aria-orientation="horizontal">
+        {PRIVACY_TABS.map((tab, i) => (
+          <button
+            type="button"
+            class="tab"
+            role="tab"
+            id={`privacy-tab-${tab.id}`}
+            aria-controls={`privacy-panel-${tab.id}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? "0" : "-1"}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div
+        class="tabpanel privacy-panel-body"
+        role="tabpanel"
+        id="privacy-panel-rights"
+        aria-labelledby="privacy-tab-rights"
+      >
+        <div class="notice-card">
+          <div>
+            <p class="mono subtle">DSR-0001</p>
+            <h3>Access to account data</h3>
+          </div>
+          <span class="badge pass">Org window: 30d</span>
+        </div>
+        <ol class="dsr-steps">
+          <li class="dsr-step">
+            <strong>1. Request received</strong>
+            <span class="muted">The privacy team logs the request against the organization response window.</span>
+          </li>
+          <li class="dsr-step">
+            <strong>2. Identity verified</strong>
+            <span class="muted">The assigned owner confirms requester identity before work begins.</span>
+          </li>
+          <li class="dsr-step">
+            <strong>3. Request fulfilled</strong>
+            <span class="muted">A mandatory proof note and timestamp record the completed response.</span>
+          </li>
+        </ol>
+      </div>
+
+      <div
+        class="tabpanel privacy-panel-body"
+        role="tabpanel"
+        id="privacy-panel-notices"
+        aria-labelledby="privacy-tab-notices"
+        hidden
+      >
+        <div class="notice-card">
+          <div>
+            <p class="mono subtle">NOTICE-V2.0 &middot; en-IN</p>
+            <h3>Customer Privacy Notice v2.0</h3>
+          </div>
+          <span class="badge pass">Frozen &middot; Insert-only</span>
+        </div>
+        <div class="notice-card">
+          <strong>SHA-256 digest</strong>
+          <span class="mono">6b2e9f14...4d8a0c71</span>
+        </div>
+        <div class="notice-card">
+          <strong>Effective UTC</strong>
+          <span class="mono">2026-10-01T00:00:00Z</span>
+        </div>
+        <div class="notice-card">
+          <strong>Database privilege</strong>
+          <span class="muted">Runtime role holds no UPDATE or DELETE grants on notice versions.</span>
+        </div>
+      </div>
+
+      <div
+        class="tabpanel privacy-panel-body"
+        role="tabpanel"
+        id="privacy-panel-consent"
+        aria-labelledby="privacy-tab-consent"
+        hidden
+      >
+        <div class="notice-card">
+          <div>
+            <p class="mono subtle">CONSENT LEDGER</p>
+            <h3>HMAC-keyed consent events</h3>
+          </div>
+          <span class="badge pass">Zero raw subject IDs</span>
+        </div>
+        <ul class="consent-list">
+          {CONSENT_ROWS.map((row) => (
+            <li class="consent-row">
+              <span class="mono">{row.key}</span>
+              <span class="mono subtle">{row.notice}</span>
+              <span class={`badge ${row.tone}`}>{row.state}</span>
+              <span class="mono subtle">{row.time}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div
+        class="tabpanel privacy-panel-body"
+        role="tabpanel"
+        id="privacy-panel-clocks"
+        aria-labelledby="privacy-tab-clocks"
+        hidden
+      >
+        <ul class="clock-list">
+          {REGULATOR_CLOCKS.map((clock) => (
+            <li class="clock-row">
+              <div>
+                <strong class="mono">{clock.regulator}</strong> &middot; <span>{clock.window}</span>
+                <p class="muted">{clock.basis}</p>
+              </div>
+              <span class="badge stale badge--unverified">Unverified rule</span>
+            </li>
+          ))}
+        </ul>
+        <p class="privacy-caption">
+          Deadlines are research grade and not yet confirmed by counsel.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../../scripts/privacyTabs";
+</script>

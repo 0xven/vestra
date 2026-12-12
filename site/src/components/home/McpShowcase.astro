@@ -1,0 +1,156 @@
+---
+import {
+  MCP_CLIENTS,
+  MCP_COMPLIANCE_OPS_TOOLS,
+  MCP_OUTBOUND_FEDERATION,
+  MCP_PROMPTS,
+  MCP_PROTOCOL_VERSION,
+  MCP_READ_ONLY_TOOLS,
+  MCP_RESOURCES,
+  MCP_RESOURCE_TEMPLATES,
+  MCP_SAMPLE_OUTPUTS,
+} from "../../data/mcp";
+
+const sampleOutput = MCP_SAMPLE_OUTPUTS[0];
+---
+
+<section id="mcp" class="mcp-section" aria-labelledby="mcp-title">
+  <div class="wrap mcp-grid">
+    <div class="mcp-copy" data-reveal>
+      <p class="eyebrow mono">BIDIRECTIONAL MODEL CONTEXT PROTOCOL &middot; {MCP_PROTOCOL_VERSION}</p>
+      <h2 id="mcp-title">Give your AI agents verified compliance context, and audit external MCP servers.</h2>
+      <p class="lede">
+        Connect engineering workflows and AI assistants over Streamable HTTP (<code class="mono">POST /api/v1/mcp</code>)
+        or local <code class="mono">stdio</code>. Every per-organization <code class="mono">vst_mcp_</code> token is
+        SHA-256 hashed at rest, enforced by PostgreSQL row level security, bounded by tool annotations and role permissions,
+        and recorded to the append-only audit log on every tool call, resource read, and prompt fetch.
+      </p>
+
+      <div class="mcp-specs" aria-label="Developer API capabilities">
+        <span class="mcp-spec-chip">MCP {MCP_PROTOCOL_VERSION}</span>
+        <span class="mcp-spec-chip">JSON-RPC Batching</span>
+        <span class="mcp-spec-chip">OpenAPI 3.1.0</span>
+        <span class="mcp-spec-chip">Outbound MCP Connector</span>
+      </div>
+
+      <div class="mcp-tools">
+        <div class="mcp-tool-group">
+          <div class="mcp-tool-group-title">
+            <span>read_only</span>
+            <span>{MCP_READ_ONLY_TOOLS.length} read-only tools</span>
+          </div>
+          <ul class="tool-pills">
+            {MCP_READ_ONLY_TOOLS.map((tool) => (
+              <li class="tool-pill" title={tool.description}>{tool.name}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mcp-tool-group">
+          <div class="mcp-tool-group-title">
+            <span>compliance_ops</span>
+            <span>{MCP_COMPLIANCE_OPS_TOOLS.length} compliance-ops tools</span>
+          </div>
+          <ul class="tool-pills">
+            {MCP_COMPLIANCE_OPS_TOOLS.map((tool) => (
+              <li class="tool-pill ops" title={tool.description}>{tool.name}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mcp-tool-group">
+          <div class="mcp-tool-group-title">
+            <span>{MCP_RESOURCES.length} resources &middot; {MCP_RESOURCE_TEMPLATES.length} URI templates &middot; {MCP_PROMPTS.length} prompts</span>
+          </div>
+          <ul class="tool-pills">
+            {MCP_RESOURCES.map((resource) => (
+              <li class="tool-pill" title={resource.description}>{resource.uri}</li>
+            ))}
+            {MCP_RESOURCE_TEMPLATES.map((tpl) => (
+              <li class="tool-pill" title={tpl.description}>{tpl.uriTemplate}</li>
+            ))}
+            {MCP_PROMPTS.map((prompt) => (
+              <li class="tool-pill" title={prompt.description}>{prompt.name}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mcp-tool-group mcp-federation-card">
+          <div class="mcp-tool-group-title">
+            <span>{MCP_OUTBOUND_FEDERATION.eyebrow}</span>
+            <span>2 checks</span>
+          </div>
+          <p class="mcp-federation-body">{MCP_OUTBOUND_FEDERATION.body}</p>
+          <div class="mcp-federation-foot">
+            <ul class="tool-pills">
+              {MCP_OUTBOUND_FEDERATION.checks.map((mod) => (
+                <li class="tool-pill">{mod}</li>
+              ))}
+            </ul>
+            <a class="arrow-link" href="/integrations#conn-external-mcp-server">Inspect outbound MCP connector</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mcp-workbench mcp-terminal" data-mcp-switcher data-tabs data-reveal>
+      <div class="mcp-terminal-bar">
+        <div class="tablist" role="tablist" aria-label="MCP client configurations" aria-orientation="horizontal">
+          {MCP_CLIENTS.map((client, i) => (
+            <button
+              type="button"
+              class="tab"
+              role="tab"
+              id={`mcp-tab-${client.id}`}
+              aria-controls={`mcp-panel-${client.id}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              tabindex={i === 0 ? "0" : "-1"}
+            >
+              {client.label}
+            </button>
+          ))}
+        </div>
+        <div class="actions">
+          <span class="mono" data-copy-status aria-live="polite"></span>
+          <button type="button" class="btn secondary sm" data-copy-code>Copy</button>
+        </div>
+      </div>
+
+      <div class="mcp-terminal-body">
+        {MCP_CLIENTS.map((client, i) => (
+          <div
+            class="tabpanel"
+            role="tabpanel"
+            id={`mcp-panel-${client.id}`}
+            aria-labelledby={`mcp-tab-${client.id}`}
+            hidden={i !== 0}
+          >
+            <div class="code-block">
+              <div class="code-head">
+                <span class="mono">{client.filename}</span>
+                <span class="mcp-spec-chip">{client.transport}</span>
+              </div>
+              <pre class="code-pre"><code>{client.code}</code></pre>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {sampleOutput && (
+        <div class="mcp-response">
+          <div class="mcp-response-head">
+            <span>tools/call &rarr; {sampleOutput.toolName}</span>
+            <span class="badge stale">Illustrative sample</span>
+          </div>
+          <div class="code-block">
+            <pre class="code-pre"><code>{sampleOutput.code}</code></pre>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../../scripts/mcpTabs";
+</script>

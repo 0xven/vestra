@@ -1,0 +1,209 @@
+#!/usr/bin/env bash
+# NullExpert control script. One entry point at the repository root for the
+# local stack, its databases, and the production server.
+#
+#   ./nullexpert start [dev|serve]     start the dev databases, then the local stack
+#   ./nullexpert stop [--keep-db]      stop the local stack, then the databases
+#   ./nullexpert restart [dev|serve]   restart the local stack (databases started if needed)
+#   ./nullexpert status                local stack and database state
+#   ./nullexpert logs [api|web|site] [-f]
+#   ./nullexpert db start|stop|status  local dev (7777) and test (5433) databases
+#   ./nullexpert demo                  seed a demo org into the dev database, then start
+#   ./nullexpert verify                run every local check (starts both databases)
+#   ./nullexpert install | doctor | build | migrate | dbstatus | samples | seed | pause | resume
+#   ./nullexpert server <command>      production server (deploy/.env); see: ./nullexpert server help
+#   ./nullexpert config                where each config file is and whether it exists
+#   ./nullexpert help
+#
+# It drives the existing scripts and changes none of them:
+#   scripts/nullexpert.sh         local stack
+#   scripts/dev_postgres.sh       creates a missing database container
+#   deploy/nullexpert-server.sh   production server
+# No configuration value is ever printed: database addresses show host and port
+# only, and deploy/.env shows only whether it exists.
+set -uo pipefail
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+LOCAL="$ROOT/scripts/nullexpert.sh"
+SERVER="$ROOT/deploy/nullexpert-server.sh"
+DEV_DB_SCRIPT="$ROOT/scripts/dev_postgres.sh"
+DEV_DB="nullexpert-postgres-dev"
+TEST_DB="nullexpert-postgres-test"
+
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+  C_RESET=$'\033[0m'; C_GREEN=$'\033[32m'; C_YELLOW=$'\033[33m'
+  C_RED=$'\033[31m'; C_PURPLE=$'\033[35m'
+else
+  C_RESET=""; C_GREEN=""; C_YELLOW=""; C_RED=""; C_PURPLE=""
+fi
+say()  { printf '%s\n' "$*"; }
+info() { printf '%s==>%s %s\n' "$C_PURPLE" "$C_RESET" "$*"; }
+ok()   { printf '%s ok %s %s\n' "$C_GREEN" "$C_RESET" "$*"; }
+warn() { printf '%swarn%s %s\n' "$C_YELLOW" "$C_RESET" "$*"; }
+fail() { printf '%sfail%s %s\n' "$C_RED" "$C_RESET" "$*" >&2; }
+die()  { fail "$*"; exit 1; }
+
+usage() { sed -n '2,23p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+
+# ------------------------------------------------------------ databases
+
+have_docker() {
+  command -v docker >/dev/null 2>&1 || return 1
+  docker info >/dev/null 2>&1
+}
+
+# running | stopped | missing
+db_state() {
+  if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$1"; then echo running
+  elif docker ps -a --format '{{.Names}}' 2>/dev/null | grep -qx "$1"; then echo stopped
+  else echo missing; fi
+}
+
+db_wait() {
+  local i
+  for i in $(seq 1 30); do
+    docker exec "$1" pg_isready -q >/dev/null 2>&1 && return 0
+    sleep 1
+  done
+  return 1
+}
+
+# Starts the named containers. A missing one is created by dev_postgres.sh,
+# which never removes anything and refuses a port another process holds.
+db_up() {
+  have_docker || die "Docker is not running. Start Docker (or OrbStack) first."
+  local name created=0
+  for name in "$@"; do
+    case "$(db_state "$name")" in
+      running) ;;
+      stopped) info "Starting $name"; docker start "$name" >/dev/null || die "Could not start $name" ;;
+      missing)
+        [ "$created" -eq 1 ] && continue
+        info "Creating the local database containers"
+        "$DEV_DB_SCRIPT" || die "scripts/dev_postgres.sh failed"
+        created=1 ;;
+    esac
+  done
+  for name in "$@"; do
+    db_wait "$name" || die "$name did not accept connections within 30 seconds"
+  done
+  ok "Database ready: $*"
+}
+
+db_down() {
+  have_docker || { warn "Docker is not running; the databases are already down."; return 0; }
+  local name
+  for name in "$DEV_DB" "$TEST_DB"; do
+    if [ "$(db_state "$name")" = running ]; then
+      docker stop "$name" >/dev/null && ok "Stopped $name (its data is kept)" || fail "Could not stop $name"
+    fi
+  done
+}
+
+db_status() {
+  info "Local databases"
+  if ! have_docker; then warn "Docker is not running"; return 0; fi
+  local name state
+  for name in "$DEV_DB" "$TEST_DB"; do
+    state=$(db_state "$name")
+    case "$state" in
+      running) ok "$name running ($(docker port "$name" 5432/tcp 2>/dev/null | head -n 1))" ;;
+      stopped) say "     $name stopped" ;;
+      missing) warn "$name does not exist (./nullexpert db start creates it)" ;;
+    esac
+  done
+}
+
+cmd_db() {
+  case "${1:-status}" in
+    start)  db_up "$DEV_DB" "$TEST_DB" ;;
+    stop)   db_down ;;
+    status) db_status ;;
+    *) die "usage: ./nullexpert db start|stop|status" ;;
+  esac
+}
+
+# ------------------------------------------------------------ config
+
+# host:port/db of a DSN, never the user or password.
+dsn_target() { sed -nE 's#.*@([^/"]+)/([^?"]+).*#\1/\2#p' | head -n 1; }
+
+cmd_config() {
+  local cfg="${NULLEXPERT_CONFIG:-$ROOT/config/config.yaml}" target
+  info "Local app settings"
+  if [ -f "$cfg" ]; then
+    ok "$cfg"
+    target=$(grep -E '^[[:space:]]*postgres_app_dsn:' "$cfg" | dsn_target)
+    say "     app database: ${target:-built-in default}"
+  else
+    warn "$cfg missing; built-in defaults apply (copy config/config.example.yaml)"
+  fi
+  if [ -f "$ROOT/.run/demo-config.yaml" ]; then
+    target=$(grep -E '^[[:space:]]*postgres_app_dsn:' "$ROOT/.run/demo-config.yaml" | dsn_target)
+    warn "'demo' uses .run/demo-config.yaml (database ${target:-unknown}), not the file above"
+  fi
+  info "Production server settings"
+  if [ -f "$ROOT/deploy/.env" ]; then
+    ok "deploy/.env present (values never shown; check it with: ./nullexpert server check)"
+  else
+    say "     deploy/.env not here (it lives on the server)"
+  fi
+  info "Python"
+  local py="" label=""
+  if [ -n "${NULLEXPERT_PYTHON:-}" ]; then py=$NULLEXPERT_PYTHON; label="NULLEXPERT_PYTHON"
+  elif [ -x "$ROOT/.venv/bin/python" ]; then py="$ROOT/.venv/bin/python"; label=".venv"; fi
+  if [ -n "$py" ]; then
+    ok "$label ($("$py" -c 'import sys; print("%d.%d.%d" % sys.version_info[:3])' 2>/dev/null || echo "does not run; ./nullexpert install rebuilds .venv"))"
+  else
+    warn ".venv missing (./nullexpert install creates it)"
+  fi
+  info "Runtime state and logs"
+  say "     $ROOT/.run (logs in .run/logs)"
+}
+
+# ------------------------------------------------------------ dispatch
+
+cmd=${1:-help}
+[ "$#" -eq 0 ] || shift
+case "$cmd" in
+  start)
+    db_up "$DEV_DB"
+    exec "$LOCAL" start "$@" ;;
+  restart)
+    db_up "$DEV_DB"
+    exec "$LOCAL" restart "$@" ;;
+  stop)
+    keep=0
+    for arg in "$@"; do [ "$arg" = "--keep-db" ] && keep=1; done
+    "$LOCAL" stop
+    status=$?
+    [ "$keep" -eq 1 ] || db_down
+    exit "$status" ;;
+  status)
+    "$LOCAL" status
+    status=$?
+    say ""
+    db_status
+    exit "$status" ;;
+  demo|migrate|dbstatus|samples|seed)
+    db_up "$DEV_DB"
+    exec "$LOCAL" "$cmd" "$@" ;;
+  verify)
+    # Migrations run against the dev database, tests against the test one.
+    db_up "$DEV_DB" "$TEST_DB"
+    exec "$LOCAL" verify "$@" ;;
+  logs|pause|resume|install|doctor|build)
+    exec "$LOCAL" "$cmd" "$@" ;;
+  db)
+    cmd_db "$@" ;;
+  server)
+    exec "$SERVER" "${@:-help}" ;;
+  config)
+    cmd_config ;;
+  help|-h|--help)
+    usage ;;
+  *)
+    fail "unknown command '$cmd'"
+    usage >&2
+    exit 2 ;;
+esac

@@ -1,0 +1,103 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import HeroConsole from "../components/home/HeroConsole.astro";
+import ConnectorExplorer from "../components/home/ConnectorExplorer.astro";
+import PlatformBento from "../components/home/PlatformBento.astro";
+import McpShowcase from "../components/home/McpShowcase.astro";
+import ArchitectureTruth from "../components/home/ArchitectureTruth.astro";
+import PrivacyOps from "../components/home/PrivacyOps.astro";
+import HomeClose from "../components/home/HomeClose.astro";
+import { BRAND } from "../data/brand";
+import { GITHUB_URL, LICENSE_NAME, SITE_URL } from "../data/site";
+import { MCP_PROTOCOL_VERSION, MCP_TOOLS } from "../data/mcp";
+import {
+  joinedLiveFrameworks,
+  liveChecks,
+  liveFrameworks,
+  liveIntegrations,
+  totalLiveControls,
+} from "../data/derived";
+
+const frameworks = liveFrameworks();
+const connectorCount = liveIntegrations().length;
+const checkCount = liveChecks().length;
+const controlCount = totalLiveControls();
+const frameworkCount = frameworks.length;
+const frameworkNames = joinedLiveFrameworks();
+
+const frameworkBadge = frameworks
+  .map((f) => (f.version.startsWith("v") ? `${f.name} ${f.version}` : f.name))
+  .join(" · ");
+
+const pageTitle = "Vestra | Open-source proof-gated compliance, risk, and customer trust";
+const pageDescription = `Open-source compliance you can prove, not just check off. Connect ${connectorCount} read-only connectors, run ${checkCount} automated checks across ${frameworkNames}, expose scoped posture over bidirectional MCP, and deliver SHA-256 verified audit packages.`;
+
+const software = {
+  "@type": "SoftwareApplication",
+  name: BRAND,
+  applicationCategory: "SecurityApplication",
+  operatingSystem: "Web, Linux, macOS",
+  license: `${GITHUB_URL}/blob/main/LICENSE`,
+  url: SITE_URL,
+};
+---
+
+<Base title={pageTitle} description={pageDescription} path="/" jsonLd={[software]}>
+  <section id="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-header">
+        <p class="hero-kicker">
+          <span>{LICENSE_NAME} Open Source</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>{frameworkBadge}</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>MCP {MCP_PROTOCOL_VERSION}</span>
+        </p>
+        <h1 id="hero-title">Compliance you can prove, not just check off.</h1>
+        <p class="hero-sub">
+          Self-host with Docker Compose or deploy hosted. Connect {connectorCount} read-only connectors to run {checkCount} automated checks across{" "}
+          {frameworkNames}, connect AI agents over bidirectional MCP, and deliver SHA-256 verified audit packages and
+          live Trust Centers.
+        </p>
+        <div class="hero-actions">
+          <Button href="/contact?kind=demo" variant="primary" size="lg" arrow>Book a demo</Button>
+          <Button href={GITHUB_URL} variant="secondary" size="lg">GitHub ({LICENSE_NAME})</Button>
+          <Button href="#platform" variant="quiet" size="lg">Explore platform</Button>
+        </div>
+      </div>
+
+      <div class="hero-proof-strip" role="list" aria-label="Verified platform capabilities">
+        <div class="proof-tile" role="listitem">
+          <span class="proof-tile-label">Live connectors</span>
+          <strong class="proof-tile-value mono tabular" data-count={String(connectorCount)}>{connectorCount}</strong>
+          <span class="proof-tile-meta">Server-backed read-only integrations</span>
+        </div>
+        <div class="proof-tile" role="listitem">
+          <span class="proof-tile-label">Automated checks</span>
+          <strong class="proof-tile-value mono tabular" data-count={String(checkCount)}>{checkCount}</strong>
+          <span class="proof-tile-meta">Append-only SHA-256 snapshots</span>
+        </div>
+        <div class="proof-tile" role="listitem">
+          <span class="proof-tile-label">Mapped controls</span>
+          <strong class="proof-tile-value mono tabular" data-count={String(controlCount)}>{controlCount}</strong>
+          <span class="proof-tile-meta">Across {frameworkCount} frameworks ({frameworkNames})</span>
+        </div>
+        <div class="proof-tile" role="listitem">
+          <span class="proof-tile-label">Bidirectional MCP</span>
+          <strong class="proof-tile-value mono">MCP {MCP_PROTOCOL_VERSION}</strong>
+          <span class="proof-tile-meta">{MCP_TOOLS.length} tools + outbound MCP connector</span>
+        </div>
+      </div>
+
+      <HeroConsole />
+    </div>
+  </section>
+
+  <ConnectorExplorer />
+  <PlatformBento />
+  <McpShowcase />
+  <ArchitectureTruth />
+  <PrivacyOps />
+  <HomeClose />
+</Base>

@@ -1,0 +1,40 @@
+---
+// Three paths into the contact form.
+import Button from "../Button.astro";
+
+const paths = [
+  {
+    title: "Design partner",
+    body: "Shape upcoming framework catalogs and connectors with our engineering team and get early workspace access.",
+    href: "/contact?kind=design_partner",
+    cta: "Become a design partner",
+    variant: "primary" as const,
+  },
+  {
+    title: "Investor",
+    body: "Speak directly with the founder about our architecture, market wedge, and roadmap sequence.",
+    href: "/contact?kind=investor",
+    cta: "Start an investor conversation",
+    variant: "secondary" as const,
+  },
+  {
+    title: "Customer or pilot",
+    body: "Evaluate Vestra on your real systems during a guided architecture walkthrough or a 30-day read-only pilot.",
+    href: "/contact?kind=demo",
+    cta: "Book a demo",
+    variant: "secondary" as const,
+  },
+];
+---
+
+<ul class="paths" data-reveal-stagger>
+  {
+    paths.map((p) => (
+      <li>
+        <h3>{p.title}</h3>
+        <p>{p.body}</p>
+        <Button href={p.href} variant={p.variant} arrow>{p.cta}</Button>
+      </li>
+    ))
+  }
+</ul>

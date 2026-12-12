@@ -1,0 +1,1215 @@
+{
+  "_meta": {
+    "framework": "PCI DSS",
+    "framework_full_name": "Payment Card Industry Data Security Standard",
+    "version": "4.0.1",
+    "version_published": "2024-06-11",
+    "publisher": "PCI Security Standards Council, LLC",
+    "source_url": "https://www.pcisecuritystandards.org/standards/pci-dss/",
+    "retired_versions": [
+      {
+        "version": "3.2.1",
+        "retired_on": "2024-03-31"
+      },
+      {
+        "version": "4.0",
+        "retired_on": "2024-12-31"
+      }
+    ],
+    "future_dated_requirements_effective_on": "2025-03-31",
+    "note": "Requirement numbering follows PCI DSS v4.0.1. Every summary here is an original short paraphrase written for navigation inside Vestra, not the standard's text. The standard itself is copyright PCI Security Standards Council and must be read from the PCI SSC document library. Verify wording, applicability, and testing procedures against the official document before relying on any entry for an assessment.",
+    "scope_note": "This catalog models the twelve principal requirements as they apply to an entity assessing itself. Requirements that apply only to service providers, and Appendices A1, A2, and A3, are not modeled here. Add them before using Vestra for a service provider assessment.",
+    "announcements": [
+      {
+        "date": "2026-06-03",
+        "title": "Request for comments on the next iteration of PCI DSS",
+        "detail": "PCI SSC opened a six week request for comments on PCI DSS v4.0.1, running 3 June to 20 July 2026, to gather stakeholder feedback that will shape the next version of the standard. Feedback was invited on evolution opportunities including future technology and AI innovation. No requirement changes take effect from an RFC.",
+        "url": "https://blog.pcisecuritystandards.org/request-for-comments-pci-data-security-standard-pci-dss-v4.0.1"
+      },
+      {
+        "date": "2025-03-31",
+        "title": "Future dated requirements became effective",
+        "detail": "The 51 requirements that were best practices until 31 March 2025 became fully effective on that date. Every control below carrying future_dated true is one of them, and is now assessed like any other requirement.",
+        "url": "https://blog.pcisecuritystandards.org/now-is-the-time-for-organizations-to-adopt-the-future-dated-requirements-of-pci-dss-v4-x"
+      },
+      {
+        "date": "2024-12-31",
+        "title": "PCI DSS v4.0 retired",
+        "detail": "v4.0 was retired on 31 December 2024, leaving v4.0.1 as the only active version of the standard supported by PCI SSC.",
+        "url": "https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1"
+      },
+      {
+        "date": "2024-06-11",
+        "title": "PCI DSS v4.0.1 published",
+        "detail": "A limited revision correcting formatting and typographical errors and clarifying the intent of some requirements and guidance. No requirements were added or removed, and the 31 March 2025 effective date was unchanged.",
+        "url": "https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1"
+      }
+    ],
+    "status_legend": {
+      "automatable": "Can be checked programmatically through a vendor API with no human judgment required",
+      "hybrid": "Partially automatable: configuration can be read through an API but the pass or fail decision needs human interpretation, or evidence mixes an automated pull with a manual attestation",
+      "manual": "Requires a human process, document review, interview, or physical verification, and is not automatable by this tool"
+    },
+    "field_legend": {
+      "future_dated": "true means this requirement was a best practice until 31 March 2025 and is effective from that date",
+      "new_in_v4": "true means the requirement did not exist in PCI DSS v3.2.1",
+      "check_modules": "Empty means no automated check exists yet. Each entry must correspond to a real module in src/checks/ and must be registered in src/runner.py before it proves anything."
+    }
+  },
+  "requirement_families": [
+    {
+      "id": "req_1",
+      "title": "Install and Maintain Network Security Controls",
+      "phase": "tracked",
+      "controls": [
+        {
+          "control_id": "1.1.1",
+          "summary": "Security policies and operational procedures for Requirement 1 are documented, kept current, in use, and known to affected parties",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the network security policy record in the Vestra policy library plus its attestation fan out."
+        },
+        {
+          "control_id": "1.1.2",
+          "summary": "Roles and responsibilities for network security control activities are documented, assigned, and understood",
+          "status": "manual",
+          "check_modules": [],
+          "new_in_v4": true,
+          "notes": "New in v4.0 and effective immediately. Evidence is the assigned owner on the mapped policy and control records."
+        },
+        {
+          "control_id": "1.2.1",
+          "summary": "Configuration standards for network security control rulesets are defined, implemented, and maintained",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "A firewall or security group ruleset export can be pulled through a cloud provider API later. The standard itself is a document review."
+        },
+        {
+          "control_id": "1.2.5",
+          "summary": "All services, protocols, and ports that are allowed are identified, approved, and have a documented business need",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Candidate for automation against AWS security groups or Cloudflare firewall rules once the cardholder data environment boundary is defined."
+        },
+        {
+          "control_id": "1.2.7",
+          "summary": "Network security control configurations are reviewed at least once every six months",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "The review cadence is trackable in Vestra as a recurring evidence document. The review itself is human work."
+        },
+        {
+          "control_id": "1.3.1",
+          "summary": "Inbound traffic to the cardholder data environment is restricted to what is necessary and everything else is denied",
+          "status": "hybrid",
+          "check_modules": [
+            "digitalocean_firewalls",
+            "snowflake_mfa_and_network_policy",
+            "mongodb_atlas_network_access"
+          ],
+          "notes": "Automatable only after the cardholder data environment scope is defined. Pass or fail depends on that scope, not on the rules alone."
+        },
+        {
+          "control_id": "1.3.2",
+          "summary": "Outbound traffic from the cardholder data environment is restricted to what is necessary and everything else is denied",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Same scope dependency as 1.3.1."
+        },
+        {
+          "control_id": "1.4.2",
+          "summary": "Inbound traffic from untrusted networks to trusted networks is restricted to permitted communications only",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Perimeter rule review. Not scoped for an automated check in this workspace."
+        },
+        {
+          "control_id": "1.5.1",
+          "summary": "Security controls are implemented on computing devices that connect to both untrusted networks and the cardholder data environment",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Depends on an endpoint management platform API. Relates to the asset inventory surface."
+        }
+      ]
+    },
+    {
+      "id": "req_2",
+      "title": "Apply Secure Configurations to All System Components",
+      "phase": "tracked",
+      "controls": [
+        {
+          "control_id": "2.1.1",
+          "summary": "Security policies and operational procedures for Requirement 2 are documented, kept current, in use, and known to affected parties",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the secure configuration standard in the policy library."
+        },
+        {
+          "control_id": "2.1.2",
+          "summary": "Roles and responsibilities for secure configuration activities are documented, assigned, and understood",
+          "status": "manual",
+          "check_modules": [],
+          "new_in_v4": true,
+          "notes": "New in v4.0 and effective immediately."
+        },
+        {
+          "control_id": "2.2.1",
+          "summary": "Configuration standards are developed, implemented, and maintained to cover all system components",
+          "status": "hybrid",
+          "check_modules": [
+            "kandji_os_compliance",
+            "jamf_endpoint_compliance"
+          ],
+          "notes": "Document review against an industry hardening benchmark."
+        },
+        {
+          "control_id": "2.2.2",
+          "summary": "Vendor default accounts are managed, so a default password is changed before first use or the account is removed or disabled",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Corrected mapping. This is the vendor default account requirement, which an earlier version of this catalog had filed under 2.2.7. Overlaps with the Requirement 8 account checks, so link to their output rather than duplicating them."
+        },
+        {
+          "control_id": "2.2.4",
+          "summary": "Unnecessary services, protocols, daemons, functions, and accounts are removed or disabled",
+          "status": "hybrid",
+          "check_modules": [
+            "kubernetes_pod_security",
+            "mcp_server_governance"
+          ],
+          "notes": "Host level inventory. Depends on a configuration management or endpoint platform."
+        },
+        {
+          "control_id": "2.2.5",
+          "summary": "Where an insecure service, protocol, or daemon is present, the business justification and additional security features are documented",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "The exception record is trackable in Vestra. The technical detection is not built."
+        },
+        {
+          "control_id": "2.2.7",
+          "summary": "All non-console administrative access is encrypted using strong cryptography",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Corrected summary. This requirement is about encrypted administrative access, not vendor defaults. The Cloudflare minimum TLS check evidences the public edge only, so it does not satisfy this control on its own."
+        },
+        {
+          "control_id": "2.3.1",
+          "summary": "Wireless vendor defaults are changed at installation or confirmed to be secure before use",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Depends on a wireless controller API. Out of scope for this workspace."
+        }
+      ]
+    },
+    {
+      "id": "req_3",
+      "title": "Protect Stored Account Data",
+      "phase": "tracked",
+      "controls": [
+        {
+          "control_id": "3.1.1",
+          "summary": "Security policies and operational procedures for Requirement 3 are documented, kept current, in use, and known to affected parties",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the data management policy record."
+        },
+        {
+          "control_id": "3.1.2",
+          "summary": "Roles and responsibilities for stored account data activities are documented, assigned, and understood",
+          "status": "manual",
+          "check_modules": [],
+          "new_in_v4": true,
+          "notes": "New in v4.0 and effective immediately."
+        },
+        {
+          "control_id": "3.2.1",
+          "summary": "Account data storage is kept to a minimum through data retention and disposal policies, procedures, and processes",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "The requirement gained a future dated element covering sensitive authentication data stored before authorization completes, effective 31 March 2025. Data discovery and classification are out of scope for this tool."
+        },
+        {
+          "control_id": "3.3.1",
+          "summary": "Sensitive authentication data is not retained after authorization, even when encrypted",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Requires data discovery across storage and logs. Not automatable here."
+        },
+        {
+          "control_id": "3.4.1",
+          "summary": "The primary account number is masked when displayed, so only personnel with a documented business need see more than the first six and last four digits",
+          "status": "hybrid",
+          "check_modules": [
+            "sentry_org_security_controls"
+          ],
+          "notes": "Application behaviour review."
+        },
+        {
+          "control_id": "3.5.1",
+          "summary": "The primary account number is rendered unreadable anywhere it is stored",
+          "status": "hybrid",
+          "check_modules": [
+            "aws_rds_encryption",
+            "digitalocean_database_security",
+            "jumpcloud_device_encryption",
+            "kandji_device_encryption",
+            "jamf_filevault_encryption",
+            "mongodb_atlas_cluster_security"
+          ],
+          "notes": "Automated as AWS RDS storage encryption at rest. Broader encryption, truncation, tokenization, and key management architecture remain human evidence."
+        },
+        {
+          "control_id": "3.6.1",
+          "summary": "Procedures protect the cryptographic keys used to protect stored account data against disclosure and misuse",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Key management procedure document is the evidence artifact."
+        },
+        {
+          "control_id": "3.7.1",
+          "summary": "Key management policies and procedures cover the generation of strong cryptographic keys",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Document review against the key management procedure."
+        }
+      ]
+    },
+    {
+      "id": "req_4",
+      "title": "Protect Cardholder Data with Strong Cryptography During Transmission Over Open, Public Networks",
+      "phase": "automated",
+      "controls": [
+        {
+          "control_id": "4.1.1",
+          "summary": "Security policies and operational procedures for Requirement 4 are documented, kept current, in use, and known to affected parties",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Corrected family title. The principal requirement title includes transmission over open, public networks."
+        },
+        {
+          "control_id": "4.1.2",
+          "summary": "Roles and responsibilities for protecting data in transit are documented, assigned, and understood",
+          "status": "manual",
+          "check_modules": [],
+          "new_in_v4": true,
+          "notes": "New in v4.0 and effective immediately."
+        },
+        {
+          "control_id": "4.2.1",
+          "summary": "Strong cryptography and security protocols safeguard the primary account number during transmission over open, public networks",
+          "status": "automatable",
+          "check_modules": [
+            "cloudflare_tls_minimum",
+            "cloudflare_always_use_https",
+            "azure_storage_security",
+            "fastly_tls_configuration",
+            "mongodb_atlas_cluster_security",
+            "stripe_webhook_tls_security"
+          ],
+          "notes": "Minimum TLS version and always use HTTPS are read for every active Cloudflare zone, and anything below TLS 1.2 fails. Confirm which zones are in the cardholder data environment before relying on this for scope. The certificate validity element of this requirement became effective on 31 March 2025 and is not covered by the check. A fail from cloudflare_always_use_https is conservative: it can be a false alarm where HSTS or an origin redirect enforces HTTPS anyway, so review it before treating it as a gap."
+        },
+        {
+          "control_id": "4.2.1.1",
+          "summary": "An inventory of trusted keys and certificates used to protect the primary account number in transit is maintained",
+          "status": "hybrid",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. The inventory is trackable in Vestra as an evidence document. Certificate expiry could be pulled from the same Cloudflare connector later."
+        },
+        {
+          "control_id": "4.2.2",
+          "summary": "The primary account number is secured with strong cryptography whenever it is sent using end user messaging technologies",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Process and training control covering email, chat, and SMS."
+        }
+      ]
+    },
+    {
+      "id": "req_5",
+      "title": "Protect All Systems and Networks from Malicious Software",
+      "phase": "tracked",
+      "controls": [
+        {
+          "control_id": "5.1.1",
+          "summary": "Security policies and operational procedures for Requirement 5 are documented, kept current, in use, and known to affected parties",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the malware protection policy record."
+        },
+        {
+          "control_id": "5.1.2",
+          "summary": "Roles and responsibilities for anti-malware activities are documented, assigned, and understood",
+          "status": "manual",
+          "check_modules": [],
+          "new_in_v4": true,
+          "notes": "New in v4.0 and effective immediately."
+        },
+        {
+          "control_id": "5.2.1",
+          "summary": "An anti-malware solution is deployed on all system components except those evaluated as not at risk from malware",
+          "status": "hybrid",
+          "check_modules": [
+            "crowdstrike_sensor_coverage",
+            "sentinelone_agent_health"
+          ],
+          "notes": "Depends on an endpoint detection platform API. Not scoped in this workspace."
+        },
+        {
+          "control_id": "5.2.2",
+          "summary": "The anti-malware solution detects known malware types and removes, blocks, or contains them",
+          "status": "hybrid",
+          "check_modules": [
+            "crowdstrike_open_detections"
+          ],
+          "notes": "Vendor capability attestation plus platform configuration."
+        },
+        {
+          "control_id": "5.3.1",
+          "summary": "The anti-malware solution is kept current through automatic updates",
+          "status": "hybrid",
+          "check_modules": [
+            "crowdstrike_sensor_coverage"
+          ],
+          "notes": "Signature or engine currency is readable from most endpoint platforms."
+        },
+        {
+          "control_id": "5.3.2",
+          "summary": "The anti-malware solution performs periodic scans and active or real time scans, or continuous behavioural analysis",
+          "status": "hybrid",
+          "check_modules": [
+            "sentinelone_agent_health"
+          ],
+          "notes": "Endpoint platform configuration read."
+        },
+        {
+          "control_id": "5.4.1",
+          "summary": "Processes and automated mechanisms detect and protect personnel against phishing attacks",
+          "status": "hybrid",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. Mail security configuration plus the phishing element of security awareness training in Requirement 12.6."
+        }
+      ]
+    },
+    {
+      "id": "req_6",
+      "title": "Develop and Maintain Secure Systems and Software",
+      "phase": "automated",
+      "controls": [
+        {
+          "control_id": "6.1.1",
+          "summary": "Security policies and operational procedures for Requirement 6 are documented, kept current, in use, and known to affected parties",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the secure development policy record."
+        },
+        {
+          "control_id": "6.1.2",
+          "summary": "Roles and responsibilities for secure system and software activities are documented, assigned, and understood",
+          "status": "manual",
+          "check_modules": [],
+          "new_in_v4": true,
+          "notes": "New in v4.0 and effective immediately."
+        },
+        {
+          "control_id": "6.2.1",
+          "summary": "Bespoke and custom software is developed securely, following industry secure development practices across the software lifecycle",
+          "status": "automatable",
+          "check_modules": [
+            "github_branch_protection",
+            "gitlab_branch_protection",
+            "bitbucket_branch_restrictions"
+          ],
+          "notes": "Branch protection on the default branch of every active repository is read through the GitHub REST API. This evidences enforced review, required status checks, and no force pushes. It is one signal of secure development practice, not proof of the whole requirement, and it speaks most directly to the review enforcement in 6.2.3 and 6.2.3.1."
+        },
+        {
+          "control_id": "6.2.2",
+          "summary": "Software development personnel are trained at least once every 12 months on secure software design and secure coding",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Training completion records. Trackable through the personnel and evidence document surfaces."
+        },
+        {
+          "control_id": "6.2.3",
+          "summary": "Bespoke and custom software is reviewed before release to find and correct coding vulnerabilities",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "The branch protection check mapped at 6.2.1 provides the enforcement evidence for this requirement. Conformance with secure coding guidelines is a human review."
+        },
+        {
+          "control_id": "6.2.3.1",
+          "summary": "Where manual code review is used, changes are reviewed by someone other than the author and approved by management before release",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "The required approving review count in the branch protection check is direct evidence for the reviewer independence element."
+        },
+        {
+          "control_id": "6.3.1",
+          "summary": "Security vulnerabilities are identified using industry recognized sources and assigned a risk ranking",
+          "status": "hybrid",
+          "check_modules": [
+            "snyk_critical_vulnerabilities"
+          ],
+          "notes": "The Vestra vulnerability register holds the ranking and the remediation window derived from severity. Feed it from existing scanning tooling rather than duplicating scans."
+        },
+        {
+          "control_id": "6.3.2",
+          "summary": "An inventory of bespoke and custom software and third party software components is maintained to support vulnerability and patch management",
+          "status": "hybrid",
+          "check_modules": [
+            "snyk_project_coverage"
+          ],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. A software bill of materials is the natural evidence artifact."
+        },
+        {
+          "control_id": "6.3.3",
+          "summary": "System components are protected from known vulnerabilities by installing applicable security patches, with critical and high severity patches installed within one month of release",
+          "status": "hybrid",
+          "check_modules": [
+            "kandji_os_compliance"
+          ],
+          "notes": "v4.0.1 clarified that the one month window applies to critical vulnerabilities. Patch state depends on a patch management platform API."
+        },
+        {
+          "control_id": "6.4.2",
+          "summary": "An automated technical solution for public facing web applications continually detects and prevents web based attacks",
+          "status": "hybrid",
+          "check_modules": [
+            "cloudflare_waf_managed_rules",
+            "vercel_project_deployment_protection",
+            "fastly_waf_and_logging"
+          ],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. Partly automated as the Cloudflare web application firewall managed rules state on public zones. Coverage of every public facing web application and the review of blocked attacks remain human evidence."
+        },
+        {
+          "control_id": "6.4.3",
+          "summary": "All payment page scripts loaded and executed in the consumer browser are authorized, inventoried, and given integrity assurance",
+          "status": "hybrid",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. Pairs with 11.6.1 change and tamper detection."
+        },
+        {
+          "control_id": "6.5.1",
+          "summary": "Changes to all system components are managed through formal change control procedures",
+          "status": "hybrid",
+          "check_modules": [
+            "jira_change_tracking",
+            "linear_change_tracking"
+          ],
+          "notes": "Automated as Jira change and release issue assignment and approval tracking. Broader change management procedures and emergency change reviews remain human evidence."
+        }
+      ]
+    },
+    {
+      "id": "req_7",
+      "title": "Restrict Access to System Components and Cardholder Data by Business Need to Know",
+      "phase": "automated",
+      "controls": [
+        {
+          "control_id": "7.1.1",
+          "summary": "Security policies and operational procedures for Requirement 7 are documented, kept current, in use, and known to affected parties",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the access control policy record."
+        },
+        {
+          "control_id": "7.1.2",
+          "summary": "Roles and responsibilities for access control activities are documented, assigned, and understood",
+          "status": "manual",
+          "check_modules": [],
+          "new_in_v4": true,
+          "notes": "New in v4.0 and effective immediately."
+        },
+        {
+          "control_id": "7.2.1",
+          "summary": "An access control model is defined that grants access by job classification and function and by least privilege",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "The model is a policy artifact. The resulting assignment state is readable from Entra ID role assignments."
+        },
+        {
+          "control_id": "7.2.2",
+          "summary": "Access is assigned to users, including privileged users, based on job classification and function and least privilege",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "The privileged role inventory produced by entra_privileged_roles is the input a reviewer needs here."
+        },
+        {
+          "control_id": "7.2.4",
+          "summary": "All user accounts and related access privileges, including third party accounts, are reviewed at least once every six months and inappropriate access is addressed",
+          "status": "automatable",
+          "check_modules": [
+            "entra_privileged_roles",
+            "okta_admin_roles",
+            "gws_super_admins",
+            "vercel_team_sso_access",
+            "kubernetes_rbac_cluster_admins",
+            "snowflake_accountadmin_least_privilege"
+          ],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. The check inventories every current privileged role assignment and fails on the objective condition of a disabled account that still holds an active privileged role. The periodic review itself is a human act and is tracked as an evidence document."
+        },
+        {
+          "control_id": "7.2.5",
+          "summary": "Application and system accounts and their access privileges are assigned and managed by least privilege",
+          "status": "hybrid",
+          "check_modules": [
+            "circleci_context_restrictions",
+            "mcp_server_governance"
+          ],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. Corrected mapping. This requirement covers application and system accounts, so the dormant user account check that used to sit here now sits at 8.2.6 where it belongs. A service principal inventory check would be the right automation for this control."
+        },
+        {
+          "control_id": "7.2.5.1",
+          "summary": "Access by application and system accounts is reviewed periodically at a frequency set by a targeted risk analysis",
+          "status": "hybrid",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. The frequency comes from the 12.3.1 targeted risk analysis."
+        },
+        {
+          "control_id": "7.3.1",
+          "summary": "An access control system restricts access based on need to know and covers all system components",
+          "status": "hybrid",
+          "check_modules": [
+            "aws_s3_public_access",
+            "gcp_gcs_public_access",
+            "azure_storage_security",
+            "mongodb_atlas_network_access"
+          ],
+          "notes": "Automated as AWS S3 Block Public Access enforcement across buckets. Broader directory and application authorization configuration remains human evidence."
+        }
+      ]
+    },
+    {
+      "id": "req_8",
+      "title": "Identify Users and Authenticate Access to System Components",
+      "phase": "automated",
+      "controls": [
+        {
+          "control_id": "8.1.1",
+          "summary": "Security policies and operational procedures for Requirement 8 are documented, kept current, in use, and known to affected parties",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the identity and authentication policy record."
+        },
+        {
+          "control_id": "8.1.2",
+          "summary": "Roles and responsibilities for identification and authentication activities are documented, assigned, and understood",
+          "status": "manual",
+          "check_modules": [],
+          "new_in_v4": true,
+          "notes": "New in v4.0 and effective immediately."
+        },
+        {
+          "control_id": "8.2.1",
+          "summary": "Every user is assigned a unique identifier before access to system components or cardholder data is allowed",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Shared and generic account detection could extend the existing Entra account checks."
+        },
+        {
+          "control_id": "8.2.2",
+          "summary": "Group, shared, and generic accounts are used only when necessary, on an exception basis, and are managed",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "The exception record belongs in Vestra. The detection heuristic is not built."
+        },
+        {
+          "control_id": "8.2.4",
+          "summary": "Addition, deletion, and modification of user identifiers and authentication factors are authorized and logged",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Directory audit log review. Relates to the access request workflow in Vestra."
+        },
+        {
+          "control_id": "8.2.5",
+          "summary": "Access for terminated users is revoked immediately",
+          "status": "hybrid",
+          "check_modules": [
+            "bamboohr_workforce_offboarding",
+            "rippling_employee_lifecycle"
+          ],
+          "notes": "Termination is a personnel fact, not a directory fact. Vestra holds the offboarding checklist; the directory holds the account state. Correlating the two is the missing automation."
+        },
+        {
+          "control_id": "8.2.6",
+          "summary": "Inactive user accounts are removed or disabled within 90 days of inactivity",
+          "status": "automatable",
+          "check_modules": [
+            "entra_stale_accounts",
+            "okta_inactive_users",
+            "onelogin_inactive_users"
+          ],
+          "notes": "Corrected mapping. This check reads enabled Entra member accounts and fails any with no sign in inside the 90 day window the requirement names. It previously sat at 7.2.5, which covers application and system accounts rather than dormant user accounts."
+        },
+        {
+          "control_id": "8.3.1",
+          "summary": "All user and administrator access is authenticated by at least one authentication factor",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Corrected mapping. This is the general authentication requirement. The password strength check that used to sit here now sits at 8.3.6."
+        },
+        {
+          "control_id": "8.3.4",
+          "summary": "Invalid authentication attempts are limited by locking the user identifier after not more than 10 attempts, for at least 30 minutes or until identity is confirmed",
+          "status": "hybrid",
+          "check_modules": [
+            "auth0_attack_protection"
+          ],
+          "notes": "Readable from an identity provider policy. A natural second target for the planned password policy check."
+        },
+        {
+          "control_id": "8.3.6",
+          "summary": "Where a password or passphrase is the only authentication factor, it meets a minimum length of 12 characters and contains both numbers and letters",
+          "status": "automatable",
+          "check_modules": [
+            "entra_password_policy"
+          ],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. Evaluates verified Microsoft Entra ID domains alongside tenant banned password protection, smart lockout thresholds, and minimum length baseline when reported."
+        },
+        {
+          "control_id": "8.3.7",
+          "summary": "A new password or passphrase may not repeat any of the previous four used",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Identity provider policy read, alongside 8.3.6."
+        },
+        {
+          "control_id": "8.3.9",
+          "summary": "Where a password is the only authentication factor, it is changed at least every 90 days or account security posture is analyzed dynamically",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Either branch is acceptable. Record which one the organization relies on."
+        },
+        {
+          "control_id": "8.4.2",
+          "summary": "Multi-factor authentication is implemented for all access into the cardholder data environment",
+          "status": "automatable",
+          "check_modules": [
+            "entra_mfa_coverage",
+            "aws_iam_mfa_root",
+            "okta_mfa_enforcement",
+            "gws_two_step_verification",
+            "auth0_mfa_policy",
+            "jumpcloud_user_mfa",
+            "onelogin_mfa_users",
+            "snowflake_mfa_and_network_policy"
+          ],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. The check treats all active Entra member accounts as in scope until a cardholder data environment scope definition exists, which is deliberately conservative and is disclosed in the stored evidence."
+        },
+        {
+          "control_id": "8.4.3",
+          "summary": "Multi-factor authentication is implemented for all remote network access originating from outside the entity network",
+          "status": "automatable",
+          "check_modules": [
+            "entra_conditional_access",
+            "okta_mfa_enforcement"
+          ],
+          "notes": "The check proves an enforced Conditional Access policy requires multi-factor authentication, rather than relying on individual accounts having registered a method. A policy counts only if it is enabled, applies to all users and all cloud apps, and grants access only when multi-factor authentication is satisfied."
+        },
+        {
+          "control_id": "8.5.1",
+          "summary": "Multi-factor authentication systems resist replay, cannot be bypassed without documented exception, use at least two different factor types, and require every factor to succeed",
+          "status": "hybrid",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. Some of this is readable from Conditional Access policy detail; the bypass exception list is a human record."
+        },
+        {
+          "control_id": "8.6.1",
+          "summary": "Accounts used by systems or applications that allow interactive login are managed with a documented business justification and restricted use",
+          "status": "hybrid",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. The interactive login flag for a service account is a directory extension property and is not in the current check set."
+        }
+      ]
+    },
+    {
+      "id": "req_9",
+      "title": "Restrict Physical Access to Cardholder Data",
+      "phase": "manual_only",
+      "controls": [
+        {
+          "control_id": "9.1.1",
+          "summary": "Security policies and operational procedures for Requirement 9 are documented, kept current, in use, and known to affected parties",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Corrected summary. 9.1.1 is the policy and procedure requirement for Requirement 9, not the physical entry control. That is 9.2.1."
+        },
+        {
+          "control_id": "9.1.2",
+          "summary": "Roles and responsibilities for physical access activities are documented, assigned, and understood",
+          "status": "manual",
+          "check_modules": [],
+          "new_in_v4": true,
+          "notes": "New in v4.0 and effective immediately."
+        },
+        {
+          "control_id": "9.2.1",
+          "summary": "Appropriate facility entry controls restrict physical access to systems in the cardholder data environment",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Physical security. Not automatable by this tool by definition, and not planned for any future phase."
+        },
+        {
+          "control_id": "9.3.1",
+          "summary": "Physical access for personnel to sensitive areas is authorized and managed by individual job function",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Badge system records and a documented authorization list."
+        },
+        {
+          "control_id": "9.4.1",
+          "summary": "All media containing cardholder data is physically secured",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Physical inspection and media inventory."
+        },
+        {
+          "control_id": "9.5.1",
+          "summary": "Point of interaction devices that capture payment card data are protected from tampering and unauthorized substitution",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Device inventory plus periodic physical inspection. The inspection frequency comes from a targeted risk analysis, effective 31 March 2025."
+        }
+      ]
+    },
+    {
+      "id": "req_10",
+      "title": "Log and Monitor All Access to System Components and Cardholder Data",
+      "phase": "tracked",
+      "controls": [
+        {
+          "control_id": "10.1.1",
+          "summary": "Security policies and operational procedures for Requirement 10 are documented, kept current, in use, and known to affected parties",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the logging and monitoring policy record."
+        },
+        {
+          "control_id": "10.1.2",
+          "summary": "Roles and responsibilities for logging and monitoring activities are documented, assigned, and understood",
+          "status": "manual",
+          "check_modules": [],
+          "new_in_v4": true,
+          "notes": "New in v4.0 and effective immediately."
+        },
+        {
+          "control_id": "10.2.1",
+          "summary": "Audit logs are enabled and active for all system components and for cardholder data",
+          "status": "hybrid",
+          "check_modules": [
+            "aws_cloudtrail_enabled",
+            "gcp_audit_logging",
+            "azure_activity_log_alerts",
+            "fastly_waf_and_logging",
+            "mongodb_atlas_cluster_security"
+          ],
+          "notes": "Automated as AWS CloudTrail multi-region active logging verification. Log coverage across other system components remains human evidence."
+        },
+        {
+          "control_id": "10.2.2",
+          "summary": "Audit log entries record the user, event type, date and time, success or failure, event origin, and the affected data or resource",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Log schema inspection on a sample of sources."
+        },
+        {
+          "control_id": "10.3.1",
+          "summary": "Read access to audit log files is limited to those with a job related need",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Log platform authorization review."
+        },
+        {
+          "control_id": "10.3.2",
+          "summary": "Audit log files are protected to prevent modification",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Immutability or write once storage configuration. Vestra applies the same principle to its own evidence store."
+        },
+        {
+          "control_id": "10.4.1",
+          "summary": "Audit logs for security critical system components are reviewed at least once daily",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Review cadence is trackable in Vestra. Nothing in this workspace runs on a schedule yet."
+        },
+        {
+          "control_id": "10.4.1.1",
+          "summary": "Automated mechanisms perform the audit log reviews",
+          "status": "hybrid",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. Evidence is the SIEM or log analytics rule configuration."
+        },
+        {
+          "control_id": "10.5.1",
+          "summary": "Audit log history is retained for at least 12 months, with at least the most recent three months immediately available",
+          "status": "hybrid",
+          "check_modules": [
+            "datadog_log_indexes"
+          ],
+          "notes": "Retention policy on the log platform is readable through most vendor APIs."
+        },
+        {
+          "control_id": "10.6.1",
+          "summary": "System clocks and time are synchronized using time synchronization technology",
+          "status": "hybrid",
+          "check_modules": [],
+          "notes": "Host configuration read."
+        },
+        {
+          "control_id": "10.7.2",
+          "summary": "Failures of critical security control systems are detected, alerted, and addressed promptly, including failure of the audit logging mechanism",
+          "status": "hybrid",
+          "check_modules": [
+            "datadog_security_monitoring"
+          ],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. This is exactly the requirement the separate Deadman detection blindness monitor addresses. Reference that output as the evidence source rather than reimplementing it here."
+        },
+        {
+          "control_id": "10.7.3",
+          "summary": "Failures of critical security control systems are responded to promptly, restoring the control and identifying the cause",
+          "status": "hybrid",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. The response record is trackable in the Vestra task and incident surfaces."
+        }
+      ]
+    },
+    {
+      "id": "req_11",
+      "title": "Test Security of Systems and Networks Regularly",
+      "phase": "tracked",
+      "controls": [
+        {
+          "control_id": "11.1.1",
+          "summary": "Security policies and operational procedures for Requirement 11 are documented, kept current, in use, and known to affected parties",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Evidence is the security testing policy record."
+        },
+        {
+          "control_id": "11.1.2",
+          "summary": "Roles and responsibilities for security testing activities are documented, assigned, and understood",
+          "status": "manual",
+          "check_modules": [],
+          "new_in_v4": true,
+          "notes": "New in v4.0 and effective immediately."
+        },
+        {
+          "control_id": "11.2.1",
+          "summary": "Authorized and unauthorized wireless access points are managed and tested for at least once every three months",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Wireless scan records."
+        },
+        {
+          "control_id": "11.3.1",
+          "summary": "Internal vulnerability scans are performed at least once every three months, with high risk and critical findings resolved and rescans performed",
+          "status": "hybrid",
+          "check_modules": [
+            "snyk_critical_vulnerabilities",
+            "wiz_critical_issues"
+          ],
+          "notes": "Likely already covered by existing scanning tooling. Pull those results into the Vestra vulnerability register rather than running new scans."
+        },
+        {
+          "control_id": "11.3.1.1",
+          "summary": "Vulnerabilities that are not ranked high risk or critical are managed according to the entity risk assessment",
+          "status": "hybrid",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. The Vestra vulnerability register already derives a remediation window from severity, which is a common default rather than a standard. Confirm the windows with the compliance owner."
+        },
+        {
+          "control_id": "11.3.1.2",
+          "summary": "Internal vulnerability scans are performed using authenticated scanning",
+          "status": "hybrid",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. Scanner configuration evidence."
+        },
+        {
+          "control_id": "11.3.2",
+          "summary": "External vulnerability scans are performed at least once every three months by an approved scanning vendor",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "The passing scan report from the approved scanning vendor is the evidence artifact."
+        },
+        {
+          "control_id": "11.4.1",
+          "summary": "A penetration testing methodology is defined, documented, and implemented",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Corrected summary. 11.4.1 is the methodology requirement. Internal testing is 11.4.2 and external testing is 11.4.3."
+        },
+        {
+          "control_id": "11.4.2",
+          "summary": "Internal penetration testing is performed at least once every 12 months and after any significant change",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Report artifact, not API checkable."
+        },
+        {
+          "control_id": "11.4.3",
+          "summary": "External penetration testing is performed at least once every 12 months and after any significant change",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Report artifact, not API checkable."
+        },
+        {
+          "control_id": "11.5.1",
+          "summary": "Intrusion detection or prevention techniques detect, alert on, and address intrusions into the network",
+          "status": "hybrid",
+          "check_modules": [
+            "crowdstrike_open_detections"
+          ],
+          "notes": "Platform configuration read plus alert handling records."
+        },
+        {
+          "control_id": "11.6.1",
+          "summary": "A change and tamper detection mechanism alerts on unauthorized modification to payment page headers and script content",
+          "status": "hybrid",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. Pairs with 6.4.3 payment page script management."
+        }
+      ]
+    },
+    {
+      "id": "req_12",
+      "title": "Support Information Security with Organizational Policies and Programs",
+      "phase": "tracked",
+      "controls": [
+        {
+          "control_id": "12.1.1",
+          "summary": "An overall information security policy is established, published, maintained, and disseminated to all relevant personnel",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Directly evidenced by the Vestra policy library: publication, assignment fan out, and per person attestation are all recorded."
+        },
+        {
+          "control_id": "12.1.2",
+          "summary": "The information security policy is reviewed at least once every 12 months and updated as needed",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "The policy review cadence and next review date are derived on read in Vestra. Nothing moves a policy into needs review on a schedule yet."
+        },
+        {
+          "control_id": "12.1.3",
+          "summary": "The security policy defines information security roles and responsibilities, and personnel formally acknowledge them",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Per person attestation records in the policy library are the acknowledgement evidence."
+        },
+        {
+          "control_id": "12.1.4",
+          "summary": "Responsibility for information security is formally assigned to a chief information security officer or another knowledgeable executive",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Organization record and role assignment."
+        },
+        {
+          "control_id": "12.2.1",
+          "summary": "Acceptable use policies for end user technologies are documented and implemented",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "One of the prebuilt policy templates in the Vestra policy builder covers this."
+        },
+        {
+          "control_id": "12.3.1",
+          "summary": "A targeted risk analysis is documented for every requirement that lets the entity choose how often an activity is performed",
+          "status": "manual",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. Several controls in this catalog depend on the frequency this analysis sets, including 7.2.5.1, 9.5.1, and 10.4.2.1."
+        },
+        {
+          "control_id": "12.3.3",
+          "summary": "Cryptographic cipher suites and protocols in use are documented and reviewed at least once every 12 months",
+          "status": "hybrid",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. The Cloudflare minimum TLS check supplies part of the inventory for the public edge."
+        },
+        {
+          "control_id": "12.3.4",
+          "summary": "Hardware and software technologies in use are reviewed at least once every 12 months for continued vendor support and security",
+          "status": "hybrid",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. Feeds from the asset inventory and the third party register."
+        },
+        {
+          "control_id": "12.5.1",
+          "summary": "An inventory of system components in scope for PCI DSS is maintained and kept current",
+          "status": "hybrid",
+          "check_modules": [
+            "wiz_cloud_account_scanning"
+          ],
+          "notes": "The Vestra asset inventory is the intended home for this. It is a local prototype today."
+        },
+        {
+          "control_id": "12.5.2",
+          "summary": "PCI DSS scope is documented and confirmed at least once every 12 months and after any significant change",
+          "status": "manual",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. This is the annual scope confirmation exercise PCI SSC highlights most often. Everything else in this catalog depends on the boundary it sets."
+        },
+        {
+          "control_id": "12.6.1",
+          "summary": "A formal security awareness program makes personnel aware of the information security policy and their role in protecting account data",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Program document plus assignment records."
+        },
+        {
+          "control_id": "12.6.2",
+          "summary": "The security awareness program is reviewed at least once every 12 months and updated as needed",
+          "status": "manual",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025."
+        },
+        {
+          "control_id": "12.6.3",
+          "summary": "Personnel receive security awareness training at hire and at least once every 12 months",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Completion records per person. The Vestra personnel and task surfaces track the assignment; the training platform holds the completion."
+        },
+        {
+          "control_id": "12.6.3.1",
+          "summary": "Security awareness training covers threats that could affect the cardholder data environment, including phishing and social engineering",
+          "status": "manual",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. Pairs with the 5.4.1 phishing protection mechanism."
+        },
+        {
+          "control_id": "12.7.1",
+          "summary": "Personnel in roles with access to the cardholder data environment are screened before hire, within the limits of local law",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Screening records held by the people function. The Vestra onboarding checklist is the natural gate."
+        },
+        {
+          "control_id": "12.8.1",
+          "summary": "A list of third party service providers with which account data is shared, or that could affect the security of account data, is maintained",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Directly evidenced by the Vestra third party register."
+        },
+        {
+          "control_id": "12.8.2",
+          "summary": "Written agreements with third party service providers acknowledge their responsibility for the security of account data",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "The signed agreement is an assurance document on the vendor record."
+        },
+        {
+          "control_id": "12.8.4",
+          "summary": "A program monitors the PCI DSS compliance status of third party service providers at least once every 12 months",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "Vestra blocks a critical vendor from going live without a completed assessment backed by a current assurance document, which is the enforcement point for this control."
+        },
+        {
+          "control_id": "12.8.5",
+          "summary": "Information is maintained about which PCI DSS requirements each third party service provider manages, which the entity manages, and which are shared",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "A responsibility matrix per vendor. Not modeled in the third party register yet."
+        },
+        {
+          "control_id": "12.10.1",
+          "summary": "An incident response plan exists and is ready to be activated on a suspected or confirmed security incident",
+          "status": "hybrid",
+          "check_modules": [
+            "pagerduty_incident_response"
+          ],
+          "notes": "Plan document plus tabletop exercise evidence."
+        },
+        {
+          "control_id": "12.10.2",
+          "summary": "The incident response plan is reviewed and tested at least once every 12 months",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "The tabletop record is the evidence artifact and carries an expiry in Vestra."
+        },
+        {
+          "control_id": "12.10.3",
+          "summary": "Specific personnel are designated to be available around the clock to respond to suspected or confirmed security incidents",
+          "status": "hybrid",
+          "check_modules": [
+            "pagerduty_oncall_coverage"
+          ],
+          "notes": "On call rota record."
+        },
+        {
+          "control_id": "12.10.4",
+          "summary": "Personnel responsible for responding to security incidents are trained periodically",
+          "status": "manual",
+          "check_modules": [],
+          "notes": "The training frequency comes from a targeted risk analysis, effective 31 March 2025."
+        },
+        {
+          "control_id": "12.10.5",
+          "summary": "The incident response plan covers alerts from security monitoring systems, including the payment page change and tamper detection mechanism",
+          "status": "manual",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "The payment page element became effective on 31 March 2025 and pairs with 11.6.1."
+        },
+        {
+          "control_id": "12.10.7",
+          "summary": "Incident response procedures are initiated when a stored primary account number is detected anywhere it is not expected",
+          "status": "manual",
+          "check_modules": [],
+          "future_dated": true,
+          "new_in_v4": true,
+          "notes": "Effective 31 March 2025. Depends on the data discovery capability referenced in 3.2.1."
+        }
+      ]
+    }
+  ]
+}

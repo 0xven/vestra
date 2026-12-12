@@ -1,0 +1,504 @@
+---
+import type { Check } from "../../data/claims";
+import {
+  joinedLiveFrameworks,
+  liveChecks,
+  liveIntegrations,
+  sharedChecks,
+  totalLiveControls,
+} from "../../data/derived";
+import { SAMPLE_LABEL } from "../../data/readings";
+
+const allLiveChecks = liveChecks();
+const allLiveIntegrations = liveIntegrations();
+const liveFrameworkNames = joinedLiveFrameworks();
+const totalMappedControls = totalLiveControls();
+const sharedCheckCount = sharedChecks().length;
+
+interface LedgerSampleMeta {
+  module: string;
+  status: "Passing" | "Failing" | "Snoozed";
+  statusClass: "pass" | "fail" | "stale";
+  detail: string;
+  digest: string;
+}
+
+const LEDGER_SAMPLES: readonly LedgerSampleMeta[] = [
+  {
+    module: "aws_iam_mfa_root",
+    status: "Passing",
+    statusClass: "pass",
+    detail: "Root MFA enabled; 0 active root keys",
+    digest: "sha256:8a4f...c91b",
+  },
+  {
+    module: "entra_mfa_coverage",
+    status: "Failing",
+    statusClass: "fail",
+    detail: "2 active member accounts missing MFA",
+    digest: "sha256:6b2e...10f4",
+  },
+  {
+    module: "github_branch_protection",
+    status: "Passing",
+    statusClass: "pass",
+    detail: "18/18 active default branches protected",
+    digest: "sha256:3e1c...704d",
+  },
+  {
+    module: "cloudflare_tls_minimum",
+    status: "Passing",
+    statusClass: "pass",
+    detail: "4/4 active zones enforce TLS 1.2+",
+    digest: "sha256:d19b...4f20",
+  },
+  {
+    module: "okta_mfa_enforcement",
+    status: "Snoozed",
+    statusClass: "stale",
+    detail: "14d audited exception (disclosed in export)",
+    digest: "sha256:9f4c...2a1b",
+  },
+];
+
+const checkByModule = new Map<string, Check>(
+  allLiveChecks
+    .filter((c): c is Check & { module: string } => Boolean(c.module))
+    .map((c) => [c.module, c]),
+);
+
+const ledgerRows = LEDGER_SAMPLES.map((sample) => {
+  const check = checkByModule.get(sample.module);
+  return {
+    ...sample,
+    title: check?.title ?? sample.module,
+    provider: check?.provider ?? "Connector",
+    pci: check?.controls.pci ?? [],
+    soc2: check?.controls.soc2 ?? [],
+  };
+});
+
+const COMMON_CONTROLS_SAMPLE = [
+  {
+    code: "CC-IAM-01",
+    name: "Multi-Factor Authentication",
+    sources: ["aws_iam_mfa_root", "entra_mfa_coverage", "okta_mfa_enforcement", "gws_two_step_verification"],
+    pci: ["PCI 8.4.2", "PCI 8.4.3"],
+    soc2: ["SOC 2 CC6.1"],
+    readiness: "Needs attention",
+    statusClass: "fail" as const,
+  },
+  {
+    code: "CC-SDLC-01",
+    name: "Code Review & Change Control",
+    sources: ["github_branch_protection", "jira_change_tracking"],
+    pci: ["PCI 6.2.1", "PCI 6.5.1"],
+    soc2: ["SOC 2 CC8.1"],
+    readiness: "Ready",
+    statusClass: "pass" as const,
+  },
+  {
+    code: "CC-NET-01",
+    name: "Encryption in Transit & Edge",
+    sources: ["cloudflare_tls_minimum", "cloudflare_always_use_https", "cloudflare_waf_managed_rules"],
+    pci: ["PCI 4.2.1", "PCI 6.4.2"],
+    soc2: ["SOC 2 CC6.6", "SOC 2 CC6.7"],
+    readiness: "Ready",
+    statusClass: "pass" as const,
+  },
+  {
+    code: "CC-LOG-01",
+    name: "Audit Logging & Telemetry",
+    sources: ["aws_cloudtrail_enabled"],
+    pci: ["PCI 10.2.1"],
+    soc2: ["SOC 2 CC7.2"],
+    readiness: "Ready",
+    statusClass: "pass" as const,
+  },
+] as const;
+
+const MCP_REQUEST_JSON = `{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "method": "tools/call",
+  "params": {
+    "name": "list_failing_tests",
+    "arguments": {
+      "framework": "soc-2",
+      "limit": 5
+    }
+  }
+}`;
+
+const MCP_RESPONSE_JSON = `{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+    "server": "vestra-compliance",
+    "protocolVersion": "2025-03-26",
+    "is_demo_only": false,
+    "sample_based": false,
+    "counts_as_proof": true,
+    "failing_tests": [
+      {
+        "module": "entra_mfa_coverage",
+        "controls": ["PCI 8.4.2", "SOC 2 CC6.1"],
+        "failing_entities": 2,
+        "evidence_sha256": "6b2e...10f4"
+      }
+    ],
+    "audit_event": "mcp.tool_called"
+  }
+}`;
+
+const TRUST_ITEMS = [
+  {
+    title: "Access Control Policy v3",
+    detail: "Published policy reference",
+    status: "Visible",
+    statusClass: "pass" as const,
+  },
+  {
+    title: "Automated Posture Summary",
+    detail: "PCI DSS v4.0.1 & SOC 2 derived on read",
+    status: "Visible",
+    statusClass: "pass" as const,
+  },
+  {
+    title: "Annual Penetration Test 2025",
+    detail: "Document passed expiry date",
+    status: "Withheld",
+    statusClass: "stale" as const,
+  },
+] as const;
+
+const NDA_QUEUE = [
+  {
+    requester: "security-review@buyer.example",
+    nda: "Clickwrap NDA v2.1 accepted",
+    hash: "sha256:4d19...8c3a",
+    state: "Pending approval",
+    stateClass: "stale" as const,
+    note: "Issues expiring 7d link on approval",
+  },
+  {
+    requester: "procurement@partner.example",
+    nda: "Clickwrap NDA v2.1 accepted",
+    hash: "sha256:7a0c...51e2",
+    state: "Link active (5d left)",
+    stateClass: "pass" as const,
+    note: "SHA-256 hashed share token",
+  },
+] as const;
+---
+
+<div class="hero-console frame" data-hero-showcase data-tabs>
+  <div class="console-chrome">
+    <div class="console-dots" aria-hidden="true">
+      <span class="console-dot"></span>
+      <span class="console-dot"></span>
+      <span class="console-dot"></span>
+    </div>
+    <div class="console-url mono t-mono">
+      <span class="sr-only">Workspace URL:</span>
+      <span data-console-url-display>app.vestra.example/monitoring</span>
+    </div>
+    <span class="badge badge--sample console-sample-badge">{SAMPLE_LABEL}</span>
+  </div>
+
+  <div class="console-tabs tablist" role="tablist" aria-label="Vestra workspace preview" aria-orientation="horizontal">
+    <button
+      type="button"
+      class="tab console-tab"
+      role="tab"
+      id="hero-tab-checks"
+      aria-controls="hero-panel-checks"
+      aria-selected="true"
+      tabindex="0"
+      data-console-url="app.vestra.example/monitoring"
+    >
+      Checks Ledger
+    </button>
+    <button
+      type="button"
+      class="tab console-tab"
+      role="tab"
+      id="hero-tab-common"
+      aria-controls="hero-panel-common"
+      aria-selected="false"
+      tabindex="-1"
+      data-console-url="app.vestra.example/common-controls"
+    >
+      Common Controls
+    </button>
+    <button
+      type="button"
+      class="tab console-tab"
+      role="tab"
+      id="hero-tab-mcp"
+      aria-controls="hero-panel-mcp"
+      aria-selected="false"
+      tabindex="-1"
+      data-console-url="app.vestra.example/integrations/mcp"
+    >
+      MCP Server
+    </button>
+    <button
+      type="button"
+      class="tab console-tab"
+      role="tab"
+      id="hero-tab-trust"
+      aria-controls="hero-panel-trust"
+      aria-selected="false"
+      tabindex="-1"
+      data-console-url="app.vestra.example/trust-center"
+    >
+      Trust Center
+    </button>
+  </div>
+
+  <div class="console-body">
+    <aside class="console-sidebar" aria-hidden="true">
+      <p class="console-sidebar-head mono t-mono">Vestra Workspace</p>
+      <ul class="console-nav-list">
+        <li>Dashboard</li>
+        <li>Controls</li>
+        <li class="is-highlighted">Monitoring</li>
+        <li>Common Controls</li>
+        <li>Audits</li>
+        <li>Trust Center</li>
+        <li>MCP Server</li>
+      </ul>
+      <div class="console-sidebar-foot mono t-mono">
+        <span>PG 16 FORCE RLS</span>
+        <span>Append-only ledger</span>
+      </div>
+    </aside>
+
+    <div class="console-stage">
+      <div
+        class="tabpanel console-panel"
+        role="tabpanel"
+        id="hero-panel-checks"
+        aria-labelledby="hero-tab-checks"
+      >
+        <div class="console-kpis">
+          <div class="console-kpi">
+            <span class="console-kpi-val mono t-mono tabular">{allLiveChecks.length}</span>
+            <span class="console-kpi-label">Automated checks</span>
+          </div>
+          <div class="console-kpi">
+            <span class="console-kpi-val mono t-mono tabular">{allLiveIntegrations.length}</span>
+            <span class="console-kpi-label">Live connectors</span>
+          </div>
+          <div class="console-kpi">
+            <span class="console-kpi-val mono t-mono tabular">{totalMappedControls}</span>
+            <span class="console-kpi-label">Modeled controls</span>
+          </div>
+          <div class="console-kpi">
+            <span class="console-kpi-val mono t-mono">Non-demo</span>
+            <span class="console-kpi-label">Proof boundary</span>
+          </div>
+        </div>
+
+        <div class="console-table-wrap">
+          <table class="console-table">
+            <thead>
+              <tr>
+                <th scope="col">Check module</th>
+                <th scope="col">Controls</th>
+                <th scope="col">Status</th>
+                <th scope="col">Evidence snapshot</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ledgerRows.map((row) => (
+                <tr>
+                  <td>
+                    <code class="console-mod mono t-mono">{row.module}</code>
+                    <span class="console-sub">{row.provider} · {row.title}</span>
+                  </td>
+                  <td>
+                    <div class="console-tags">
+                      {row.pci.map((id) => <span class="tag tag--pci mono t-mono">PCI {id}</span>)}
+                      {row.soc2.map((id) => <span class="tag tag--soc2 mono t-mono">SOC 2 {id}</span>)}
+                    </div>
+                  </td>
+                  <td>
+                    <span class={`badge badge--${row.statusClass}`}>
+                      <span class={`status-dot status-dot--${row.statusClass}`} aria-hidden="true"></span>
+                      {row.status}
+                    </span>
+                  </td>
+                  <td>
+                    <span class="console-detail">{row.detail}</span>
+                    <code class="console-hash mono t-mono">{row.digest}</code>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p class="console-foot-note">
+          Illustrative check output. Production readiness counts only non-demo runs and non-sample records.
+        </p>
+      </div>
+
+      <div
+        class="tabpanel console-panel"
+        role="tabpanel"
+        id="hero-panel-common"
+        aria-labelledby="hero-tab-common"
+        hidden
+      >
+        <div class="console-panel-head">
+          <div>
+            <p class="console-panel-title">Cross-framework common controls</p>
+            <p class="console-panel-sub">
+              One append-only snapshot per mapped control across {liveFrameworkNames}.
+            </p>
+          </div>
+          <span class="badge badge--accent mono t-mono tabular">
+            {sharedCheckCount} of {allLiveChecks.length} checks span both catalogs
+          </span>
+        </div>
+
+        <ul class="common-list">
+          {COMMON_CONTROLS_SAMPLE.map((item) => (
+            <li class="common-row">
+              <div class="common-row-main">
+                <div class="common-row-title">
+                  <code class="common-code mono t-mono">{item.code}</code>
+                  <strong>{item.name}</strong>
+                </div>
+                <div class="common-sources mono t-mono">
+                  {item.sources.map((src) => <span class="source-chip">{src}</span>)}
+                </div>
+              </div>
+              <div class="common-row-meta">
+                <div class="console-tags">
+                  {item.pci.map((code) => <span class="tag tag--pci mono t-mono">{code}</span>)}
+                  {item.soc2.map((code) => <span class="tag tag--soc2 mono t-mono">{code}</span>)}
+                </div>
+                <span class={`badge badge--${item.statusClass}`}>
+                  <span class={`status-dot status-dot--${item.statusClass}`} aria-hidden="true"></span>
+                  {item.readiness}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <p class="console-foot-note">
+          When several checks map to one canonical control, derived readiness reflects the worst non-demo state.
+        </p>
+      </div>
+
+      <div
+        class="tabpanel console-panel"
+        role="tabpanel"
+        id="hero-panel-mcp"
+        aria-labelledby="hero-tab-mcp"
+        hidden
+      >
+        <div class="console-panel-head">
+          <div>
+            <p class="console-panel-title">Model Context Protocol server</p>
+            <p class="console-panel-sub mono t-mono">
+              vestra-compliance · MCP 2025-03-26 · POST /api/v1/mcp
+            </p>
+          </div>
+          <span class="badge badge--accent mono t-mono">Bearer vst_mcp_... (read_only)</span>
+        </div>
+
+        <div class="console-mcp-grid">
+          <div class="code-block">
+            <div class="code-head mono t-mono">
+              <span>JSON-RPC 2.0 request</span>
+              <span>tools/call</span>
+            </div>
+            <pre><code>{MCP_REQUEST_JSON}</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head mono t-mono">
+              <span>Sample response</span>
+              <span>vestra-compliance</span>
+            </div>
+            <pre><code>{MCP_RESPONSE_JSON}</code></pre>
+          </div>
+        </div>
+
+        <p class="console-foot-note">
+          Every MCP call executes under tenant row level security and logs an immutable audit event.
+        </p>
+      </div>
+
+      <div
+        class="tabpanel console-panel"
+        role="tabpanel"
+        id="hero-panel-trust"
+        aria-labelledby="hero-tab-trust"
+        hidden
+      >
+        <div class="console-panel-head">
+          <div>
+            <p class="console-panel-title">Reference-backed Buyer Trust Center</p>
+            <p class="console-panel-sub mono t-mono">
+              /trust/acme-sample · Auto-withhold active on read
+            </p>
+          </div>
+          <span class="badge badge--pass">
+            <span class="status-dot status-dot--pass" aria-hidden="true"></span>
+            Live references
+          </span>
+        </div>
+
+        <div class="console-trust-grid">
+          <div class="trust-card">
+            <p class="trust-card-title">Published items &amp; withholding</p>
+            <ul class="trust-item-list">
+              {TRUST_ITEMS.map((item) => (
+                <li class="trust-item">
+                  <div>
+                    <strong>{item.title}</strong>
+                    <span class="console-sub">{item.detail}</span>
+                  </div>
+                  <span class={`badge badge--${item.statusClass}`}>
+                    <span class={`status-dot status-dot--${item.statusClass}`} aria-hidden="true"></span>
+                    {item.status}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="trust-card">
+            <p class="trust-card-title">Clickwrap NDA &amp; share link queue</p>
+            <ul class="trust-item-list">
+              {NDA_QUEUE.map((req) => (
+                <li class="trust-item trust-item--stack">
+                  <div class="trust-item-top">
+                    <code class="mono t-mono">{req.requester}</code>
+                    <span class={`badge badge--${req.stateClass}`}>{req.state}</span>
+                  </div>
+                  <span class="console-sub">{req.nda} · <code class="mono t-mono">{req.hash}</code></span>
+                  <span class="console-sub">{req.note}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <p class="console-foot-note">
+          Expired, archived, or sample artifacts withhold automatically on read without manual page edits.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../../scripts/heroShowcase";
+</script>

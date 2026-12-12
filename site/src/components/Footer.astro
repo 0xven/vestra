@@ -1,0 +1,105 @@
+---
+import { BRAND } from "../data/brand";
+import { GITHUB_URL, LICENSE_NAME, SIGN_IN_URL, TAGLINE } from "../data/site";
+import Logo from "./Logo.astro";
+
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    label: "Platform",
+    items: [
+      { label: "Overview", href: "/product" },
+      { label: "Integrations", href: "/integrations" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Trust Center", href: "/product#trust-center" },
+    ],
+  },
+  {
+    label: "Frameworks & Open Source",
+    items: [
+      { label: "Frameworks", href: "/frameworks" },
+      { label: "Security", href: "/security" },
+      { label: `GitHub (${LICENSE_NAME})`, href: GITHUB_URL, external: true },
+      { label: "Book a demo", href: "/contact?kind=demo" },
+    ],
+  },
+  {
+    label: "Company",
+    items: [
+      { label: "About", href: "/company" },
+      { label: "Roadmap", href: "/company#roadmap" },
+      { label: "Contact", href: "/contact" },
+      { label: "Investors", href: "/contact?kind=investor" },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <div class="about">
+        <a class="brand" href="/" aria-label={`${BRAND} home`}>
+          <Logo />
+        </a>
+        <p>{TAGLINE}</p>
+        <p class="footer-truth">Open-source under {LICENSE_NAME}. Counts on this site come from the check registry and framework catalogs at build time.</p>
+      </div>
+      <nav class="cols" aria-label="Footer">
+        {
+          columns.map((group) => (
+            <div class="footer-col">
+              <h2>{group.label}</h2>
+              <ul>
+                {group.items.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      rel={"external" in item && item.external ? "noopener noreferrer" : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+        <div class="footer-col footer-prefs">
+          <h2>Preferences</h2>
+          <div class="footer-controls">
+            <button
+              class="theme-toggle"
+              type="button"
+              data-theme-toggle
+              aria-label="Switch to light theme"
+              hidden
+            >
+              <span class="dot" aria-hidden="true"></span>
+              Theme: <span data-theme-label>Dark</span>
+            </button>
+            <button
+              class="motion-toggle"
+              type="button"
+              aria-label="Motion"
+              aria-pressed="true"
+              hidden
+            >
+              Motion: <span data-motion-label>On</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div class="bottom">
+      <p>&copy; {year} {BRAND} &middot; {LICENSE_NAME}</p>
+      <div class="tools">
+        <a href={GITHUB_URL} rel="noopener noreferrer">GitHub</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href={SIGN_IN_URL}>Sign in to the console</a>
+      </div>
+    </div>
+  </div>
+</footer>

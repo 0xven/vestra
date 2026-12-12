@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eef0f4" />
+    <meta name="description" content="Vestra continuous compliance and trust operations." />
+    <title>Vestra · Continuous compliance and trust</title>
+    <script>
+      // Applied before first paint so a stored theme choice never flashes the
+      // other theme. Kept out of main.tsx because that only runs after the
+      // bundle parses, well after CSS has already painted once.
+      (function () {
+        try {
+          var stored = localStorage.getItem("nullexpert-theme");
+          if (stored === "light" || stored === "dark") document.documentElement.dataset.theme = stored;
+        } catch (error) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,128 @@
+---
+const COMPARISON_ROWS = [
+  {
+    dimension: "Control Readiness",
+    legacy: "Manual green checkboxes and stored percentages that stay green even after underlying files expire.",
+    vestra: "Derived on read from current non-sample documents, approved policies, passing non-demo checks, and passing real-data monitors.",
+  },
+  {
+    dimension: "Connector State",
+    legacy: "Static \"Connected\" status shown as soon as a key is saved, hiding missing scopes or empty vendor responses.",
+    vestra: "Five derived states from registry, vault, and run trigger; only a non-demo run reaches verified, and empty responses record check_failed.",
+  },
+  {
+    dimension: "Demo & Sample Isolation",
+    legacy: "Walkthrough fixtures and sample records blended into readiness dashboards to inflate initial scores.",
+    vestra: "Strict server truth boundary: demo runs (trigger = 'demo') and sample records (origin = 'sample') never prove controls or enter exports.",
+  },
+  {
+    dimension: "Evidence Integrity",
+    legacy: "Mutable status rows, overwritten attachments, and manually zipped folders assembled right before fieldwork.",
+    vestra: "Append-only evidence_snapshots and audit_events with canonical SHA-256 digests and read-time checksum verification on binary downloads.",
+  },
+  {
+    dimension: "Auditor Access",
+    legacy: "Broad shared logins or static spreadsheets without a frozen record of what was disclosed during review.",
+    vestra: "Scoped audits:review_assigned access limited to assigned engagements, frozen prepared_manifest snapshots, and deterministic Audit ZIPs.",
+  },
+];
+
+const SECURITY_CARDS = [
+  {
+    tag: "POSTGRES 16 · RLS",
+    title: "PostgreSQL 16 FORCE RLS",
+    body: "Every tenant table enforces FORCE ROW LEVEL SECURITY bound to transaction-local app.current_org under a non-superuser runtime role with no TRUNCATE and pool RESET ALL.",
+    spec: "rolsuper: false · rolbypassrls: false · RESET ALL",
+  },
+  {
+    tag: "INTEGRITY · INSERT ONLY",
+    title: "Append-Only SHA-256 Ledger",
+    body: "Automated evidence_snapshots and audit_events accept inserts only. The application database role holds no UPDATE or DELETE grants on either table.",
+    spec: "INSERT ONLY · canonical SHA-256 digests",
+  },
+  {
+    tag: "SECRETS · PGCRYPTO",
+    title: "Write-Only pgcrypto Vault",
+    body: "Connector credentials encrypt at rest with pgp_sym_encrypt under a server-held key validated at startup. Secrets never return to browsers, logs, or MCP reads.",
+    spec: "pgp_sym_encrypt · last-4 hint only",
+  },
+  {
+    tag: "STORAGE · SIGV4",
+    title: "Zero-Dep S3 / R2 SigV4 Storage",
+    body: "Evidence binaries store by content hash on local disk or S3 and Cloudflare R2 via a stdlib AWS SigV4 client that refuses redirects and verifies SHA-256 on every read.",
+    spec: "content-addressed · download hash verified",
+  },
+  {
+    tag: "EXPORTS · VERIFIABLE",
+    title: "Deterministic Audit ZIP Exports",
+    body: "One-click audit packages write entries in sorted archive order with MANIFEST.json, SHA256SUMS.txt, formula-safe CSVs, verified binaries, and non-demo observations.",
+    spec: "MANIFEST.json · SHA256SUMS.txt",
+  },
+  {
+    tag: "ACCESS · FAIL-CLOSED",
+    title: "Strict Fail-Closed RBAC",
+    body: "Route-level permission enforcement with segregation of duties, scrypt password hashing, HttpOnly SameSite=Lax sessions, account lockout, and cross-site write refusal.",
+    spec: "scrypt · HttpOnly · Sec-Fetch-Site",
+  },
+];
+---
+
+<section id="architecture" aria-labelledby="architecture-title">
+  <div class="wrap">
+    <div class="home-section-head sec-head" data-reveal>
+      <p class="eyebrow mono">THE TRUTH BOUNDARY</p>
+      <h2 id="architecture-title">Built so green means proven.</h2>
+      <p class="lede">
+        Vestra enforces the evidence boundary in server code and PostgreSQL permissions, so readiness reflects verified
+        system state instead of sticky checkboxes.
+      </p>
+    </div>
+
+    <div class="compare-wrap" data-reveal>
+      <table class="compare-table">
+        <caption class="sr-only">Proof-gated compliance compared with checkbox GRC tools</caption>
+        <thead>
+          <tr>
+            <th scope="col">Dimension</th>
+            <th scope="col">Checkbox GRC</th>
+            <th scope="col" class="col-vestra">Vestra (Proof-Gated)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {COMPARISON_ROWS.map((row) => (
+            <tr>
+              <th scope="row">{row.dimension}</th>
+              <td>
+                <span class="mark hollow sm" aria-hidden="true"></span>{" "}
+                {row.legacy}
+              </td>
+              <td class="col-vestra">
+                <span class="mark sm" aria-hidden="true"></span>{" "}
+                {row.vestra}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="arch-grid" data-reveal-stagger>
+      {SECURITY_CARDS.map((card, idx) => (
+        <article class="arch-card" data-rv-step={String(idx)}>
+          <p class="eyebrow mono">{card.tag}</p>
+          <h3>{card.title}</h3>
+          <p>{card.body}</p>
+          <p class="mono subtle">{card.spec}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="assurance-strip" data-reveal>
+      <p>
+        <strong>Honest assurance:</strong> Every control above runs in production code today. Vestra does not claim a
+        SOC 2 report or an ISO 27001 certificate we do not hold.
+      </p>
+      <a class="arrow-link" href="/security">Inspect the full security architecture</a>
+    </div>
+  </div>
+</section>

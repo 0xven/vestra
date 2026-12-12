@@ -1,0 +1,31 @@
+# Caddy terminates TLS (automatic Let's Encrypt certificates) and proxies
+# everything to the Vestra app. Values come from deploy/.env through the
+# proxy service's environment in compose.yaml.
+{
+	email {$ACME_EMAIL}
+}
+
+{$NULLEXPERT_DOMAIN} {
+	# Evidence uploads are capped at about 13.4 MiB by the app. 15 MB leaves a
+	# little headroom for the multipart envelope and rejects anything larger
+	# before it reaches Python.
+	request_body {
+		max_size 15MB
+	}
+
+	encode zstd gzip
+
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	}
+
+	# There is deliberately no `log` directive: access logs would record
+	# request URLs, and password reset links carry one-time tokens.
+
+	reverse_proxy app:8080 {
+		# Overwrite X-Real-IP from the verified TLS peer so the app's rate
+		# limiter keys on the real client IP instead of the proxy address.
+		header_up X-Real-IP {remote_host}
+	}
+}

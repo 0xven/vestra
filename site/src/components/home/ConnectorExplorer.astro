@@ -1,0 +1,397 @@
+---
+import type { Check } from "../../data/claims";
+import { CONNECTOR_CATEGORIES, CONNECTOR_META, SYNC_CADENCES, type ConnectorMeta } from "../../data/connectorMeta";
+import {
+  checksForIntegration,
+  liveChecks,
+  liveFrameworks,
+  liveIntegrations,
+} from "../../data/derived";
+
+const CANONICAL_ORDER = [
+  "aws",
+  "gcp",
+  "azure",
+  "microsoft-entra-id",
+  "okta",
+  "google-workspace",
+  "github",
+  "gitlab",
+  "cloudflare",
+  "crowdstrike",
+  "wiz",
+  "snyk",
+  "kubernetes",
+  "datadog",
+  "snowflake",
+  "mongodb-atlas",
+  "jira",
+  "slack",
+  "external-mcp-server",
+];
+
+const connectors = [...liveIntegrations()].sort((a, b) => {
+  const ia = CANONICAL_ORDER.indexOf(a.slug);
+  const ib = CANONICAL_ORDER.indexOf(b.slug);
+  if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+  return a.name.localeCompare(b.name);
+});
+
+const allLiveChecks = liveChecks();
+const frameworkCount = liveFrameworks().length;
+
+const connectorEntries = connectors.map((conn) => {
+  const checks = checksForIntegration(conn);
+  const meta: ConnectorMeta = CONNECTOR_META[conn.slug] ?? {
+    slug: conn.slug,
+    providerId: "aws",
+    name: conn.name,
+    category: "Workflow & Ops",
+    icon: "aws",
+    authKind: "bearer_token",
+    authLabel: "Scoped read-only credential",
+    readOnlyScopes: ["read"],
+    probeSummary: `Reads ${conn.name} metadata over HTTPS with read-only permissions.`,
+    probeSample: "{}",
+    syncCadences: SYNC_CADENCES,
+    webhookSupport: {
+      supported: true,
+      endpoint: "POST /api/v1/webhooks/ingest/{webhook_id}",
+      signatureHeader: "X-Vestra-Signature: sha256=<hex>",
+      secretPrefix: "vst_whsec_",
+      note: "HMAC-SHA256 webhook verification.",
+    },
+    outboundCapabilities: [],
+  };
+  const sublabel =
+    conn.slug === "microsoft-entra-id"
+      ? "Includes Intune via Graph"
+      : conn.slug === "jira"
+        ? "+ Remediation tickets"
+        : conn.slug === "slack"
+          ? "+ Drift alerts"
+          : conn.slug === "external-mcp-server"
+            ? "Outbound MCP"
+            : undefined;
+  const searchTokens = [
+    conn.name,
+    conn.slug,
+    conn.category,
+    meta.category,
+    meta.authKind,
+    ...checks.map((c) => `${c.title} ${c.module ?? ""}`),
+  ]
+    .join(" ")
+    .toLowerCase();
+  return { conn, checks, meta, sublabel, searchTokens };
+});
+
+const categoryCounts = CONNECTOR_CATEGORIES.map((category) => ({
+  category,
+  key: category.toLowerCase(),
+  count: connectorEntries.filter((e) => e.meta.category === category).length,
+})).filter((c) => c.count > 0);
+
+const firstEntry = connectorEntries[0];
+
+function frameworksAttr(check: Check): string {
+  const list: string[] = [];
+  if (check.controls.pci?.length) list.push("pci-dss");
+  if (check.controls.soc2?.length) list.push("soc-2");
+  return list.join(" ");
+}
+
+const OPS_CARDS = [
+  {
+    title: "Scheduled Syncs",
+    tags: [...SYNC_CADENCES],
+    copy: "Configure per-connector collection cadences with computed next-run timestamps and failure alerting.",
+  },
+  {
+    title: "HMAC-SHA256 Webhooks",
+    tags: ["X-Vestra-Signature", "vst_whsec_"],
+    copy: "Authenticate inbound provider events in constant time against hashed webhook secrets with an append-only delivery log.",
+  },
+  {
+    title: "Slack Drift Alerts",
+    tags: ["Block Kit", "Channel routing"],
+    copy: "Dispatch structured alerts to your security channel when a scheduled check regresses or enters needs attention.",
+  },
+  {
+    title: "Jira Remediation Tickets",
+    tags: ["Jira Cloud", "Internal fallback"],
+    copy: "Open tracked remediation issues from failing tests, falling back honestly to internal tasks when Jira is unconfigured.",
+  },
+] as const;
+---
+
+<section id="integrations" class="sec-integrations" aria-labelledby="integrations-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="eyebrow">Connector architecture</p>
+      <h2 id="integrations-title">Connect your stack with scoped read access and verified probes.</h2>
+      <p class="lede">
+        {connectors.length} server-backed connectors and {allLiveChecks.length} automated checks across {frameworkCount} live frameworks.
+        Credentials encrypt at rest in a write-only pgcrypto vault and every check states what it reads and what fails it.
+      </p>
+    </div>
+
+    <div class="connector-explorer" data-connector-explorer data-tabs>
+      <div class="connector-controls-bar">
+        <div class="connector-category-bar filter-chips" role="group" aria-label="Filter connectors by category">
+          <button type="button" class="filter-chip" data-category-filter="all" aria-pressed="true">
+            All ({connectors.length})
+          </button>
+          {categoryCounts.map(({ category, key, count }) => (
+            <button type="button" class="filter-chip" data-category-filter={key} aria-pressed="false">
+              {category} ({count})
+            </button>
+          ))}
+        </div>
+
+        <div class="connector-search-wrap">
+          <label class="sr-only" for="home-connector-search">Search connectors or checks</label>
+          <input
+            id="home-connector-search"
+            type="search"
+            class="connector-search-input"
+            placeholder="Filter connectors or checks..."
+            autocomplete="off"
+            data-connector-search
+          />
+          <p class="connector-rail-count mono t-mono tabular" data-connector-rail-count aria-live="polite">
+            Showing {connectors.length} of {connectors.length} connectors
+          </p>
+        </div>
+      </div>
+
+      <div class="connector-grid">
+        <div class="connector-rail-wrap">
+          <div
+            class="connector-rail tablist"
+            role="tablist"
+            aria-label="Live connectors"
+            aria-orientation="vertical"
+          >
+            {connectorEntries.map(({ conn, checks, meta, sublabel, searchTokens }, index) => (
+              <button
+                type="button"
+                class="tab connector-tab"
+                role="tab"
+                id={`home-conn-tab-${conn.slug}`}
+                aria-controls={`home-conn-panel-${conn.slug}`}
+                aria-selected={index === 0 ? "true" : "false"}
+                tabindex={index === 0 ? "0" : "-1"}
+                data-connector-slug={conn.slug}
+                data-connector-name={conn.name}
+                data-category={meta.category.toLowerCase()}
+                data-search={searchTokens}
+              >
+                <span class="conn-icon" aria-hidden="true">
+                  {meta.category === "Cloud" && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3L4 7.5v9L12 21l8-4.5v-9L12 3Z" />
+                      <path d="M4 7.5L12 12l8-4.5" />
+                      <path d="M12 12v9" />
+                    </svg>
+                  )}
+                  {meta.category === "Identity" && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="8.5" r="3.5" />
+                      <path d="M5 19a7 7 0 0 1 14 0" />
+                    </svg>
+                  )}
+                  {meta.category === "Code & CI" && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="7" cy="6" r="2.2" />
+                      <circle cx="7" cy="18" r="2.2" />
+                      <circle cx="17" cy="10" r="2.2" />
+                      <path d="M7 8.2v7.6M17 12.2v1.3a3.5 3.5 0 0 1-3.5 3.5H9.2" />
+                    </svg>
+                  )}
+                  {meta.category === "Edge & Observability" && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 12h4l2.5-6 4 12 2.5-6H21" />
+                    </svg>
+                  )}
+                  {meta.category === "Security" && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l7.5 3.2v5.6c0 4.6-3.1 7.8-7.5 9.2-4.4-1.4-7.5-4.6-7.5-9.2V6.2L12 3Z" />
+                      <path d="M9.5 12l1.8 1.8 3.6-3.8" />
+                    </svg>
+                  )}
+                  {meta.category === "Endpoint & HRIS" && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3.5" y="5" width="17" height="11" rx="2" />
+                      <path d="M8 19h8" />
+                    </svg>
+                  )}
+                  {meta.category === "Workflow & Ops" && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 4v16M15 4v16M4 9h16M4 15h16" />
+                    </svg>
+                  )}
+                  {meta.category === "Data & MCP" && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <ellipse cx="12" cy="6.5" rx="7" ry="2.8" />
+                      <path d="M5 6.5v11c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-11" />
+                      <path d="M5 12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8" />
+                    </svg>
+                  )}
+                </span>
+
+                <span class="conn-tab-body">
+                  <span class="conn-tab-name" data-connector-title>{conn.name}</span>
+                  <span class="conn-tab-meta">
+                    <span class="conn-cat">{meta.category}</span>
+                    {sublabel && <span class="conn-sublabel">{sublabel}</span>}
+                  </span>
+                </span>
+
+                <span class="conn-count mono t-mono tabular">
+                  {checks.length} {checks.length === 1 ? "check" : "checks"}
+                </span>
+              </button>
+            ))}
+          </div>
+          <p class="connector-empty" data-connector-rail-empty hidden>
+            No live connectors match that filter. Clear the search or choose All.
+          </p>
+        </div>
+
+        <div class="connector-inspector card">
+          <div class="connector-toolbar">
+            <div class="connector-filters" role="group" aria-label="Filter checks by framework">
+              <button type="button" class="filter-chip" data-fw-filter="all" aria-pressed="true">
+                All
+              </button>
+              <button type="button" class="filter-chip" data-fw-filter="pci-dss" aria-pressed="false">
+                PCI DSS
+              </button>
+              <button type="button" class="filter-chip" data-fw-filter="soc-2" aria-pressed="false">
+                SOC 2
+              </button>
+            </div>
+
+            <p class="connector-count mono t-mono tabular" data-connector-count aria-live="polite">
+              {firstEntry
+                ? `${firstEntry.conn.name}: Showing ${firstEntry.checks.length} of ${firstEntry.checks.length} ${firstEntry.checks.length === 1 ? "check" : "checks"}`
+                : "Select a connector"}
+            </p>
+          </div>
+
+          {connectorEntries.map(({ conn, checks, meta }, index) => (
+            <article
+              class="tabpanel connector-panel"
+              role="tabpanel"
+              id={`home-conn-panel-${conn.slug}`}
+              aria-labelledby={`home-conn-tab-${conn.slug}`}
+              data-connector-panel={conn.slug}
+              hidden={index !== 0}
+            >
+              <header class="connector-panel-head">
+                <div>
+                  <h3 class="connector-panel-title">{conn.name}</h3>
+                  <p class="connector-panel-note">
+                    {meta.specialNote ?? meta.probeSummary}
+                  </p>
+                </div>
+                <div class="connector-panel-badges">
+                  <span class="tag mono t-mono">{meta.authKind}</span>
+                  <span class="badge badge--pass">Write-only pgcrypto vault</span>
+                  {meta.outboundCapabilities.length > 0 && (
+                    <span class="badge badge--accent">Optional outbound action</span>
+                  )}
+                </div>
+              </header>
+
+              <div class="connector-scopes">
+                <p class="connector-scopes-label mono t-mono">
+                  {meta.outboundCapabilities.length > 0
+                    ? "Read-only scopes (plus optional outbound scope)"
+                    : "Read-only scopes"}
+                </p>
+                <ul class="scope-list">
+                  {meta.readOnlyScopes.map((scope) => (
+                    <li><code class="scope-chip mono t-mono">{scope}</code></li>
+                  ))}
+                </ul>
+                {meta.outboundCapabilities.map((cap) => (
+                  <p class="connector-outbound-note">{cap}</p>
+                ))}
+              </div>
+
+              <div class="connector-checks">
+                {checks.map((check) => (
+                  <div
+                    class="check-item"
+                    data-check-item
+                    data-frameworks={frameworksAttr(check)}
+                  >
+                    <div class="check-item-head">
+                      <div class="check-item-titles">
+                        <h4 class="check-item-title">{check.title}</h4>
+                        {check.module && <code class="check-module mono t-mono">{check.module}</code>}
+                      </div>
+                      <div class="check-item-tags">
+                        {(check.controls.pci ?? []).map((id) => (
+                          <span class="tag tag--pci mono t-mono" data-fw="pci-dss">PCI {id}</span>
+                        ))}
+                        {(check.controls.soc2 ?? []).map((id) => (
+                          <span class="tag tag--soc2 mono t-mono" data-fw="soc-2">SOC 2 {id}</span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <dl class="check-spec">
+                      <div class="check-spec-row">
+                        <dt>Reads</dt>
+                        <dd>{check.reads}</dd>
+                      </div>
+                      <div class="check-spec-row">
+                        <dt>Fails when</dt>
+                        <dd>{check.failsWhen}</dd>
+                      </div>
+                      {check.limit && (
+                        <div class="check-spec-row">
+                          <dt>Scope limit</dt>
+                          <dd>{check.limit}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  </div>
+                ))}
+              </div>
+
+              <p class="connector-empty" data-empty-filter hidden>
+                No checks on {conn.name} map to the selected framework filter.
+              </p>
+
+              <footer class="connector-panel-foot">
+                <a class="arrow-link" href={`/integrations#conn-${conn.slug}`}>
+                  Inspect {conn.name} setup, probes, and scopes
+                </a>
+              </footer>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="ops-strip grid-4" aria-label="Integration operations">
+        {OPS_CARDS.map((card) => (
+          <article class="ops-card card">
+            <h3 class="ops-card-title">{card.title}</h3>
+            <div class="ops-tags">
+              {card.tags.map((tag) => <span class="tag mono t-mono">{tag}</span>)}
+            </div>
+            <p class="ops-card-copy">{card.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../../scripts/connectorExplorer";
+</script>
